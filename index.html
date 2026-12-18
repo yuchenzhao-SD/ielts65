@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="雅思6.5冲刺">
 <meta name="theme-color" content="#1B5E4B">
-<title>雅思6.5专属冲刺作战手册与互动打卡（2026.12–2027.03）</title>
+<title>雅思6.5专属冲刺作战台 v2（早晚1.25h·非全周末·树状总纲·直达视频）</title>
 <style>
 :root {
   --bg: #F6F7F4;
@@ -39,6 +39,9 @@
   --blue: #1D4ED8;
   --blue-bg: #DBEAFE;
   --blue-border: #93C5FD;
+  --purple: #7E22CE;
+  --purple-bg: #F3E8FF;
+  --purple-border: #D8B4FE;
   --cny: #B8292F;
   --cny-bg: #FDF0F0;
   --cny-border: #F5B8BA;
@@ -76,6 +79,9 @@
   --blue: #60A5FA;
   --blue-bg: rgba(59, 130, 246, 0.16);
   --blue-border: rgba(96, 165, 250, 0.35);
+  --purple: #C084FC;
+  --purple-bg: rgba(168, 85, 247, 0.16);
+  --purple-border: rgba(192, 132, 252, 0.35);
   --cny: #FB7185;
   --cny-bg: rgba(225, 29, 72, 0.14);
   --cny-border: rgba(251, 113, 133, 0.35);
@@ -84,7 +90,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; overflow-x: clip; }
 body {
   margin: 0;
   font-family: var(--font);
@@ -93,6 +99,7 @@ body {
   line-height: 1.65;
   font-size: 15px;
   min-height: 100vh;
+  overflow-x: clip;
   padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
   -webkit-font-smoothing: antialiased;
 }
@@ -129,7 +136,7 @@ button, input, select, textarea { font-family: inherit; color: inherit; }
   top: 0;
   z-index: 40;
   background: var(--surface);
-  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
@@ -167,7 +174,7 @@ button, input, select, textarea { font-family: inherit; color: inherit; }
 [data-theme="dark"] .brand-badge { color: #0E1F18; }
 .brand-text { min-width: 0; }
 .brand-title {
-  font-size: 16px;
+  font-size: 15.5px;
   font-weight: 800;
   margin: 0;
   line-height: 1.25;
@@ -356,14 +363,14 @@ button, input, select, textarea { font-family: inherit; color: inherit; }
   background: var(--surface-2);
   color: var(--text-2);
   border-radius: 12px;
-  padding: 8px 12px;
-  font-size: 14px;
-  font-weight: 600;
+  padding: 8px 10px;
+  font-size: 13.5px;
+  font-weight: 700;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
+  gap: 6px;
   transition: all 0.16s;
 }
 .desktop-nav .nav-tab:hover { background: var(--surface-3); color: var(--text); }
@@ -446,8 +453,9 @@ button, input, select, textarea { font-family: inherit; color: inherit; }
   display: flex;
   align-items: center;
   gap: 7px;
+  flex-wrap: wrap;
 }
-.card-sub { font-size: 12.5px; color: var(--text-muted); margin: 2px 0 0; }
+.card-sub { font-size: 12.5px; color: var(--text-muted); margin: 3px 0 0; line-height: 1.5; }
 
 .kpi-grid {
   display: grid;
@@ -474,6 +482,7 @@ button, input, select, textarea { font-family: inherit; color: inherit; }
   align-items: center;
   justify-content: space-between;
   gap: 4px;
+  flex-wrap: wrap;
 }
 .kpi-value {
   font-size: 25px;
@@ -495,6 +504,19 @@ button, input, select, textarea { font-family: inherit; color: inherit; }
   font-weight: 600;
   margin-top: 2px;
 }
+.exam-risk-banner {
+  display: none;
+  background: var(--red-bg);
+  border: 1.5px solid var(--red-border);
+  color: var(--red);
+  border-radius: 13px;
+  padding: 11px 14px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  line-height: 1.55;
+  font-weight: 600;
+}
+.exam-risk-banner.show { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 
 /* Progress Bars */
 .progress-track {
@@ -548,7 +570,7 @@ button, input, select, textarea { font-family: inherit; color: inherit; }
   margin-bottom: 12px;
 }
 .tier-btn {
-  min-height: 62px;
+  min-height: 64px;
   border-radius: 13px;
   border: 2px solid var(--border);
   background: var(--surface-2);
@@ -562,8 +584,8 @@ button, input, select, textarea { font-family: inherit; color: inherit; }
   text-align: center;
   transition: all 0.15s;
 }
-.tier-btn strong { font-size: 13.5px; line-height: 1.2; }
-.tier-btn span { font-size: 11px; color: var(--text-muted); }
+.tier-btn strong { font-size: 13px; line-height: 1.2; }
+.tier-btn span { font-size: 10.5px; color: var(--text-muted); line-height: 1.25; }
 .tier-btn.selected-green { border-color: var(--green); background: var(--green-bg); color: var(--green); }
 .tier-btn.selected-yellow { border-color: var(--yellow); background: var(--yellow-bg); color: var(--yellow); }
 .tier-btn.selected-red { border-color: var(--red); background: var(--red-bg); color: var(--red); }
@@ -709,6 +731,8 @@ button, input, select, textarea { font-family: inherit; color: inherit; }
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
 }
 .month-title span { font-size: 11.5px; font-weight: 600; color: var(--text-muted); }
 .cal-weekdays, .cal-days {
@@ -763,9 +787,10 @@ button, input, select, textarea { font-family: inherit; color: inherit; }
 .cal-tag.work { color: var(--text-muted); }
 .cal-hrs { font-size: 9.5px; font-weight: 700; opacity: 0.9; }
 
-/* Checklists & Tables */
+/* Tables */
 .table-wrap {
   width: 100%;
+  max-width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   border: 1px solid var(--border);
@@ -775,11 +800,11 @@ button, input, select, textarea { font-family: inherit; color: inherit; }
 table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13.5px;
-  min-width: 580px;
+  font-size: 13px;
+  min-width: 540px;
 }
 th, td {
-  padding: 10px 11px;
+  padding: 9px 10px;
   border-bottom: 1px solid var(--border);
   text-align: left;
   vertical-align: top;
@@ -793,6 +818,7 @@ th {
 tr:last-child td { border-bottom: none; }
 tbody tr:nth-child(even) { background: color-mix(in srgb, var(--surface-2) 45%, transparent); }
 
+/* Checklists & Direct Launch Pills (Tab 2) */
 .check-day-card {
   border: 1px solid var(--border);
   border-radius: 13px;
@@ -814,6 +840,7 @@ tbody tr:nth-child(even) { background: color-mix(in srgb, var(--surface-2) 45%, 
   gap: 6px;
   font-weight: 800;
   font-size: 14px;
+  flex-wrap: wrap;
 }
 .pill {
   display: inline-flex;
@@ -829,18 +856,19 @@ tbody tr:nth-child(even) { background: color-mix(in srgb, var(--surface-2) 45%, 
 .pill.blue { background: var(--blue-bg); color: var(--blue); }
 .pill.yellow { background: var(--yellow-bg); color: var(--yellow); }
 .pill.red { background: var(--red-bg); color: var(--red); }
+.pill.green { background: var(--green-bg); color: var(--green); }
+.pill.purple { background: var(--purple-bg); color: var(--purple); }
 
 .check-item {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  padding: 9px 10px;
+  padding: 10px;
   min-height: 44px;
   border-radius: 10px;
   background: var(--surface);
   border: 1px solid var(--border);
   margin-bottom: 7px;
-  cursor: pointer;
   transition: background 0.14s, opacity 0.14s;
 }
 .check-item:last-child { margin-bottom: 0; }
@@ -856,12 +884,76 @@ tbody tr:nth-child(even) { background: color-mix(in srgb, var(--surface-2) 45%, 
   background: color-mix(in srgb, var(--green-bg) 45%, var(--surface));
   border-color: var(--green-border);
 }
-.check-item.done .check-text {
+.check-item.done .check-main-txt {
   text-decoration: line-through;
   color: var(--text-muted);
 }
-.check-text { font-size: 13.5px; line-height: 1.55; flex: 1; }
-.check-text a { font-weight: 700; text-decoration: underline; }
+.check-body { flex: 1; min-width: 0; }
+.check-main-txt { font-size: 13.5px; line-height: 1.55; cursor: pointer; display: block; }
+.task-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 7px;
+}
+.tlink-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 34px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--primary-border);
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  line-height: 1.2;
+  transition: all 0.14s;
+}
+.tlink-btn:hover { background: var(--primary); color: #fff; text-decoration: none; }
+[data-theme="dark"] .tlink-btn:hover { color: #0B1914; }
+.tlink-btn.vid {
+  border-color: var(--blue-border);
+  background: var(--blue-bg);
+  color: var(--blue);
+}
+.tlink-btn.vid:hover { background: var(--blue); color: #fff; }
+[data-theme="dark"] .tlink-btn.vid:hover { color: #0B1914; }
+.tlink-btn.ai {
+  border-color: var(--purple-border);
+  background: var(--purple-bg);
+  color: var(--purple);
+}
+.tlink-btn.ai:hover { background: var(--purple); color: #fff; }
+[data-theme="dark"] .tlink-btn.ai:hover { color: #0B1914; }
+
+.week-routine-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+.routine-slot {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 12px;
+}
+.routine-slot-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+.routine-slot-title { font-weight: 800; font-size: 14px; }
+.routine-line {
+  font-size: 13px;
+  margin: 5px 0;
+  line-height: 1.55;
+}
 
 /* Score Calculator */
 .calc-grid {
@@ -930,7 +1022,7 @@ tbody tr:nth-child(even) { background: color-mix(in srgb, var(--surface-2) 45%, 
 .verdict-box.go-main { background: var(--blue-bg); border-color: var(--blue-border); color: var(--text); }
 .verdict-box.go-hold { background: var(--yellow-bg); border-color: var(--yellow-border); color: var(--text); }
 
-/* Manual Reading (Tab 3) */
+/* ==================== Tab 3: Interactive Mind Map / Tree Outline ==================== */
 .anchor-bar {
   display: flex;
   gap: 7px;
@@ -953,47 +1045,270 @@ tbody tr:nth-child(even) { background: color-mix(in srgb, var(--surface-2) 45%, 
   cursor: pointer;
   display: inline-flex;
   align-items: center;
+  text-decoration: none;
 }
-.anchor-pill:hover { border-color: var(--primary); color: var(--primary); }
+.anchor-pill:hover { border-color: var(--primary); color: var(--primary); text-decoration: none; }
 
-details.manual-sec {
+.mm-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+}
+.mm-root {
+  background: linear-gradient(135deg, var(--primary), #1E755D);
+  color: #fff;
+  border-radius: 16px;
+  padding: 15px 16px;
+  box-shadow: var(--shadow-md);
+  position: relative;
+}
+[data-theme="dark"] .mm-root {
+  background: linear-gradient(135deg, #164C3B, #1D614D);
+  color: #ECFDF5;
+}
+.mm-root-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1.4;
+}
+.mm-root-sub {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  opacity: 0.92;
+  line-height: 1.5;
+}
+.mm-root-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.mm-root-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.mm-branches {
+  position: relative;
+  margin-left: 12px;
+  padding-left: 16px;
+  padding-top: 12px;
+  border-left: 2.5px solid var(--primary-border);
+}
+.mm-branch {
+  position: relative;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
-  margin-bottom: 13px;
+  border-radius: 15px;
+  margin-bottom: 12px;
   box-shadow: var(--shadow-sm);
-  overflow: hidden;
+  transition: border-color 0.16s, box-shadow 0.16s;
 }
-details.manual-sec > summary {
+.mm-branch:last-child { margin-bottom: 0; }
+.mm-branch[open] {
+  border-color: var(--primary-border);
+  box-shadow: var(--shadow-md);
+}
+/* Horizontal connector from rail to branch */
+.mm-branch::before {
+  content: "";
+  position: absolute;
+  left: -18px;
+  top: 25px;
+  width: 17px;
+  height: 2.5px;
+  background: var(--primary-border);
+}
+/* Node dot on rail */
+.mm-branch::after {
+  content: "";
+  position: absolute;
+  left: -23px;
+  top: 20px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--primary);
+  border: 2.5px solid var(--bg);
+}
+.mm-branch > summary {
   list-style: none;
-  padding: 15px 16px;
-  font-size: 16px;
+  padding: 13px 14px;
+  min-height: 54px;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  border-radius: 15px;
+}
+.mm-branch > summary::-webkit-details-marker { display: none; }
+.mm-branch-head {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.mm-branch-title {
+  font-size: 15px;
   font-weight: 800;
+  color: var(--text);
+  line-height: 1.35;
+}
+.mm-branch-summary-pill {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.35;
+  max-width: 100%;
+}
+.mm-chevron {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--text-muted);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font-size: 14px;
+  font-weight: 800;
+  transition: transform 0.2s, background 0.15s, color 0.15s;
+}
+.mm-branch[open] > summary .mm-chevron {
+  transform: rotate(90deg);
+  background: var(--primary);
+  color: #fff;
+}
+[data-theme="dark"] .mm-branch[open] > summary .mm-chevron { color: #0B1914; }
+
+.mm-branch-body {
+  padding: 4px 14px 15px;
+  border-top: 1px dashed var(--border);
+}
+
+/* Nested sub-tree inside Level-1 branches */
+.mm-sub-tree {
+  margin-top: 10px;
+  margin-left: 6px;
+  padding-left: 14px;
+  border-left: 2px dashed var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.mm-leaf {
+  position: relative;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 12px;
+  font-size: 13.5px;
+}
+.mm-leaf::before {
+  content: "";
+  position: absolute;
+  left: -15px;
+  top: 18px;
+  width: 14px;
+  height: 2px;
+  background: var(--border);
+}
+.mm-leaf-title {
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--primary);
+  margin: 0 0 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.mm-leaf ul, .mm-leaf ol {
+  margin: 5px 0 0;
+  padding-left: 19px;
+}
+.mm-leaf li { margin-bottom: 5px; line-height: 1.55; }
+.mm-leaf li:last-child { margin-bottom: 0; }
+
+details.mm-sub-branch {
+  position: relative;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+details.mm-sub-branch::before {
+  content: "";
+  position: absolute;
+  left: -15px;
+  top: 22px;
+  width: 14px;
+  height: 2px;
+  background: var(--border);
+}
+details.mm-sub-branch > summary {
+  list-style: none;
+  padding: 11px 12px;
+  min-height: 46px;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  background: var(--surface);
-  min-height: 52px;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 14px;
 }
-details.manual-sec > summary::-webkit-details-marker { display: none; }
-details.manual-sec > summary::after {
-  content: "▾";
-  font-size: 16px;
+details.mm-sub-branch > summary::-webkit-details-marker { display: none; }
+details.mm-sub-branch > summary::after {
+  content: "▸";
+  font-size: 14px;
   color: var(--text-muted);
   transition: transform 0.2s;
 }
-details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
-.manual-body {
-  padding: 4px 16px 18px;
+details.mm-sub-branch[open] > summary::after { transform: rotate(90deg); color: var(--primary); }
+.mm-sub-body {
+  padding: 2px 12px 12px;
   border-top: 1px solid var(--border);
+  font-size: 13.5px;
 }
-.manual-body h3 { font-size: 15px; margin: 18px 0 8px; color: var(--primary); }
-.manual-body h4 { font-size: 14px; margin: 14px 0 6px; }
-.manual-body p { margin: 7px 0; }
-.manual-body ul, .manual-body ol { margin: 6px 0 10px; padding-left: 20px; }
-.manual-body li { margin-bottom: 6px; }
+.mm-sub-body ul, .mm-sub-body ol { margin: 6px 0 6px; padding-left: 19px; }
+.mm-sub-body li { margin-bottom: 5px; line-height: 1.55; }
+
+/* Classic full-read mode toggle for Tab 3 */
+.mm-container.classic-mode .mm-branches {
+  margin-left: 0;
+  padding-left: 0;
+  border-left: none;
+}
+.mm-container.classic-mode .mm-branch::before,
+.mm-container.classic-mode .mm-branch::after,
+.mm-container.classic-mode .mm-leaf::before,
+.mm-container.classic-mode details.mm-sub-branch::before {
+  display: none;
+}
+.mm-container.classic-mode .mm-sub-tree {
+  margin-left: 0;
+  padding-left: 0;
+  border-left: none;
+}
+
 .callout {
   border-left: 4px solid var(--primary);
   background: var(--primary-soft);
@@ -1001,11 +1316,12 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
   border-radius: 0 11px 11px 0;
   margin: 10px 0;
   font-size: 13.5px;
+  line-height: 1.55;
 }
 .callout.warn { border-left-color: var(--yellow); background: var(--yellow-bg); }
 .callout.danger { border-left-color: var(--red); background: var(--red-bg); }
 
-/* Resources & Purchase (Tab 4) */
+/* Resources, Videos & Purchase (Tab 4) */
 .res-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -1024,8 +1340,14 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
 }
 .res-card:hover { border-color: var(--primary); transform: translateY(-1px); }
 .res-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-.res-name { font-weight: 800; font-size: 14.5px; color: var(--text); margin: 0; }
+.res-name { font-weight: 800; font-size: 14px; color: var(--text); margin: 0; line-height: 1.4; }
 .res-desc { font-size: 12.5px; color: var(--text-2); margin: 0; line-height: 1.5; }
+.res-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 6px;
+}
 .res-link-btn {
   display: inline-flex;
   align-items: center;
@@ -1043,6 +1365,40 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
 }
 .res-link-btn:hover { background: var(--primary); color: #fff; text-decoration: none; }
 [data-theme="dark"] .res-link-btn:hover { color: #0B1914; }
+.res-link-btn.vid-play {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+.res-link-btn.vid-play:hover { background: var(--primary-hover); }
+[data-theme="dark"] .res-link-btn.vid-play { color: #0B1914; }
+
+.review-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 11px;
+}
+.review-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.review-card h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.review-card p, .review-card li { font-size: 13px; margin: 0; line-height: 1.55; }
+.review-card ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
 
 .buy-row {
   display: flex;
@@ -1135,6 +1491,11 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
   .months-grid { grid-template-columns: repeat(2, 1fr); }
   .calc-grid { grid-template-columns: 1.15fr 0.85fr; align-items: start; }
   .res-grid { grid-template-columns: repeat(2, 1fr); }
+  .week-routine-grid { grid-template-columns: repeat(2, 1fr); }
+  .review-grid { grid-template-columns: repeat(3, 1fr); }
+  .mm-branches { margin-left: 20px; padding-left: 24px; }
+  .mm-branch::before { left: -26px; width: 25px; }
+  .mm-branch::after { left: -31px; }
   .ai-coach-banner { flex-direction: row; align-items: center; justify-content: space-between; }
   .ai-coach-actions { flex-shrink: 0; }
   .toast { bottom: 26px; }
@@ -1149,7 +1510,7 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
   body { background: #fff !important; color: #111 !important; padding: 0 !important; font-size: 12pt; }
   .tab-panel { display: block !important; page-break-after: always; }
   .tab-panel#tab-sync { display: none !important; }
-  .card, details.manual-sec { box-shadow: none !important; border: 1px solid #ccc !important; break-inside: avoid; }
+  .card, details.mm-branch { box-shadow: none !important; border: 1px solid #ccc !important; break-inside: avoid; }
   .table-wrap { overflow: visible !important; border: none !important; }
   table { min-width: 0 !important; font-size: 10pt !important; }
   a { color: #000 !important; text-decoration: underline !important; }
@@ -1173,8 +1534,8 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
     <div class="brand">
       <div class="brand-badge">6.5</div>
       <div class="brand-text">
-        <h1 class="brand-title">雅思 6.5 专属冲刺作战台</h1>
-        <p class="brand-sub">考研二69分唤醒 · 无小分要求 · 2026.12–2027.03 · 春节9天31.5h闭关</p>
+        <h1 class="brand-title">雅思 6.5 冲刺作战台 v2</h1>
+        <p class="brand-sub">主攻 2027.03.27 · 无小分 · 无早中切碎/非全周末 · 墨墨538 · 15条B站直达</p>
       </div>
     </div>
     <div class="header-actions no-print">
@@ -1194,15 +1555,15 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
     <button type="button" id="headerSyncCapsule" class="sync-capsule" onclick="switchTab('sync')" title="点击打开云同步中心">☁️ 未连云</button>
     <div class="strip-right">
       <button type="button" class="mini-action-pill" onclick="openAiReportModal()" title="预览并复制 AI 复盘诊断卡">🤖 AI复盘卡</button>
-      <a class="mini-action-pill research-link" href="./research.html" target="_blank" rel="noopener" title="打开通用完整调研与资源归档版（44条外链）">📘 调研归档 ↗</a>
+      <a class="mini-action-pill research-link" href="./research.html" target="_blank" rel="noopener" title="打开通用完整调研与资源归档版">📘 调研归档 ↗</a>
     </div>
   </div>
 
   <nav class="desktop-nav no-print" aria-label="主导航">
-    <button type="button" class="nav-tab active" data-tab="dashboard" onclick="switchTab('dashboard')">📊 打卡与进度看板</button>
-    <button type="button" class="nav-tab" data-tab="checklists" onclick="switchTab('checklists')">✅ 清单与算分器</button>
-    <button type="button" class="nav-tab" data-tab="manual" onclick="switchTab('manual')">📖 专属作战手册</button>
-    <button type="button" class="nav-tab" data-tab="resources" onclick="switchTab('resources')">🔗 资源与采购清单</button>
+    <button type="button" class="nav-tab active" data-tab="dashboard" onclick="switchTab('dashboard')">📊 打卡与看板</button>
+    <button type="button" class="nav-tab" data-tab="checklists" onclick="switchTab('checklists')">✅ 每日直达清单 &amp; 算分器</button>
+    <button type="button" class="nav-tab" data-tab="manual" onclick="switchTab('manual')">🌳 树状总纲导图</button>
+    <button type="button" class="nav-tab" data-tab="resources" onclick="switchTab('resources')">🔗 视频库 / 评测 / 采购</button>
     <button type="button" class="nav-tab" data-tab="sync" onclick="switchTab('sync')">☁️ 手机电脑同步</button>
   </nav>
 </header>
@@ -1216,19 +1577,19 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
         <div class="kpi-label"><span>🎯 距离目标考期</span><span id="kpiPhaseBadge" class="pill">Phase 0</span></div>
         <div class="kpi-value" id="kpiCountdown">--<small>天</small></div>
         <select id="examTargetSelect" class="kpi-select" onchange="onExamTargetChange(this.value)" aria-label="选择目标考期">
-          <option value="2027-03-27">2027-03-27 (主推② · 172h)</option>
-          <option value="2027-03-20">2027-03-20 (主推① · 160h)</option>
-          <option value="2027-03-06">2027-03-06 (抢跑备选 · 138h)</option>
-          <option value="2027-02-28">2027-02-28 (2月底紧绷 · 129h)</option>
+          <option value="2027-03-27">2027-03-27 (主推 · 目标142h)</option>
+          <option value="2027-03-20">2027-03-20 (次推 · 目标133h)</option>
+          <option value="2027-03-06">2027-03-06 (抢跑备选 · 116h)</option>
+          <option value="2027-02-28">2027-02-28 (高危慎选 · 109h)</option>
         </select>
         <div class="kpi-meta" id="kpiMockMeta">距 2/20 生死模考：-- 天</div>
       </div>
 
       <div class="kpi-card">
         <div class="kpi-label"><span>⏱️ 有效累计学时</span><span id="kpiPctText" class="pill">0%</span></div>
-        <div class="kpi-value" id="kpiTotalHours">0.0<small>/ 172h</small></div>
+        <div class="kpi-value" id="kpiTotalHours">0.0<small>/ 142h</small></div>
         <div class="progress-track"><div class="progress-fill" id="kpiHoursBar" style="width:0%"></div></div>
-        <div class="kpi-meta" id="kpiHoursMeta">唤醒需求 130–170h · 稳步攒学时</div>
+        <div class="kpi-meta" id="kpiHoursMeta">唤醒底线 130h · 3/27 基准 134.9–141.4h</div>
       </div>
 
       <div class="kpi-card">
@@ -1242,19 +1603,24 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
         <div class="kpi-label"><span>🧭 作战总进度</span><span id="kpiCnyPill" class="pill cny">春节 0/31.5h</span></div>
         <div class="kpi-value" id="kpiW1Pct">0%<small>第1周</small></div>
         <div class="kpi-meta" id="kpiOverallHint">40%听 · 25%读 · 20%写 · 15%口</div>
-        <div class="kpi-meta">底线：四科总和 ≥ 25.0 即直出 6.5</div>
+        <div class="kpi-meta">底线：四科总和 ≥ 25.0 直出 6.5</div>
       </div>
     </div>
 
-    <!-- 一键复制 AI 复盘诊断卡（专为 Gemini / Antigravity 打造） -->
+    <div id="examRiskBanner" class="exam-risk-banner no-print">
+      <span id="examRiskText"></span>
+      <button type="button" class="btn btn-sm btn-primary" onclick="onExamTargetChange('2027-03-27')">切回主推 2027-03-27</button>
+    </div>
+
+    <!-- 一键复制 AI 复盘诊断卡 -->
     <div class="ai-coach-banner no-print">
       <div class="ai-coach-info">
         <h2 class="ai-coach-title">🤖 一键生成 AI 复盘诊断卡 <span class="pill">Gemini / Antigravity 专属</span></h2>
-        <p class="ai-coach-sub">实时汇总学时配速、近 7 天打卡、四科偏科预警、清单进度与算分器拼图，粘贴给手机 Gemini App 或电脑 Antigravity 即得教练级下周纠偏建议！</p>
+        <p class="ai-coach-sub">实时汇总 1.25h 工作日与双态周末配速、近 7 天打卡、四科偏科预警与算分拼图，发给 Gemini / Antigravity 秒得教练级下周纠偏建议！</p>
       </div>
       <div class="ai-coach-actions">
-        <button type="button" class="btn btn-primary" onclick="copyAiReport()">🤖 复制 AI 复盘诊断卡（发给 Gemini / Antigravity）</button>
-        <button type="button" class="btn" onclick="openAiReportModal()">👁️ 预览诊断文本</button>
+        <button type="button" class="btn btn-primary" onclick="copyAiReport()">🤖 复制 AI 复盘诊断卡</button>
+        <button type="button" class="btn" onclick="openAiReportModal()">👁️ 预览文本</button>
       </div>
     </div>
 
@@ -1264,23 +1630,23 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
         <div class="card-head">
           <div>
             <h2 class="card-title">📝 每日弹性打卡 <span id="editDateBadge" class="pill">今天</span></h2>
-            <p class="card-sub" id="editDateSub">下班前 10 秒按体力切档，选任意一档均算今日合规！</p>
+            <p class="card-sub" id="editDateSub">早通勤20m墨墨《538》+ 晚通勤10m盲听/Anki + 晚间45m主力 = 1.25h；周末按 🟢3h / 🔴0h 弹性切换！</p>
           </div>
           <button type="button" class="btn btn-sm" id="btnBackToday" onclick="selectDate(getDefaultToday())">回到今日</button>
         </div>
 
         <div class="tier-grid">
           <button type="button" class="tier-btn" id="tierGreen" onclick="pickTier('green')">
-            <strong>🟢 标准日</strong>
-            <span>默认 1.5h</span>
+            <strong>🟢 标准/可学日</strong>
+            <span>工作日1.25h · 周末3h</span>
           </button>
           <button type="button" class="tier-btn" id="tierYellow" onclick="pickTier('yellow')">
             <strong>🟡 加班保底</strong>
-            <span>0.35h (20m)</span>
+            <span>0.35h (20m不断链)</span>
           </button>
           <button type="button" class="tier-btn" id="tierRed" onclick="pickTier('red')">
-            <strong>🔴 停摆日</strong>
-            <span>0h 安心休息</span>
+            <strong>🔴 忙碌/停摆日</strong>
+            <span>0h 计划内跳过不内耗</span>
           </button>
         </div>
 
@@ -1288,18 +1654,19 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
           <span style="font-size:13px;font-weight:700;">实际学时：</span>
           <div class="stepper">
             <button type="button" onclick="stepHours(-0.25)" aria-label="减少0.25小时">−</button>
-            <input type="number" id="checkinHours" step="0.05" min="0" max="14" value="1.5" aria-label="学习小时数">
+            <input type="number" id="checkinHours" step="0.05" min="0" max="14" value="1.25" aria-label="学习小时数">
             <button type="button" onclick="stepHours(0.25)" aria-label="增加0.25小时">+</button>
           </div>
           <span style="font-size:12.5px;color:var(--text-muted);">小时</span>
         </div>
 
         <div class="chip-row" aria-label="快捷时长">
-          <button type="button" class="chip" onclick="setQuickHours(0.35,'yellow')">⚡ 0.35h 加班保底</button>
-          <button type="button" class="chip" onclick="setQuickHours(1.5,'green')">💼 1.5h 工作日</button>
-          <button type="button" class="chip" onclick="setQuickHours(2.0,'green')">🏮 2.0h 除夕/初一</button>
-          <button type="button" class="chip" onclick="setQuickHours(3.0,'green')">☀️ 3.0h 周末/元旦</button>
-          <button type="button" class="chip" onclick="setQuickHours(4.0,'green')">🔥 4.0h 春节闭关</button>
+          <button type="button" class="chip" onclick="setQuickHours(1.25,'green')">💼 1.25h 工作日</button>
+          <button type="button" class="chip" onclick="setQuickHours(1.5,'green')">⚡ 1.5h 挤满日</button>
+          <button type="button" class="chip" onclick="setQuickHours(3.0,'green')">🟢 3.0h 可学周末</button>
+          <button type="button" class="chip" onclick="setQuickHours(4.0,'green')">🏮 4.0h 春节</button>
+          <button type="button" class="chip" onclick="setQuickHours(0.35,'yellow')">🟡 0.35h 加班保底</button>
+          <button type="button" class="chip" onclick="setQuickHours(0,'red')">🔴 0h 忙碌周末</button>
         </div>
 
         <div style="font-size:13px;font-weight:700;margin-bottom:6px;">今日主攻科目（可多选，自动计入四科占比）：</div>
@@ -1311,7 +1678,7 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
         </div>
 
         <div style="margin-bottom:4px;">
-          <input type="text" id="checkinNote" class="input-text" placeholder="一句话备忘（例：剑16 T1 P1盲打精听对17/20，复习538第1组）">
+          <input type="text" id="checkinNote" class="input-text" placeholder="一句话备忘（例：早通勤墨墨538 30词 + 晚间剑16 T1 P1盲打精听对17/20）">
         </div>
 
         <div class="btn-row">
@@ -1327,13 +1694,16 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
             <h2 class="card-title">⚖️ 四科精力配比监控</h2>
             <p class="card-sub">竖线为专属目标配比（听40% · 读25% · 写20% · 口15%），多选科目按当日时长均分</p>
           </div>
-          <button type="button" class="btn btn-sm" onclick="openRestartModal()">🔁 断更重启 SOP</button>
+          <button type="button" class="btn btn-sm" onclick="switchTab('checklists')">✅ 今日直达清单 →</button>
         </div>
         <div class="subj-bars" id="subjBars"></div>
 
-        <div class="callout" style="margin-top:14px;margin-bottom:0;">
+        <div class="callout" style="margin-top:14px;margin-bottom:8px;">
           <strong>今日贴士：</strong>
-          <span id="dailyStrategyTip">把 40% 火力压在听力短板，唤醒考研阅读核武器冲 7.0–7.5，加班日切 🟡 20 分钟只求不断链！</span>
+          <span id="dailyStrategyTip">工作日稳守 1.25h（早通勤20m墨墨《538》+ 晚通勤10m + 晚间45m）；周末按计划区分 🟢3h 可学与 🔴0h 忙碌跳过，零内耗直冲 3/27！</span>
+        </div>
+        <div style="font-size:12px;color:var(--text-muted);line-height:1.5;">
+          💡 <strong>v2 节律升级说明：</strong>已彻底去掉白天碎片安排，并按 <strong>65% 可学周末</strong> Python 重算学时；<strong>2027-03-27</strong> 基准净学时 <strong>134.9–141.4h</strong>（挤满 <strong>148.1–155.4h</strong>），稳跨 130h 唤醒底线！
         </div>
       </div>
     </div>
@@ -1343,13 +1713,13 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
       <div class="card-head">
         <div>
           <h2 class="card-title">🗓️ 99 天冲刺热力日历（2026-12-18 → 2027-03-27）</h2>
-          <p class="card-sub">点击任意一天即可补录或修改打卡！已精准标注元旦、春节 9 天、调休上班日与 2/20 生死模考日</p>
+          <p class="card-sub">点击任意一天即可补录或修改打卡！周末有事直接记 🔴 0h 忙碌周末，计划内豁免零愧疚</p>
         </div>
       </div>
       <div class="cal-legend">
-        <span class="legend-item"><i class="legend-dot" style="background:var(--green-bg);border-color:var(--green-border)"></i> 🟢 标准日</span>
-        <span class="legend-item"><i class="legend-dot" style="background:var(--yellow-bg);border-color:var(--yellow-border)"></i> 🟡 加班保底</span>
-        <span class="legend-item"><i class="legend-dot" style="background:var(--red-bg);border-color:var(--red-border)"></i> 🔴 停摆日</span>
+        <span class="legend-item"><i class="legend-dot" style="background:var(--green-bg);border-color:var(--green-border)"></i> 🟢 标准/可学日</span>
+        <span class="legend-item"><i class="legend-dot" style="background:var(--yellow-bg);border-color:var(--yellow-border)"></i> 🟡 加班保底(20m)</span>
+        <span class="legend-item"><i class="legend-dot" style="background:var(--red-bg);border-color:var(--red-border)"></i> 🔴 忙碌周末/停摆</span>
         <span class="legend-item"><i class="legend-dot" style="background:var(--cny-bg);border-color:var(--cny-border)"></i> 🏮 春节闭关</span>
         <span class="legend-item"><i class="legend-dot" style="box-shadow:inset 0 0 0 2px var(--blue)"></i> ⚡ 2/20生死模考</span>
         <span class="legend-item"><i class="legend-dot" style="box-shadow:inset 0 0 0 2px var(--primary)"></i> 🎯 目标考期</span>
@@ -1358,14 +1728,68 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
     </div>
   </section>
 
-  <!-- ==================== TAB 2: 清单与算分器 ==================== -->
+  <!-- ==================== TAB 2: 每日直达任务清单 + 算分器 ==================== -->
   <section id="tab-checklists" class="tab-panel">
+    <div class="anchor-bar no-print">
+      <a class="anchor-pill" href="#sec-w1">🚀 第 1 周逐日直达</a>
+      <a class="anchor-pill" href="#sec-routine">📅 常规周循环直达</a>
+      <a class="anchor-pill" href="#sec-cny">🏮 春节 9 天闭关</a>
+      <a class="anchor-pill" href="#sec-calc">🧮 6.5 算分与模考判定</a>
+    </div>
+
+    <!-- 第 1 周逐日直达启动清单 -->
+    <div class="card" id="sec-w1">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">🚀 第 1 周逐日直达清单（2026-12-18 周五 – 12-24 周四）</h2>
+          <p class="card-sub">每个任务旁直接配好 B 站实测视频 / 刷题 / 精听 / 墨墨 / AI 批改一键直达按钮，点开就学不用翻找！（工作日均为 1.25h，勾选自动保存）</p>
+        </div>
+        <span class="pill" id="w1ProgressBadge">0 / 22 项 (0%)</span>
+      </div>
+      <div class="progress-track" style="margin-bottom:13px;"><div class="progress-fill" id="w1ProgressBar" style="width:0%"></div></div>
+      <div id="week1ListContainer"></div>
+      <div class="callout" style="margin-top:10px;margin-bottom:0;">
+        <strong>元旦 3 天小冲刺提示（2027-01-01 周五 – 01-03 周日）：</strong>按双态周末弹性安排（能学的日子 3.0h，有事直接 🔴 跳过）——集中收尾《剑16》Part 1–2 精听与 Passage 1–2 精读，顺手把墨墨《538 考点词》过半，并看 Simon 小作文完成 2 篇图表迁移！
+      </div>
+    </div>
+
+    <!-- 常规周循环直达模板 -->
+    <div class="card" id="sec-routine">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">📅 常规周循环直达模板（早20m + 晚通勤10m + 晚间45m = 1.25h）</h2>
+          <p class="card-sub">贴合 40%听 / 25%读 / 20%写 / 15%口配比；周末自带 🟢可学 / 🔴忙碌 双态切换，第 5 周起按需穿插九分学长 / ZYZ / 虾滑！</p>
+        </div>
+        <div class="chip-row no-print" style="margin:0;">
+          <button type="button" class="chip active" id="routinePhase1Btn" onclick="setRoutinePhase(1)">第 1–4 周（剑16–18打底）</button>
+          <button type="button" class="chip" id="routinePhase2Btn" onclick="setRoutinePhase(2)">第 5 周起（穿插九分/ZYZ/虾滑）</button>
+        </div>
+      </div>
+      <div id="routineTemplateContainer"></div>
+    </div>
+
+    <!-- 春节 9 天闭关日课表 -->
+    <div class="card" id="sec-cny">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">🏮 2027 春节 9 天闭关直达日课表（2/5 除夕 – 2/13 初八）</h2>
+          <p class="card-sub">精确锁定 31.5 小时（零损耗）：3 套《剑18/19》精析 + 6 篇 AI 精改写作 + 6–8 个口语母题定稿，每天直达按钮配齐！</p>
+        </div>
+        <span class="pill cny" id="cnyHoursBadge">已赚 0.0 / 31.5 h</span>
+      </div>
+      <div class="progress-track" style="margin-bottom:13px;"><div class="progress-fill cny" id="cnyProgressBar" style="width:0%"></div></div>
+      <div id="cnyListContainer"></div>
+      <div class="callout" style="margin-top:10px;margin-bottom:0;">
+        <strong>春节战果盘点：</strong><code>2.0 + 2.0 + 4.0×6 + 3.5 = 31.5h</code>。初八收官后，听、读、写、口全线拉进实战轨道，静待 <strong>2月20–21日《剑20》Test 1 全真模考</strong> 定考期！
+      </div>
+    </div>
+
     <!-- 算分器与2/20生死模考判定器 -->
-    <div class="card">
+    <div class="card" id="sec-calc">
       <div class="card-head">
         <div>
           <h2 class="card-title">🧮 雅思 6.5 无小分算分器 &amp; 2/20 生死模考判定器</h2>
-          <p class="card-sub">严格按官方 .25 进 .5 / .75 进 1 规则计算；四科总和 ≥ 25.0 即直出 6.5</p>
+          <p class="card-sub">严格按官方 .25 进 .5 / .75 进 1 规则计算；四科总和 ≥ 25.0 即直出 6.5（仅供参考与辅助校核，以官方出分为准）</p>
         </div>
         <div class="chip-row" style="margin:0;">
           <button type="button" class="chip active" id="calcModeBand" onclick="setCalcMode('band')">按分数拖动</button>
@@ -1385,7 +1809,6 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
 
       <div class="calc-grid">
         <div style="display:flex;flex-direction:column;gap:10px;">
-          <!-- 听力 -->
           <div class="score-control">
             <div class="score-control-head">
               <span>🎧 听力 (Listening)</span>
@@ -1402,7 +1825,6 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
             </div>
           </div>
 
-          <!-- 阅读 -->
           <div class="score-control">
             <div class="score-control-head">
               <span>📖 阅读 (Reading · A类)</span>
@@ -1419,7 +1841,6 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
             </div>
           </div>
 
-          <!-- 写作 -->
           <div class="score-control">
             <div class="score-control-head">
               <span>✍️ 写作 (Writing)</span>
@@ -1428,7 +1849,6 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
             <input type="range" class="range-slider" id="sliderW" min="4" max="9" step="0.5" value="5.5" oninput="onCalcSlider('W',this.value)">
           </div>
 
-          <!-- 口语 -->
           <div class="score-control">
             <div class="score-control-head">
               <span>🗣️ 口语 (Speaking)</span>
@@ -1438,7 +1858,6 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
           </div>
         </div>
 
-        <!-- 判定输出面板 -->
         <div class="calc-result-box">
           <div class="big-band-row">
             <div>
@@ -1451,507 +1870,516 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
               <div style="font-size:12px;color:var(--text-muted);" id="calcAvgText">均分 6.250（.25 进 .5）</div>
             </div>
           </div>
-
           <div class="verdict-box" id="calcMockDecision"></div>
           <div class="verdict-box" id="calcOsrAdvice"></div>
         </div>
       </div>
     </div>
-
-    <!-- 第 1 周逐日启动清单 -->
-    <div class="card">
-      <div class="card-head">
-        <div>
-          <h2 class="card-title">🚀 第 1 周逐日启动清单（2026-12-18 周五 – 12-24 周四）</h2>
-          <p class="card-sub">跳过四级基础词与语法书，第 1 周直切《538考点词》与《剑16》真题精听（勾选自动保存）</p>
-        </div>
-        <span class="pill" id="w1ProgressBadge">0 / 21 项 (0%)</span>
-      </div>
-      <div class="progress-track" style="margin-bottom:13px;"><div class="progress-fill" id="w1ProgressBar" style="width:0%"></div></div>
-      <div id="week1ListContainer"></div>
-      <div class="callout" style="margin-top:10px;margin-bottom:0;">
-        <strong>元旦 3 天小冲刺提示（2027-01-01 周五 – 01-03 周日，每日 3.0h）：</strong>集中收尾《剑16》全部 Part 1–2 精听与 Passage 1–2 精读，顺手把《538 考点词》过完一半，并做 2 篇 Task 1 图表小作文完成考研→雅思写作迁移！
-      </div>
-    </div>
-
-    <!-- 春节 9 天闭关日课表 -->
-    <div class="card">
-      <div class="card-head">
-        <div>
-          <h2 class="card-title">🏮 2027 春节 9 天闭关日课表（2/5 除夕 – 2/13 初八）</h2>
-          <p class="card-sub">精确合计 31.5 小时（日均 3.50h）：3 套完整《剑18/19》听读精析 + 6 篇 AI 精改写作 + 8 个口语母题全定稿！</p>
-        </div>
-        <span class="pill cny" id="cnyHoursBadge">已赚 0.0 / 31.5 h</span>
-      </div>
-      <div class="progress-track" style="margin-bottom:13px;"><div class="progress-fill cny" id="cnyProgressBar" style="width:0%"></div></div>
-      <div id="cnyListContainer"></div>
-      <div class="callout" style="margin-top:10px;margin-bottom:0;">
-        <strong>春节战果盘点：</strong><code>2.0 + 2.0 + 4.0×6 + 3.5 = 31.5h</code>。初八收官后，你已经把听、读、写、口全线拉进实战轨道，静待 <strong>2月20–21日《剑20》Test 1 全真模考</strong> 验收定考期！
-      </div>
-    </div>
   </section>
 
-  <!-- ==================== TAB 3: 专属作战手册 ==================== -->
+  <!-- ==================== TAB 3: 交互式思维导图 / 树状总纲 ==================== -->
   <section id="tab-manual" class="tab-panel">
-    <div class="card" style="background:linear-gradient(135deg,var(--primary-soft),var(--surface));border-color:var(--primary-border);">
-      <div class="card-head" style="margin-bottom:8px;">
-        <h2 class="card-title">📖 专属定制版：2026.12–2027.03 雅思 6.5 冲刺作战手册</h2>
-        <div class="chip-row no-print" style="margin:0;">
-          <button type="button" class="btn btn-sm" onclick="toggleAllManual(true)">全部展开</button>
-          <button type="button" class="btn btn-sm" onclick="toggleAllManual(false)">全部折叠</button>
+    <div class="card" style="padding:14px 16px;">
+      <div class="card-head" style="margin-bottom:6px;">
+        <div>
+          <h2 class="card-title">🌳 交互式树状总纲（3 秒看清全局，按需点击展开）</h2>
+          <p class="card-sub">默认只展开「根节点 + 6 大一级主干」；点任意主干丝滑展开下级树枝、精确账本与 B 站直达按钮。</p>
         </div>
-      </div>
-      <p style="margin:4px 0;font-size:13.5px;"><strong>适用对象：</strong>四级已过（457 分）+ <strong>2023 考研英语（二）69 分</strong> + 3 年未系统学英语 + 首次摸底《剑18》Test 1 听/读约 4.0（写/口待补测）+ 全职上班族</p>
-      <p style="margin:4px 0;font-size:13.5px;"><strong>核心目标与条件：</strong>总分 <strong>6.5（无单科小分限制，四科总和 ≥ 25.0 即可）</strong>；2 月或 3 月出分均可；<strong>2027 年春节 9 天（2/5 除夕–2/13 初八）已锁定每天 3–4 小时闭关窗口</strong>。｜ 基准日期：2026年12月18日（周五）</p>
-      <div class="callout" style="margin:10px 0 0;background:var(--surface);">
-        <strong>一句话作战方针：</strong><strong>跳过四级词与基础语法弯路，把 40% 火力压在听力短板，唤醒考研阅读核武器冲 7.0–7.5，借力考研二图表写作稳 5.5 争 6.0，口语用母题低成本保 5.0–5.5，主攻 2027 年 3 月下旬周末机考一次直出 6.5！</strong>
+        <div class="mm-toolbar no-print">
+          <button type="button" class="btn btn-sm btn-primary" onclick="expandMindmapAll(true)">📂 全部展开</button>
+          <button type="button" class="btn btn-sm" onclick="expandMindmapAll(false)">📁 全部收起</button>
+          <button type="button" class="btn btn-sm" id="btnClassicMode" onclick="toggleMindmapClassicView()">📄 一键切换经典全览</button>
+        </div>
       </div>
     </div>
 
-    <div class="anchor-bar no-print">
-      <a class="anchor-pill" href="#sec-1" onclick="openSection('sec-1')">一、可行性重评与学时账本</a>
-      <a class="anchor-pill" href="#sec-puzzles" onclick="openSection('sec-1')">6套拼图矩阵</a>
-      <a class="anchor-pill" href="#sec-2" onclick="openSection('sec-2')">二、四科定位与避坑</a>
-      <a class="anchor-pill" href="#sec-3" onclick="openSection('sec-3')">三、四阶段与贴墙模板</a>
-      <a class="anchor-pill" href="#sec-4" onclick="openSection('sec-4')">四、全机考肌肉记忆</a>
-    </div>
-
-    <!-- 第一章 -->
-    <details class="manual-sec" id="sec-1" open>
-      <summary>一、专属可行性重评（从“勉强冲刺”跃升为“高可行性一次直出”）</summary>
-      <div class="manual-body">
-        <h3>1. 深度诊断：为什么你的“4.0”属于典型偏强虚低型？</h3>
-        <p>把“2023 考研英语（二）69 分”与“无小分限制 + 春节闭关 9 天”叠加后，你的备考基本盘发生了<strong>质变</strong>：</p>
-        <ol>
-          <li><strong>真实隐性底子远高于 4.0：</strong>考研英语（二）能考到 69 分，说明你巅峰期的长难句解析力、书面核心语法、以及图表类大作文逻辑均处中上水准（等效书面底子约 <strong>5.0–5.5</strong>）。3 年不用英语造成的是“记忆钝化”，不是“地基空白”——<strong>唤醒速度比从零重学快 2–3 倍</strong>。</li>
-          <li><strong>首次摸底 4.0 的两大真正病灶：</strong>
-            <ul>
-              <li><strong>病灶①（真短板）：</strong>考研英语二<strong>完全不考听力</strong>，你的耳朵对英澳口音、连读弱读以及机考边听边盲打几乎处于“冷启动”状态（真实听力约 4.0–4.5）。</li>
-              <li><strong>病灶②（习惯冲突）：</strong>考研阅读习惯“逐句精读翻译”，但雅思阅读要求 60 分钟做完 3 篇约 2700 词并处理 <em>T/F/NG</em> 与匹配题，用考研节奏必然做不完题、凭感觉乱蒙。</li>
-            </ul>
-          </li>
-          <li><strong>三大专属提分红利：</strong>
-            <ul>
-              <li><strong>红利①：直接省下 25–35 小时！</strong>完全不必重背四级词汇书，也不必从头啃基础语法书，第 1 周即可直切雅思高频考点与真题精听。</li>
-              <li><strong>红利②：无单科小分限制！</strong>雅思总分实行 <code>.25</code> 进 <code>.5</code> 规则（详见 <a href="https://www.chinaielts.org/prepare/understand-ielts-score" target="_blank" rel="noopener">官方评分标准解读</a>），只需四科总和 <strong>≥ 25.0（均分 6.25）</strong>即可拿到 6.5。你可以把 <strong>65% 的精力</strong>全部砸向最容易量化提分的听力与阅读，口语只需保底 <strong>5.0–5.5</strong>，彻底绕开大陆考生最耗时耗钱的“口语冲 6.0”泥潭。</li>
-              <li><strong>红利③：春节 9 天闭关直接抹平在职学时缺口！</strong>9 天每天锁定 3–4 小时（实排 <strong>31.5 小时</strong>），相当于平时多赚出整整 <strong>3 周</strong> 的工作日晚间学时。</li>
-            </ul>
-          </li>
-        </ol>
-        <div class="callout warn">
-          <strong>核心风险重新定性：</strong>你的主要风险已经从“英语底子不够”切换为两件高度可控的事——<strong>① 听力能否按节奏从 4.0 提速到 6.5–7.0；② 平时工作加班时能否守住底线不连续彻底断更。</strong>
+    <div class="mm-container" id="mindmapContainer">
+      <!-- 根节点 -->
+      <div class="mm-root">
+        <h2 class="mm-root-title">🎯 2027.03.27 雅思 6.5 冲刺总纲（无小分 · 考研二69底子 · 早晚1.25h/非全周末）</h2>
+        <p class="mm-root-sub">一句话战略：跳过四级词与语法书，40% 火力死磕听力、25% 唤醒考研阅读核武器冲 7.5、20% 借力考研图表写作稳 5.5 争 6.0、15% 六母题低成本保口语 5.0–5.5，锁死 3/27 一次直出！</p>
+        <div class="mm-root-badges">
+          <span class="mm-root-badge">🎯 主推 2027-03-27 (134.9–155.4h)</span>
+          <span class="mm-root-badge">🧮 四科总和 ≥25.0 直出 6.5</span>
+          <span class="mm-root-badge">🏮 春节 9 天 31.5h 零损耗</span>
+          <span class="mm-root-badge">📱 墨墨《538考点词》主推</span>
         </div>
-
-        <h3>2. 专属精确学时账本与“2月底 vs 3月下旬”对比</h3>
-        <p>依据 2027 年国务院法定放假及调休安排（均不含考试当天）：</p>
-        <ul>
-          <li><strong>元旦：</strong><code>2027-01-01（周五）– 01-03（周日）</code> 共 <strong>3 天</strong>（无调休）。</li>
-          <li><strong>春节：</strong><code>2027-02-05（周五，除夕）– 02-13（周六，初八）</code> 共 <strong>9 天</strong>（其中 <code>02-06</code> 周六为大年初一）。</li>
-          <li><strong>调休上班日：</strong><code>2027-01-31（周日）</code>、<code>2027-02-14（周日）</code> 按正常工作日计入，已从常规周末精确扣除。</li>
-        </ul>
-        <p>按你的专属投入节奏——<strong>平时工作日 1.5h / 常规周末与元旦 3.0h / 春节 9 天日均 3.5h（9 天共 31.5h）</strong>，扣除上班族常规 <strong>15%–20% 加班断更损耗</strong>，精确有效净学时如下：</p>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>目标参考日期</th>
-                <th>总天数（周数）</th>
-                <th>天数拆分（工/周末/元旦/春节）</th>
-                <th>理论毛学时</th>
-                <th>有效净学时①（全程扣20%–15%）</th>
-                <th>有效净学时②（春节零损耗31.5h）</th>
-                <th>可行性评级（参考需求：130–170h）</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>2027-02-28</strong><br><small>2月底周日</small></td>
-                <td>72 天<br><small>10.29 周</small></td>
-                <td>46 / 14 / 3 / 9</td>
-                <td>151.5h</td>
-                <td><strong>121.2h ~ 128.8h</strong></td>
-                <td><strong>127.5h ~ 133.5h</strong></td>
-                <td>🟡 <strong>中等可行（紧绷低容错）</strong><br>学时刚触底线，听力刚过磨合期；若中途加班略多极易卡 6.0，多花 1400 元 OSR 或 1990 元二战。</td>
-              </tr>
-              <tr>
-                <td><strong>2027-03-06</strong><br><small>3月初周六 · 提前解放备选</small></td>
-                <td>78 天<br><small>11.14 周</small></td>
-                <td>51 / 15 / 3 / 9</td>
-                <td>162.0h</td>
-                <td><strong>129.6h ~ 137.7h</strong></td>
-                <td><strong>135.9h ~ 142.4h</strong></td>
-                <td>🟢 <strong>中高可行（超预期抢跑窗口）</strong><br>若 2/20 模考直接飙到 6.5+，可立刻报此场提前 2–3 周上岸。</td>
-              </tr>
-              <tr>
-                <td><strong>2027-03-20</strong><br><small>3月下旬周六 · 主推窗口①</small></td>
-                <td>92 天<br><small>13.14 周</small></td>
-                <td>61 / 19 / 3 / 9</td>
-                <td>189.0h</td>
-                <td><strong>151.2h ~ 160.7h</strong></td>
-                <td><strong>157.5h ~ 165.4h</strong></td>
-                <td>🟢 <strong>高可行性（强烈主推①）</strong><br>有效净学时稳居 150–165h 甜点区，既有完整 4 周考前机考冲刺，又不过度拉长战线。</td>
-              </tr>
-              <tr>
-                <td><strong>2027-03-27</strong><br><small>3月下旬周六 · 主推窗口②</small></td>
-                <td>99 天<br><small>14.14 周</small></td>
-                <td>66 / 21 / 3 / 9</td>
-                <td>202.5h</td>
-                <td><strong>162.0h ~ 172.1h</strong></td>
-                <td><strong>168.3h ~ 176.8h</strong></td>
-                <td>🟢 <strong>高可行性 + 最稳容错（强烈主推②）</strong><br>即便 1–2 月工作忙断更稍多，仍有充足缓冲把听读双双砸稳到 7.0+。</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="callout">
-          <strong>为什么你的所需学时下调到 130–170 小时？</strong><br>
-          依据 <a href="https://www.cambridgeenglish.org/exams-and-tests/cefr/" target="_blank" rel="noopener">Cambridge English CEFR 标准</a> 与 <a href="https://www.ielts.org/about-ielts/ielts-in-cefr-scale" target="_blank" rel="noopener">IELTS–CEFR 映射</a>，真实 4.0（B1 下限）自学者冲 6.5（B2 上限）通常需 <strong>200–350+ 小时</strong>。而你拥有考研二 69 分的隐性词汇与书面语法基础，叠加无小分限制，省去了 25–35 小时基础词法补漏及 40+ 小时口语/写作冲 6.0 苦功，<strong>只要扎扎实实攒够 150–172 有效净学时，3 月下旬一次直出 6.5 的胜率非常高</strong>。
-        </div>
-
-        <h3 id="sec-puzzles">3. 专属“无小分要求 + 考研二阅读优势” 6.5 分数拼图矩阵</h3>
-        <p>记住底线：<strong>四科相加 ≥ 25.0（均分 ≥ 6.25）即稳拿总分 6.5</strong>。以下是为你量身计算的 6 套实战达标拼图（含 1 套 25.5 安全冗余版）：</p>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>拼图方案</th>
-                <th>阅读(R)</th>
-                <th>听力(L)</th>
-                <th>写作(W)</th>
-                <th>口语(S)</th>
-                <th>总和 / 均分</th>
-                <th>总分</th>
-                <th>阅读需对(A类)</th>
-                <th>听力需对</th>
-                <th>适配场景与战略点评</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>主攻①（阅读拉满+口语极简）</strong></td>
-                <td><strong>7.5</strong></td><td><strong>7.0</strong></td><td><strong>5.5</strong></td><td><strong>5.0</strong></td>
-                <td>25.0 / 6.250</td><td><strong>6.5</strong></td><td><strong>33–34 题</strong></td><td><strong>30–31 题</strong></td>
-                <td><strong>最省钱省力！</strong>口语只求不卡死稳拿 5.0，彻底靠听读双王牌赢下考试。</td>
-              </tr>
-              <tr>
-                <td><strong>主攻②（阅读主扛+写口均衡）</strong></td>
-                <td><strong>7.5</strong></td><td><strong>6.5</strong></td><td><strong>5.5</strong></td><td><strong>5.5</strong></td>
-                <td>25.0 / 6.250</td><td><strong>6.5</strong></td><td><strong>33–34 题</strong></td><td><strong>26–29 题</strong></td>
-                <td><strong>听力容错最高！</strong>哪怕听力考场略有紧张只拿 6.5，阅读 7.5+写口双 5.5 照样过关。</td>
-              </tr>
-              <tr>
-                <td><strong>经典③（听读双7.0+写口双5.5）</strong></td>
-                <td><strong>7.0</strong></td><td><strong>7.0</strong></td><td><strong>5.5</strong></td><td><strong>5.5</strong></td>
-                <td>25.0 / 6.250</td><td><strong>6.5</strong></td><td><strong>30–32 题</strong></td><td><strong>30–31 题</strong></td>
-                <td><strong>最稳健的“标准答案”</strong>，四科都不需要超常发挥，按部就班即达标。</td>
-              </tr>
-              <tr>
-                <td><strong>图表发力④（借力考研写作冲6.0）</strong></td>
-                <td><strong>7.5</strong></td><td><strong>6.5</strong></td><td><strong>6.0</strong></td><td><strong>5.0</strong></td>
-                <td>25.0 / 6.250</td><td><strong>6.5</strong></td><td><strong>33–34 题</strong></td><td><strong>26–29 题</strong></td>
-                <td>若 Task 1 图表发挥出色且 Task 2 逻辑清晰拿下 6.0，听力和口语压力瞬间清零。</td>
-              </tr>
-              <tr>
-                <td><strong>阅读超神⑤（阅读冲8.0极速通关）</strong></td>
-                <td><strong>8.0</strong></td><td><strong>6.5</strong></td><td><strong>5.5</strong></td><td><strong>5.0</strong></td>
-                <td>25.0 / 6.250</td><td><strong>6.5</strong></td><td><strong>35–36 题</strong></td><td><strong>26–29 题</strong></td>
-                <td>考研阅读高分考生常有黑马潜力：阅读一旦摸到 8.0，其余三科全部保底线即上岸。</td>
-              </tr>
-              <tr>
-                <td><strong>安全冗余⑥（预留 0.5 分容错垫）</strong></td>
-                <td><strong>7.5</strong></td><td><strong>7.0</strong></td><td><strong>5.5</strong></td><td><strong>5.5</strong></td>
-                <td><strong>25.5</strong> / 6.375</td><td><strong>6.5</strong></td><td><strong>33–34 题</strong></td><td><strong>30–31 题</strong></td>
-                <td><strong>平时模考请按这套练！</strong>留出 0.5 分考场紧张容错垫，实考任何一科掉 0.5 分依然是 6.5。</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h3>4. 2026–2027 考务红利与“零沉没成本”灵活报名决策线</h3>
-        <ul>
-          <li><strong>最新政策必知：</strong>自 <strong>2026年9月1日</strong> 起中国大陆常规雅思（A/G类）全面停考纸笔、<strong>100% 改为机考</strong>；普通雅思与 UKVI 报名费统一为 <strong>1990 元</strong>，转/退考费 <strong>380 元</strong>；考前 <strong>7 天</strong>截止报名，<strong>3–5 天</strong>出分，口语可安排在笔试当天或相邻 1 天；考后 <strong>60 天内</strong>支持花 <strong>1400 元</strong>申请 <a href="https://www.chinaielts.org/book-ielts/one-skill-retake" target="_blank" rel="noopener">单科重考（OSR）</a>（限 1 次、1 科，报名前请顺手核实目标用途是否认可 OSR）。</li>
-          <li><strong>报名铁律：2027年2月13日春节闭关结束前，绝不提前交 1990 元锁考位！</strong></li>
-          <li><strong>2027年2月20日（周六）– 2月21日（周日）全真模考定夺（用《剑20》Test 1 电脑端连考）：</strong>
-            <ol>
-              <li><strong>🚀 模考总分已达 ≥ 6.5（且听读之和 ≥ 14.0）：</strong>唤醒速度超预期！直接登录 <a href="https://ielts.neea.cn/" target="_blank" rel="noopener">NEEA 雅思报名官网</a> 卡考前 7 天线报 <strong>2月28日或 3月6日</strong> 周末机考，提前 3 周光速解放！</li>
-              <li><strong>🎯 模考总分 5.5–6.0（听读 ≥ 6.0，最典型正常进度）：</strong>立即锁定 <strong>3月20日或 3月27日</strong> 周末机考！提前 3–4 周报名的最大隐藏福利是：<strong>报名后马上免费解锁官方 <a href="https://www.chinaielts.org/prepare/ielts-ready-premium" target="_blank" rel="noopener">IELTS Ready: Premium</a>（40 套全真机考模考）</strong>，用来打最后 4 周冲刺！</li>
-              <li><strong>🛡️ 模考总分 ≤ 5.0：</strong>说明期间工作断更偏多，直接把考期顺延至 4 月下旬，一分转退考费（380 元）都不白花。</li>
-            </ol>
-          </li>
-        </ul>
       </div>
-    </details>
 
-    <!-- 第二章 -->
-    <details class="manual-sec" id="sec-2" open>
-      <summary>二、专属四科精准定位与精力配比（基于考研二 69 分背景）</summary>
-      <div class="manual-body">
-        <p>按 3 月 20 日（151.2–160.7 净学时）至 3 月 27 日（162.0–172.1 净学时）主方案，每一小时精确按以下权重投放：</p>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>科目</th><th>精力占比</th><th>专属有效净学时（3/20~3/27）</th><th>目标分数</th><th>核心战役定位（针对考研二 69 分背景）</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>听力 (L)</strong></td><td><strong>40%</strong></td><td><strong>60.5h ~ 68.9h</strong></td><td><strong>6.5 – 7.0</strong></td><td><strong>头号提分主战场</strong>——专治“考研二不考听力”导致的辨音盲区、连读吞音与盲打拼写硬伤。</td></tr>
-              <tr><td><strong>阅读 (R)</strong></td><td><strong>25%</strong></td><td><strong>37.8h ~ 43.0h</strong></td><td><strong>7.0 – 7.5</strong></td><td><strong>第一拉分核武器</strong>——唤醒长难句底子，戒掉考研“逐字慢精读”，切入雅思快定位流水线。</td></tr>
-              <tr><td><strong>写作 (W)</strong></td><td><strong>20%</strong></td><td><strong>30.2h ~ 34.4h</strong></td><td><strong>保 5.5 争 6.0</strong></td><td><strong>巧借考研二图表底子</strong>——无缝迁移 Task 1 图表描述能力，去除考研模板腔，AI 扫清语法错。</td></tr>
-              <tr><td><strong>口语 (S)</strong></td><td><strong>15%</strong></td><td><strong>22.7h ~ 25.8h</strong></td><td><strong>保 5.0 – 5.5</strong></td><td><strong>无小分红利区（低成本兜底）</strong>——1 月下旬用 8 个母题串完当季题库，绝不花冤枉钱。</td></tr>
-            </tbody>
-          </table>
-        </div>
+      <!-- 6 大一级主干节点（默认折叠，一眼看清全部 6 条核心结论） -->
+      <div class="mm-branches">
 
-        <h3>1. 听力（40% 精力 · 头号主攻 · 目标 6.5–7.0 / 对 26–31 题）</h3>
-        <ul>
-          <li><strong>精准诊断：</strong>你的听力丢分不是“词不认识”，而是<strong>“眼熟耳生”</strong>（看原文全懂、听音频一掠而过没反应过来）+ 没练过机考边听边敲字。</li>
-          <li><strong>专属三步打法：</strong>
-            <ol>
-              <li><strong>前 4 周啃死 Part 1 + Part 2（目标对 17+/20）：</strong>直接用《每日英语听力》导入《剑16–18》音频，做完题后<strong>只针对做错和蒙对的答案句做“单句循环精听 + 电脑盲打听写”</strong>。重点攻克数字、日期、邮编、人名地名拼写、单复数 <code>-s</code> 和英澳口音吞音；配合 B 站看何琼/郭佳荣的“填空预判与地图题方位词”切片。</li>
-              <li><strong>第 5 周起专杀 Part 3 选择配对 + Part 4 学术填空（目标对 11–14/20）：</strong>Part 3 核心是抓<strong>“说话人态度转折与选项同义替换”</strong>（防干扰项）；Part 4 节奏极快但填空词多为常见词，关键是利用前面 30 秒空档用题干名词锚定路标词，跟丢立刻跳下一空绝不发呆。</li>
-              <li><strong>不碰整本《语料库》：</strong>上班族时间金贵，真题答案句精听的提分效率远高于干听单词列表。</li>
-            </ol>
-          </li>
-        </ul>
-
-        <h3>2. 阅读（25% 精力 · 第一王牌 · 目标 7.0–7.5 / 对 30–34 题）</h3>
-        <ul>
-          <li><strong>精准诊断：</strong>考研二 69 分已经证明你读得懂英文学术句！你现在的敌人只有一个——<strong>考研“从第一词精译到最后一词”的慢习惯</strong>，导致雅思 60 分钟做不完 3 篇。</li>
-          <li><strong>专属切换动作：</strong>
-            <ol>
-              <li><strong>第 1 周彻底洗脑：</strong>用 4–5 天翻完薄薄的刘洪波《雅思阅读真经总纲》，同时开背《538 考点词》（3 周刷完第 1 轮），建立“雅思阅读不是考精读，而是考<strong>题干词 ↔ 原文同义替换</strong>”的底层反射。</li>
-              <li><strong>强制执行“平行定位法”：</strong>在电脑左右分屏界面，<strong>严禁先通读全文！</strong>先读右侧题目、划定位词（人名/年代/大写专有名词/特殊名词），再去左侧扫读定位句，锁定答案后立刻右键 <code>Highlight</code> 标记。</li>
-              <li><strong>时间与题型拿分策略：</strong>
+        <!-- 主干 1 -->
+        <details class="mm-branch" id="mm-1">
+          <summary>
+            <div class="mm-branch-head">
+              <div class="mm-branch-title">📊 1. 可行性与新学时账本（Python 精确重算）</div>
+              <span class="mm-branch-summary-pill">核心结论：主推 3/27（基准 134.9–141.4h / 挤满 148.1–155.4h）· 2/28 仅 104–108.6h 风险极高</span>
+            </div>
+            <span class="mm-chevron" aria-hidden="true">▸</span>
+          </summary>
+          <div class="mm-branch-body">
+            <div class="mm-sub-tree">
+              <div class="mm-leaf">
+                <div class="mm-leaf-title"><span>① 为什么你的 4.0 是典型“虚低唤醒型”？</span><span class="pill">需求下调至 130–160h</span></div>
                 <ul>
-                  <li><strong>Passage 1 + Passage 2：</strong>控制在 <strong>36–38 分钟内</strong>完成，力争拿下 <strong>24–25 题</strong>（满分 26–27 题），重点吃透填空、<em>TRUE / FALSE / NOT GIVEN</em>（死记 <em>FALSE</em> 是原文直接矛盾，<em>NOT GIVEN</em> 是原文没提或无法推导）和常规单选。</li>
-                  <li><strong>Passage 3：</strong>留足 <strong>22–24 分钟</strong>，先做细节填空/判断，最后扫尾 <em>Matching</em> 匹配题，稳拿 <strong>7–9 题</strong> → 总对题数轻松突破 <strong>31–34 题（7.0–7.5）</strong>！</li>
+                  <li><strong>考研英语（二）69 分隐性底子（等效书面 5.0–5.5）：</strong>长难句、核心语法和图表作文底子都在，只是 3 年钝化，唤醒速度比零基础快 2–3 倍，直接省去 25–35h 基础词法弯路。</li>
+                  <li><strong>两大真病灶：</strong>① 考研二完全不考听力 → 耳朵冷启动 + 没练过机考边听边敲字；② 考研逐句慢译习惯与雅思 60 分钟 3 篇快定位冲突。</li>
+                  <li><strong>无小分红利 + 春节 31.5h：</strong>依据 <a href="https://www.chinaielts.org/prepare/understand-ielts-score" target="_blank" rel="noopener">官方评分规则</a>（.25 进 .5），四科总和 ≥ 25.0 即直出 6.5；口语保 5.0–5.5 彻底绕开冲 6.0 泥潭；春节 9 天 31.5h 零损耗直接抹平在职缺口。</li>
                 </ul>
-              </li>
-              <li><strong>Anki 同义替换错题库：</strong>每做完一篇，把漏掉的“题干词 ↔ 原文替换词”录入 Anki，午休刷 15 分钟，3 周后定位速度肉眼可见地起飞。</li>
-            </ol>
-          </li>
-        </ul>
+              </div>
 
-        <h3>3. 写作（20% 精力 · 借力考研底子 · 目标保 5.5 争 6.0）</h3>
-        <ul>
-          <li><strong>考研二 69 分的隐藏大礼包（Task 1 图表无缝迁移）：</strong>考研英语（二）大作文常年考查柱状图、折线图、饼图、表格的趋势变化与数据对比——这与雅思 A 类 <strong>Task 1 小作文（动态图/静态图）高度同源</strong>！你原本积累的上升/下降/占比/对比表达几乎可以直接复用，只需用 2 天补齐雅思 Task 1 的两个硬规矩：① <strong>必写 Overview 总体趋势段</strong>（不带具体数字，只写最显著的宏观规律；漏写 Overview 最高只能拿 5.5）；② 熟悉少量流程图与地图题基本写法。</li>
-        </ul>
-        <div class="callout danger">
-          <strong>考研党必须立刻戒掉的 3 个雅思扣分暗坑：</strong>
-          <ol style="margin-bottom:0;">
-            <li>❌ <strong>戒掉考研陈旧套话开场：</strong>千万别写 <em>As is vividly depicted in the chart above...</em> 或 <em>With the rapid development of economy and society, ... has aroused widespread concern</em>——考官一眼识别模板直接压分！雅思只需用 <strong>1–2 句话客观改写题干</strong> 即可。</li>
-            <li>❌ <strong>戒掉机械堆砌中式衔接词：</strong>不要每句开头都硬塞 <em>Firstly, ... Secondly, ... Thirdly, ... In a word, ...</em>（考官视其为机械连接，CC 项卡死 5.5），改用自然主语推进和代词指代（如 <em>This trend</em>, <em>Such a shift</em>）。</li>
-            <li>❌ <strong>戒掉强写超长炫技从句：</strong>为了拿 5.5–6.0，<strong>语法准确率远比句式华丽重要！</strong>Task 2 采用 <strong>IELTS Liz / IELTS Advantage 极简四段式</strong>（引入+明确立场 → 主体段1[观点+解释+例子] → 主体段2 → 1句重申总结），每篇限时写完立刻丢进 AI 批改，当晚手动改完所有三单、时态、冠词、单复数错误。</li>
-          </ol>
-        </div>
+              <div class="mm-leaf">
+                <div class="mm-leaf-title"><span>② 新学时账本：早晚工作日 + 50%/65% 可学周末（4 场景精确对比）</span><span class="pill green">推荐基准 1.25h + 65%周末</span></div>
+                <p style="margin:0 0 6px;font-size:12.5px;color:var(--text-2);">
+                  <strong>计算公式与参数透明说明：</strong>起算日 <code>2026-12-18</code> 至考前 1 天；含元旦 3 天（<code>01/01–01/03</code>）、春节闭关 9 天（<code>02/05–02/13</code> 锁 <code>31.5h</code> 零损耗），已扣除调休上班日 <code>01/31</code>、<code>02/14</code>；有效净学时 = <code>[工作日×单日时长 + (周末+元旦)×出勤率×3.0h] × (1 - 损耗15%~20%) + 31.5h</code>。
+                </p>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>目标考期 (天/工/周)</th>
+                        <th>场景A 推荐基准<br>工1.25h + 65%周末</th>
+                        <th>场景B 偏紧保守<br>工1.25h + 50%周末</th>
+                        <th>场景C 高压极限<br>工1.00h + 50%周末</th>
+                        <th>场景D 早晚挤满<br>工1.50h + 65%周末</th>
+                        <th>战略评级</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>2027-02-28</strong><br><small>72天 (46工/14周)</small></td>
+                        <td><strong>104.0–108.6h</strong><br><small>毛 122.2h</small></td>
+                        <td>97.9–102.0h<br><small>毛 114.5h</small></td>
+                        <td>88.7–92.3h<br><small>毛 103.0h</small></td>
+                        <td>113.2–118.3h<br><small>毛 133.7h</small></td>
+                        <td>🔴 <strong>不推荐</strong>：全线低于 130h 底线，极易卡 6.0</td>
+                      </tr>
+                      <tr>
+                        <td><strong>2027-03-06</strong><br><small>78天 (51工/15周)</small></td>
+                        <td><strong>110.6–115.5h</strong><br><small>毛 130.3h</small></td>
+                        <td>104.1–108.6h<br><small>毛 122.2h</small></td>
+                        <td>93.9–97.8h<br><small>毛 109.5h</small></td>
+                        <td>120.8–126.4h<br><small>毛 143.1h</small></td>
+                        <td>🟡 <strong>黑马抢跑备选</strong>：仅 2/20 模考直接 ≥6.5 才报</td>
+                      </tr>
+                      <tr>
+                        <td><strong>2027-03-20</strong><br><small>92天 (61工/19周)</small></td>
+                        <td><strong>126.8–132.8h</strong><br><small>毛 150.7h</small></td>
+                        <td>118.9–124.4h<br><small>毛 140.8h</small></td>
+                        <td>106.7–111.4h<br><small>毛 125.5h</small></td>
+                        <td>139.0–145.7h<br><small>毛 165.9h</small></td>
+                        <td>🟡/🟢 <strong>次推窗口</strong>：需守住 1.25–1.5h + 65%周末</td>
+                      </tr>
+                      <tr style="background:color-mix(in srgb, var(--green-bg) 35%, transparent);">
+                        <td><strong>2027-03-27</strong><br><small>99天 (66工/21周)</small></td>
+                        <td><strong>134.9–141.4h</strong><br><small>毛 160.8h</small></td>
+                        <td>126.3–132.2h<br><small>毛 150.0h</small></td>
+                        <td>113.1–118.2h<br><small>毛 133.5h</small></td>
+                        <td><strong>148.1–155.4h</strong><br><small>毛 177.3h</small></td>
+                        <td>🟢 <strong>第一主推</strong>：唯一容错充足！稳跨 135–155h 甜点区</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p style="margin:4px 0 0;font-size:11.5px;color:var(--text-muted);">注：以上学时测算基于 <a href="https://www.cambridgeenglish.org/exams-and-tests/cefr/" target="_blank" rel="noopener">CEFR 标准</a> 与 <a href="https://www.ielts.org/about-ielts/ielts-in-cefr-scale" target="_blank" rel="noopener">IELTS–CEFR 映射</a> 推导，仅供参考与进度规划，实际出分以真题模考与正式考试为准。</p>
+              </div>
 
-        <h3>4. 口语（15% 精力 · 无小分红利兜底 · 目标保 5.0–5.5）</h3>
-        <ul>
-          <li><strong>清晰认知：</strong>无小分限制下，口语拿到 <strong>5.0–5.5</strong> 只需要做到三件事：<strong>不长时间沉默冷场（停顿 &lt;3 秒）、不明显背诵机器模板、Part 2 能持续说满 1.5 分钟</strong>。绝不需要花几千块买口语班！</li>
-          <li><strong>极简两步走：</strong>
-            <ol>
-              <li><strong>12/25 – 01/19（换题期先练“张嘴顺滑”）：</strong>1 月上旬雅思口语正值换题，先不管新题，每天睡前 10 分钟跟读 <strong>杨帅《雅思口语 900 句》</strong> 并手机录音，把 3 年没开口的口腔肌肉先活动开。</li>
-              <li><strong>01/20 起（2027 年 1–4 月当季新题库稳定）：</strong>打开 <a href="https://www.ieltsbro.com/" target="_blank" rel="noopener">雅思哥</a> App，<strong>绝不逐题写 50 篇逐字稿！</strong>直接按“<strong>人物、地点、物品、事件/经历</strong>”四大类，用你自己的真实经历编写 <strong>8 个万能母题故事（每类 2 个）</strong>，例如一个“和好友周末爬山/做饭的经历”，可同时套用“尊敬/有趣的人、喜欢的户外活动、难忘的一天、学到的新技能、免费且开心的事”等 6–8 张题卡。全部只写<strong>关键词提纲</strong>对着录音练熟；<strong>Part 1</strong> 每天午休过 2 个高频题，练“直接结论 + 1 句原因/细节”（20–30 秒收尾）。</li>
-            </ol>
-          </li>
-        </ul>
+              <div class="mm-leaf">
+                <div class="mm-leaf-title"><span>③ 6 套无小分 6.5 拼图矩阵（总和 ≥25.0 直出）</span><button type="button" class="btn btn-sm" onclick="switchTab('checklists');setTimeout(function(){document.getElementById('sec-calc').scrollIntoView({behavior:'smooth'});},80);">去算分器试算 →</button></div>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr><th>拼图方案</th><th>读(R)</th><th>听(L)</th><th>写(W)</th><th>口(S)</th><th>总和/均分</th><th>阅读/听力需对</th><th>战略点评</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td><strong>主攻① 极简口语</strong></td><td><strong>7.5</strong></td><td><strong>7.0</strong></td><td>5.5</td><td>5.0</td><td>25.0 / 6.25</td><td>33–34 / 30–31</td><td>最省钱省力，靠听读双王牌通关</td></tr>
+                      <tr><td><strong>主攻② 听力容错</strong></td><td><strong>7.5</strong></td><td><strong>6.5</strong></td><td>5.5</td><td>5.5</td><td>25.0 / 6.25</td><td>33–34 / 26–29</td><td>哪怕听力略紧张拿 6.5 照样过关</td></tr>
+                      <tr><td><strong>经典③ 均衡标准</strong></td><td><strong>7.0</strong></td><td><strong>7.0</strong></td><td>5.5</td><td>5.5</td><td>25.0 / 6.25</td><td>30–32 / 30–31</td><td>四科均无需超常发挥</td></tr>
+                      <tr><td><strong>图表④ 写作发力</strong></td><td><strong>7.5</strong></td><td><strong>6.5</strong></td><td><strong>6.0</strong></td><td>5.0</td><td>25.0 / 6.25</td><td>33–34 / 26–29</td><td>借力考研图表冲 6.0，听口零压力</td></tr>
+                      <tr><td><strong>超神⑤ 阅读冲8</strong></td><td><strong>8.0</strong></td><td><strong>6.5</strong></td><td>5.5</td><td>5.0</td><td>25.0 / 6.25</td><td>35–36 / 26–29</td><td>阅读黑马爆发，余科全保底线</td></tr>
+                      <tr><td><strong>冗余⑥ 模考标尺</strong></td><td><strong>7.5</strong></td><td><strong>7.0</strong></td><td>5.5</td><td>5.5</td><td><strong>25.5</strong> / 6.375</td><td>33–34 / 30–31</td><td>平时按此练，留 0.5 分考场容错垫</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- 主干 2 -->
+        <details class="mm-branch" id="mm-2">
+          <summary>
+            <div class="mm-branch-head">
+              <div class="mm-branch-title">🧭 2. 四科精准打法（40%听 / 25%读 / 20%写 / 15%口）</div>
+              <span class="mm-branch-summary-pill">核心结论：每科 3 条硬动作 + 15 条实测 B 站直达 BV 视频（0 废话、点开即播）</span>
+            </div>
+            <span class="mm-chevron" aria-hidden="true">▸</span>
+          </summary>
+          <div class="mm-branch-body">
+            <div class="mm-sub-tree">
+              <details class="mm-sub-branch">
+                <summary><span>🎧 听力（40% · 约 54–62h · 目标 6.5–7.0 / 对 26–31 题）</span><span class="pill blue">头号主战场</span></summary>
+                <div class="mm-sub-body">
+                  <ol>
+                    <li><strong>前 4 周啃死 Part 1–2（目标 ≥17/20）：</strong>用《每日英语听力》做《剑16–18》，<strong>只针对错句与蒙对句做单句循环 + 电脑盲打听写</strong>，专治数字、日期、邮编、人名、单复数 <code>-s</code> 与英澳吞音。</li>
+                    <li><strong>第 5 周起专杀 Part 3 选择配对 + Part 4 学术填空（11–14/20）：</strong>P3 抓说话人态度转折与选项同义替换；P4 用 30 秒空档找路标词，跟丢立刻跳下一空绝不发呆。</li>
+                    <li><strong>不碰整本《语料库》，第 5 周起用虾滑抗压：</strong>每周抽 1 次限时刷 1 套虾滑 P3/P4 适应快语速与干扰项，错句同样单句盲打。</li>
+                  </ol>
+                  <div class="task-links">
+                    <a class="tlink-btn vid" href="https://www.bilibili.com/video/BV16ChLemEs9/" target="_blank" rel="noopener">▶ 5m何琼精听精华</a>
+                    <a class="tlink-btn vid" href="https://www.bilibili.com/video/BV1aabJzPEus/" target="_blank" rel="noopener">▶ 17P何琼(挑地图/单选)</a>
+                    <a class="tlink-btn vid" href="https://www.bilibili.com/video/BV1MCwJeAEZe/" target="_blank" rel="noopener">▶ 11P何琼精简技巧+作业</a>
+                    <a class="tlink-btn" href="https://ting.eudic.net/" target="_blank" rel="noopener">🎧 每日英语听力网页版</a>
+                  </div>
+                </div>
+              </details>
+
+              <details class="mm-sub-branch">
+                <summary><span>📖 阅读（25% · 约 34–39h · 目标 7.0–7.5 / 对 30–34 题）</span><span class="pill green">拉分核武器</span></summary>
+                <div class="mm-sub-body">
+                  <ol>
+                    <li><strong>彻底戒掉考研逐句慢译，直接上“平行阅读法”：</strong>第 1 周看 9m/22m 平行阅读实操视频，电脑分屏先读右侧题目划定位词，再扫左侧定位句并右键 <code>Highlight</code>；早通勤靠墨墨稳推《538 考点词》。</li>
+                    <li><strong>卡死时间配速与题型杀手锏：</strong>P1+P2 压在 <strong>36–38 分钟</strong>拿 24–25 题，P3 留 22–24 分钟拿 7–9 题；第 2–4 周用米勒学长 37m/58m 专杀 TFNG 与匹配题。</li>
+                    <li><strong>Anki 同义替换 + 考前穿插 ZYZ：</strong>每篇漏掉的“题干词 ↔ 原文替换词”录入 Anki 晚通勤刷；考前 4–6 周每晚穿插 1 篇 ZYZ 高频阅读 P2/P3 适应考场新题。</li>
+                  </ol>
+                  <div class="task-links">
+                    <a class="tlink-btn vid" href="https://www.bilibili.com/video/BV1EyxfzmEKX/" target="_blank" rel="noopener">▶ 9m平行阅读(Bella)</a>
+                    <a class="tlink-btn vid" href="https://www.bilibili.com/video/BV1yL4y1T7vp/" target="_blank" rel="noopener">▶ 22m平行阅读(Rita)</a>
+                    <a class="tlink-btn vid" href="https://www.bilibili.com/video/BV1Hm411m78A/" target="_blank" rel="noopener">▶ 37m米勒TFNG</a>
+                    <a class="tlink-btn vid" href="https://www.bilibili.com/video/BV1uH4y1f7z8/" target="_blank" rel="noopener">▶ 58m米勒匹配题</a>
+                    <a class="tlink-btn vid" href="https://www.bilibili.com/video/BV1Pd4y1u7LE/" target="_blank" rel="noopener">▶ 17m Sun信息匹配</a>
+                  </div>
+                </div>
+              </details>
+
+              <details class="mm-sub-branch">
+                <summary><span>✍️ 写作（20% · 约 27–31h · 保 5.5 争 6.0）</span><span class="pill yellow">借力考研图表</span></summary>
+                <div class="mm-sub-body">
+                  <ol>
+                    <li><strong>无缝迁移考研二图表底子 + 必写 Overview：</strong>看前考官 Simon 小作文 P1 与动静态图，<strong>绝不漏写 Overview 总体趋势段</strong>（漏写最高 5.5），同时戒掉 <em>As is vividly depicted...</em> 等考研陈旧套话。</li>
+                    <li><strong>Task 2 极简四段式 + 戒除机械连接词：</strong>68m 吃透 Simon 大作文四段式（引入立场 → 主体1 → 主体2 → 1句总结）；第 5 周起可看九分学长“因果/对比/让步”段落扩展逻辑（不死背模板），按薄弱话题挑看老马语料 1–2P。</li>
+                    <li><strong>纯记事本盲打 + AI 20 秒扫错 + 考前 2 篇人工精批：</strong>关掉自动纠错限时敲完，当晚丢 AI 改光三单/时态/冠词/单复数，考前 3 周和 10 天各做 1 次人工精批防偏题。</li>
+                  </ol>
+                  <div class="task-links">
+                    <a class="tlink-btn vid" href="https://www.bilibili.com/video/BV1SPYxzHEWf/" target="_blank" rel="noopener">▶ Simon小作文(9P)</a>
+                    <a class="tlink-btn vid" href="https://www.bilibili.com/video/BV1TC1jYmEtw/" target="_blank" rel="noopener">▶ Simon大作文(5P)</a>
+                    <a class="tlink-btn vid" href="https://www.bilibili.com/video/BV1pP411a7V9/" target="_blank" rel="noopener">▶ 老马大作文语料(按需挑P)</a>
+                    <a class="tlink-btn vid" href="https://www.bilibili.com/video/BV122uEzKErm/" target="_blank" rel="noopener">▶ 小黄1h考前急救</a>
+                    <a class="tlink-btn ai" href="https://newbeewriting.com" target="_blank" rel="noopener">✍️ NewBeeWriting</a>
+                  </div>
+                </div>
+              </details>
+
+              <details class="mm-sub-branch">
+                <summary><span>🗣️ 口语（15% · 约 20–23h · 保 5.0–5.5）</span><span class="pill purple">无小分红利兜底</span></summary>
+                <div class="mm-sub-body">
+                  <ol>
+                    <li><strong>明确及格线，绝不花冤枉钱：</strong>拿 5.0–5.5 只需 3 件事：停顿 &lt;3 秒不冷场、不背机器模板、Part 2 持续说满 1.5 分钟。</li>
+                    <li><strong>12/25–01/19 换题期先练张嘴：</strong>每晚睡前 10 分钟跟读 900 句高频口语并录音，先把 3 年未开口的口腔肌肉唤醒。</li>
+                    <li><strong>01/20 新题稳定后“6 母题串全库”：</strong>照莱斯莉/海威的 6 母题法，结合雅思哥 2027 1–4 月新题库写 6–8 个自己真实经历的<strong>关键词提纲</strong>（绝不写 50 篇逐字稿），晚通勤或睡前循环录音！</li>
+                  </ol>
+                  <div class="task-links">
+                    <a class="tlink-btn vid" href="https://www.bilibili.com/video/BV1fe411P77y/" target="_blank" rel="noopener">▶ 900句影子跟读(25P)</a>
+                    <a class="tlink-btn vid" href="https://www.bilibili.com/video/BV1yS4bejELZ/" target="_blank" rel="noopener">▶ 莱斯莉6母题串全库(6P)</a>
+                    <a class="tlink-btn vid" href="https://www.bilibili.com/video/BV1Ag411X7mh/" target="_blank" rel="noopener">▶ 海威38m六母题一镜到底</a>
+                    <a class="tlink-btn" href="https://www.ieltsbro.com/" target="_blank" rel="noopener">🗣️ 雅思哥题库</a>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+
+        <!-- 主干 3 -->
+        <details class="mm-branch" id="mm-3">
+          <summary>
+            <div class="mm-branch-head">
+              <div class="mm-branch-title">🗓️ 3. 四阶段路线图 &amp; 2/20 模考报名决策</div>
+              <span class="mm-branch-summary-pill">核心结论：精刷 12–15 套真题 · 第 5 周起穿插三大题库 · 2/20 模考前绝不提前交 1990 元</span>
+            </div>
+            <span class="mm-chevron" aria-hidden="true">▸</span>
+          </summary>
+          <div class="mm-branch-body">
+            <div class="mm-sub-tree">
+              <div class="mm-leaf">
+                <div class="mm-leaf-title"><span>① 四阶段里程碑（精吃透 12–15 套真题，宁精勿滥）</span></div>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr><th>阶段</th><th>精确日期</th><th>核心任务与题库节奏</th><th>硬性验收指标</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>Phase 0<br>极速唤醒</strong></td>
+                        <td>第 1 周<br><code>12/18–12/24</code></td>
+                        <td>复盘剑18 T1 + 补测写口 + 墨墨开推《538》+ 看 5m 何琼精听 &amp; 9m/22m 平行阅读 + 启动剑16 P1–2</td>
+                        <td>写口基线摸清；熟悉官方机考界面；启动 Anki 与墨墨打卡</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Phase 1<br>止血提速</strong></td>
+                        <td>第 2–4 周<br><code>12/25–01/14</code></td>
+                        <td>啃死《剑16–18》听 P1–2 盲打精听 + 刷完《538》第 1 轮 + 米勒 TFNG/匹配 + Simon 大小作文 + 900 句跟读（<strong>此阶段禁盲刷 ZYZ/虾滑</strong>）</td>
+                        <td>听 P1–2 稳 ≥16/20；读 P1+P2 ≤38m 且正确率 ≥75%</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Phase 2<br>闭关模考</strong></td>
+                        <td>第 5–9.4 周<br><code>01/15–02/21</code></td>
+                        <td>精刷《剑17–19》+ 1/20 启动 6–8 个口语母题 + <strong>第 5 周起穿插九分学长写作逻辑/机考 + 虾滑 P3/P4</strong> + <strong>春节 9 天 31.5h 闭关</strong> + <code>02/20–21</code> 模考</td>
+                        <td><code>02/20</code>《剑20》T1 全真连考 ≥5.5–6.0（听读均 ≥6.0）</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Phase 3<br>全真冲刺</strong></td>
+                        <td><code>02/22–03/26</code><br><small>考前 4–5 周</small></td>
+                        <td>可学周六 09:00 全真连考《剑20–21》+ 官方 Premium + <strong>每晚穿插 1 篇 ZYZ 高频阅读 P2/P3</strong> + 2 篇人工精批 + 小黄 1h 写作急救</td>
+                        <td>模考 R7.0–7.5 / L6.5–7.0 / W5.5–6.0 / S5.0–5.5；盲打 ≥25 词/分</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="mm-leaf">
+                <div class="mm-leaf-title"><span>② 2027-02-20（周六）《剑20》T1 生死模考三档报名决策树</span><a class="tlink-btn" href="https://ielts.neea.cn/" target="_blank" rel="noopener">🏛️ NEEA 报名官网</a></div>
+                <ul>
+                  <li><strong>🚀 总分 ≥ 6.5 且听读之和 ≥ 14.0：</strong>唤醒速度超预期！可卡考前 7 天线抢跑报 <strong>3月6日</strong>（极少数人报 2/28）提前解放。</li>
+                  <li><strong>🎯 总分 5.5–6.0（听读均 ≥ 6.0，最典型）：</strong>立刻锁定 <strong>3月27日（主推）</strong> 或 3月20日周末机考！报名后立刻免费激活 <a href="https://www.chinaielts.org/prepare/ielts-ready-premium" target="_blank" rel="noopener">IELTS Ready: Premium（40 套官方全真机考）</a> 打最后 4–5 周冲刺！</li>
+                  <li><strong>🛡️ 总分 ≤ 5.0 或春节后周末出勤 &lt; 50%：</strong>果断顺延至 <strong>4 月下旬</strong>，一分 380 元转退考费都不白花！</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- 主干 4 -->
+        <details class="mm-branch" id="mm-4">
+          <summary>
+            <div class="mm-branch-head">
+              <div class="mm-branch-title">🛡️ 4. 抗断更与非全周末规则（反内耗机制）</div>
+              <span class="mm-branch-summary-pill">核心结论：🟢1.25h / 🟡20m / 🔴0h · 忙碌周末计划内豁免 · 断更 3–7 天绝不补账 48h 重启</span>
+            </div>
+            <span class="mm-chevron" aria-hidden="true">▸</span>
+          </summary>
+          <div class="mm-branch-body">
+            <div class="mm-sub-tree">
+              <div class="mm-leaf">
+                <div class="mm-leaf-title"><span>① 三档工作日 + 双态周末切换法则</span></div>
+                <ul>
+                  <li><strong>🟢 工作日标准日（1.25h = 75m）：</strong>早通勤/早起 <strong>20m</strong>（墨墨《538考点词》）+ 晚通勤 <strong>10m</strong>（盲听/Anki）+ 晚间/睡前 <strong>45m</strong>（单科主力）；状态好时可拉满至 <strong>1.5h 挤满日</strong>。</li>
+                  <li><strong>🟡 加班保底日（0.35h = 20m）：</strong>加班到 21:00+ 时，早通勤 <strong>10m</strong> 墨墨新词调 0 只复习旧词 + 睡前 <strong>10m</strong> 磨耳朵听旧音频/跟读，保住不断链就是全胜！</li>
+                  <li><strong>🟢 可学周末（3.0h） vs 🔴 忙碌周末（0h 豁免）：</strong>新学时账本已按 <strong>65% 周末可学</strong> 精算，有聚会/家事/加班的周末直接点 🔴 0h 跳过，绝不内耗也不强行熬夜透支周一！</li>
+                </ul>
+              </div>
+
+              <div class="mm-leaf">
+                <div class="mm-leaf-title"><span>② 断更 3–7 天绝不补账 48h 重启法</span><button type="button" class="btn btn-sm" onclick="openRestartModal()">🔁 打开一键重启 SOP</button></div>
+                <ol>
+                  <li><strong>第 1 晚（30m 降维热身）：</strong>墨墨积压超 200 词？复习上限临时改 <strong>50–60 词、新词 0</strong> 分 3 天消化；只重听/重读 1 篇做过的剑雅旧材料 15m 消除排斥感。</li>
+                  <li><strong>第 2 晚（50m 轻切正轨）：</strong>直接划掉断更日任务绝不补账，只做最简单的听力 P1 或阅读 P1 找回掌控感。</li>
+                  <li><strong>第 3 天起：</strong>丝滑切回 🟢 1.25h 工作日标准节奏！</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- 主干 5 -->
+        <details class="mm-branch" id="mm-5">
+          <summary>
+            <div class="mm-branch-head">
+              <div class="mm-branch-title">💻 5. 2026.9 全机考必练肌肉记忆（多保 0.5 分）</div>
+              <span class="mm-branch-summary-pill">核心结论：听2m+Tab · 读高亮粘贴 · 写关纠错盲打 · 口4词法 · OSR 1400元单科兜底</span>
+            </div>
+            <span class="mm-chevron" aria-hidden="true">▸</span>
+          </summary>
+          <div class="mm-branch-body">
+            <div class="mm-sub-tree">
+              <div class="mm-leaf">
+                <div class="mm-leaf-title"><span>🎧 听力机考：无 10 分钟誊写，只给 2 分钟检查！</span></div>
+                <ul>
+                  <li>第一天起练“边听边在电脑框打字”，填完按 <code>Tab</code> 跳下一空；最后 2 分钟速查字数限制与单复数 <code>-s</code>（拿不准大小写可全大写，官方允许）。</li>
+                </ul>
+              </div>
+              <div class="mm-leaf">
+                <div class="mm-leaf-title"><span>📖 阅读机考：左右分屏 + 右键高亮 + 复制粘贴</span><a class="tlink-btn" href="https://www.chinaielts.org/prepare/ielts-practice-tests" target="_blank" rel="noopener">💻 官方模拟题</a></div>
+                <ul>
+                  <li>扫读定位句右键 <code>Highlight</code>；原文词填空优先 <code>Ctrl+C / Ctrl+V</code> 杜绝拼写错（确认不带标点）；提前在官方模拟题练熟 <em>Heading</em> 拖拽。</li>
+                </ul>
+              </div>
+              <div class="mm-leaf">
+                <div class="mm-leaf-title"><span>✍️ 写作机考：关掉自动纠错 + 先搭四段骨架 + 盯 Word Count</span></div>
+                <ul>
+                  <li>用纯记事本练到 25–30 词/分；先花 3 分钟敲 4 段首句防跑题；小作文稳 170–190 词、大作文 270–300 词；最后 5 分钟专查三单、时态、逗号粘连与冠词。</li>
+                </ul>
+              </div>
+              <div class="mm-leaf">
+                <div class="mm-leaf-title"><span>🗣️ 口语视频通话 + ⚡ 48h 考务与 OSR 兜底</span><a class="tlink-btn" href="https://www.chinaielts.org/book-ielts/one-skill-retake" target="_blank" rel="noopener">🛟 OSR 官方说明</a></div>
+                <ul>
+                  <li>视频连线试音小立刻举手调大；听不清礼貌确认不扣分；Part 2 桌面纸只写 <strong>4 个关键词</strong>自然说满 1.5–2 分钟；带易穿脱外套防机考室空调冻僵手指。</li>
+                  <li><strong>考后 3–5 天出分：</strong>若差 0.5 分（如总和 24.5），确认目标认可 OSR 后，60 天内花 <strong>1400 元</strong>单冲听力或阅读，3 周精准补齐 6.5！</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- 主干 6 -->
+        <details class="mm-branch" id="mm-6">
+          <summary>
+            <div class="mm-branch-head">
+              <div class="mm-branch-title">💰 6. 极简预算（280–380 元）与避坑红线</div>
+              <span class="mm-branch-summary-pill">核心结论：已在墨墨刷《538》免买纸质词书 · 跳过四级/语法书 · 三大题库绝不挤占剑16–21复盘</span>
+            </div>
+            <span class="mm-chevron" aria-hidden="true">▸</span>
+          </summary>
+          <div class="mm-branch-body">
+            <div class="mm-sub-tree">
+              <div class="mm-leaf">
+                <div class="mm-leaf-title"><span>① 280–380 元花在刀刃上（不含 1990 元报名费）</span><button type="button" class="btn btn-sm" onclick="switchTab('resources')">🛒 去勾选采购清单 →</button></div>
+                <ul>
+                  <li><strong>《剑桥真题》选买 1–2 本（50–95 元）：</strong>仅作护眼离线精读，《剑16/20/21》用免费电脑机考即可。</li>
+                  <li><strong>墨墨按需扩容（0–25 元）：</strong>已在墨墨推进《538 考点词》，<strong>彻底省掉买纸质 538 词书与阅读总纲的钱</strong>。</li>
+                  <li><strong>AI 写作批改月卡（29–55 元）+ 考前 2 篇人工精批（200–205 元）：</strong>专治语法硬伤与偏题/模板腔，ROI 最高。</li>
+                </ul>
+              </div>
+
+              <div class="mm-leaf">
+                <div class="mm-leaf-title"><span>② 5 大避坑铁律（防花冤枉钱、防贪多嚼不烂）</span></div>
+                <ul>
+                  <li>❌ <strong>不买四级/六级/红宝书与语法大部头：</strong>考研二 69 分底子足够，专注墨墨《538》+ 真题。</li>
+                  <li>❌ <strong>不追上百小时大班录播课：</strong>全用 Tab 4 精选的 15 条短平快 B 站直达 BV 视频，按需切片即看即练。</li>
+                  <li>❌ <strong>九分学长 / ZYZ / 虾滑防贪多红线：</strong>三大体系都是<strong>第 5 周起/考前 4–6 周的加餐与机考适应器</strong>，绝不因为狂刷民间库而挤占《剑16–21》的 1:2 错句精听与同义替换复盘！</li>
+                  <li>❌ <strong>前期不买高价口语外教课：</strong>无小分限制下先靠 6 母题兜底，仅 2/20 模考口语 &lt; 5.0 时才考前加购 2–3 节模考。</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </details>
+
       </div>
-    </details>
-
-    <!-- 第三章 -->
-    <details class="manual-sec" id="sec-3" open>
-      <summary>三、四阶段里程碑与平时工作日/周末贴墙模板</summary>
-      <div class="manual-body">
-        <div class="callout">
-          <strong>真题总量铁律：</strong>全程严控在 <strong>12–15 套精吃透</strong>（Phase 1–2 精刷 <strong>8–10 套《剑16–19》</strong>，Phase 3 电脑全真模考 <strong>4–5 套《剑20–21》+ 官方 IELTS Ready: Premium</strong>）。每一套必须执行 <strong>“限时电脑做题 + 1:2 深度复盘（错句精听 + 同义替换入 Anki）”</strong>，宁精勿滥。
-        </div>
-
-        <h3>1. 四阶段总览里程碑</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>阶段</th><th>精确日期与周次</th><th>阶段时长</th><th>核心战役目标</th><th>硬性验收指标</th></tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Phase 0<br>极速唤醒与建营</strong></td>
-                <td>第 1 周<br><code>12/18(五)–12/24(四)</code></td>
-                <td>7 天<br><small>1.0 周</small></td>
-                <td>复盘剑18 T1 + 补测写口 + 一次配齐工具 + <strong>直接上《538考点词》与剑16 Part 1–2 精听</strong></td>
-                <td>写口基线摸清；《阅读真经总纲》读完；熟悉官方机考界面；启动 Anki。</td>
-              </tr>
-              <tr>
-                <td><strong>Phase 1<br>听力止血与阅读提速</strong></td>
-                <td>第 2–4 周<br><code>12/25(五)–01/14(四)</code></td>
-                <td>21 天<br><small>3.0 周，含元旦3天</small></td>
-                <td>攻克听力 Part 1–2 盲打精听 + 刷完《538考点词》第 1 轮 + 练熟阅读平行定位 + 口语 900 句跟读</td>
-                <td>听力 Part 1–2 稳定 <strong>≥ 16/20</strong>；阅读 P1+P2 能在 <strong>38 分钟内</strong>完成且正确率 ≥ 75%；口语敢连说 1 分钟。</td>
-              </tr>
-              <tr>
-                <td><strong>Phase 2<br>精刷实战、春节闭关与生死模考</strong></td>
-                <td>第 5–9.4 周<br><code>01/15(五)–02/21(日)</code></td>
-                <td>38 天<br><small>5.43 周，含调休与春节9天</small></td>
-                <td>电脑精刷 8–10 套《剑17–19》+ 1/20 启动当季 8 个口语母题 + 每周 2 篇写作 AI 纠错 + <strong>春节 9 天 31.5h 闭关</strong> + <strong><code>02/20–21</code> 生死模考</strong></td>
-                <td><strong>02/20–21《剑20》T1 全真模考总分 ≥ 5.5–6.0（听读均 ≥ 6.0）</strong>；立刻报名 3 月下旬机考并激活官方 Premium（若 ≥ 6.5 可抢跑 2/28 或 3/6！）。</td>
-              </tr>
-              <tr>
-                <td><strong>Phase 3<br>全真机考冲刺与精准补洞</strong></td>
-                <td><code>02/22(一)–03/19(五)</code><br><small>或延至 03/26(五)</small></td>
-                <td>26 天 / 33 天<br><small>3.71 / 4.71 周</small></td>
-                <td>每周六上午 09:00 全真连考 2.5h（共 4–5 套《剑20–21》+ Premium）+ <strong>2 篇写作人工精批</strong> + 专项错题清零 + 口语应急判定</td>
-                <td>模考阅读稳 <strong>7.0–7.5</strong>、听力稳 <strong>6.5–7.0</strong>、写作 <strong>5.5–6.0</strong>、口语 <strong>5.0–5.5</strong>；盲打 ≥ 25–30 词/分。</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="no-print"><button type="button" class="btn btn-sm" onclick="switchTab('checklists')">✅ 前往 Tab 2 互动勾选【第 1 周逐日清单】与【春节 9 天闭关日课表】 →</button></p>
-
-        <h3>2. 常规周循环贴墙模板（贴合 40% 听 / 25% 读 / 20% 写 / 15% 口配比）</h3>
-        <h4>📌 工作日 🟢 标准日（1.5h = 90 分钟）</h4>
-        <ul>
-          <li><strong>早通勤（15–20m）：</strong>背词 App 雅思高频词（新词 25–30 个 + 复习旧词）。</li>
-          <li><strong>午休碎片（15m）：</strong>周一/三/五刷 Anki 同义替换卡；周二/四过 2 个雅思哥口语 Part 1 或看 1 篇 IELTS Liz 写作范文结构。</li>
-          <li><strong>晚间黄金 50–55m（单科深挖，减少大脑切换）：</strong>
-            <ul>
-              <li><strong>周一 / 周三 / 周五晚（听力 40% 主场）：</strong>电脑端听力限时半套/全套 + 答案句单句循环盲打精听。</li>
-              <li><strong>周二晚（阅读 25% 保持手感）：</strong>电脑限时做 2 篇阅读（38m）+ 错题替换入 Anki（17m）。</li>
-              <li><strong>周四晚（写作 20% 输出）：</strong>记事本限时写 1 篇小作文或大作文（20–40m）+ 立刻 AI 批改订正（15–20m）。</li>
-            </ul>
-          </li>
-          <li><strong>睡前（10m）：</strong>抽 1 个口语母题录音 1 遍，或盲听 1 段做过的剑雅旧音频磨耳朵。</li>
-        </ul>
-
-        <h4>📌 常规周末（每日 3.0h，周六日合计 6.0h）</h4>
-        <ul>
-          <li><strong>周六上午（09:00–11:00）：</strong>Phase 1–2 电脑连刷 1 套《剑17–19》听+读；<strong>Phase 3 改为 09:00–11:30 完整 2.5h 全真连考（听+读+写）</strong>。</li>
-          <li><strong>周六下午（1.0h）：</strong>精析周六套题听力错句与阅读替换。</li>
-          <li><strong>周日上午（2.0h）：</strong>写 1 篇大作文并 AI 纠错重写（75m）+ 口语 2–3 个母题串题录音（45m）。</li>
-          <li><strong>周日下午（1.0h）：</strong>清空本周 Anki 积压 + 复盘写作高频错清单 + 排好下周绿/黄日计划（<strong>周日 16:00 起强制彻底休息</strong>，防过劳弃考）。</li>
-        </ul>
-
-        <h3>3. 三档弹性日课 + 断更 3–7 天无痛重启 SOP</h3>
-        <p>上班族最怕加班 3 天没学就内疚弃坑。每天下班前 10 秒按体力自动切档，<strong>选任何一档都算今日合规</strong>：</p>
-        <ul>
-          <li>🟢 <strong>标准日（1.5h）：</strong>正常下班，按上方模板执行（每周保底 3–4 天）。</li>
-          <li>🟡 <strong>加班保底日（20 分钟）：</strong>加班到 21:00+ 时启用——<strong>背词 App 新词调为 0，只花 10 分钟复习旧词</strong> + 睡前洗漱 <strong>10 分钟听一段以前精听过的旧音频或口语跟读 1 个母题</strong>。只保语感不断链，零愧疚感。</li>
-          <li>🔴 <strong>完全停摆日（0 分钟）：</strong>连续出差/通宵/生病时彻底合上书，关掉 App 提醒安心休息（15%–20% 断更损耗已经算在学时账本里了）。</li>
-          <li>🔁 <strong>断更 3–7 天重启铁律：回来第一晚绝对不补欠账！</strong>
-            <ul>
-              <li><strong>第 1 晚（30m 降维热身）：</strong>若背词积压超 200 词，把复习上限临时调成 <strong>50–60 词、新词 0</strong> 分 3 天消化；拿出 1 篇<strong>以前做过的剑雅旧文章或旧听力</strong>重听/重读 15 分钟消除排斥感。</li>
-              <li><strong>第 2 晚（50m 轻切正轨）：</strong>在计划表上直接划掉断更日任务，只保留最高优先级的 <strong>听力精听 + 阅读定位</strong>，先做 1 篇 Passage 1 或 2 个 Part 听力重建掌控感。</li>
-              <li><strong>第 3 天起：</strong>丝滑切回 🟢 标准日即可。</li>
-            </ul>
-          </li>
-        </ul>
-      </div>
-    </details>
-
-    <!-- 第四章 -->
-    <details class="manual-sec" id="sec-4" open>
-      <summary>四、2026.9 后大陆全机考必练肌肉记忆（直接多保 0.5 分！）</summary>
-      <div class="manual-body">
-        <div class="step-card">
-          <strong>1. 🎧 听力机考：没有 10 分钟誊写时间，只给 2 分钟检查！</strong>
-          <ul>
-            <li>从第一天起练<strong>“边听边直接在电脑框打字”</strong>，绝不在草稿纸抄完再往电脑搬（2 分钟绝对抄不完 40 题）。</li>
-            <li>填完一空直接按 <code>Tab</code> 键跳下一空，比鼠标点击快 3 倍。</li>
-            <li>最后 2 分钟按顺序速查：① <strong>字数限制</strong>（如 <em>ONE WORD AND/OR A NUMBER</em>）；② <strong>单复数 <code>-s/-es</code> 与拼写</strong>（实在拿不准大小写时，雅思听力<strong>全大写</strong>官方完全允许）。</li>
-          </ul>
-        </div>
-        <div class="step-card">
-          <strong>2. 📖 阅读机考：吃透左右分屏 + 高亮 + 复制粘贴红利</strong>
-          <ul>
-            <li>左侧文章、右侧题目无需来回翻页！扫读到定位句立刻右键 <code>Highlight</code> 标亮。</li>
-            <li>原文词填空题优先用 <code>Ctrl+C</code> / <code>Ctrl+V</code> 直接把左侧答案词粘贴进答题框（若个别模拟站禁粘贴则逐字母核对），零成本杜绝手敲拼写错误，粘贴后顺手确认没多带标点。</li>
-            <li>考前务必在 <a href="https://www.chinaielts.org/prepare/ielts-practice-tests" target="_blank" rel="noopener">官方在线模拟试题</a> 练熟 <em>Heading</em> 拖拽题操作。</li>
-          </ul>
-        </div>
-        <div class="step-card">
-          <strong>3. ✍️ 写作机考：关掉自动纠错 + 先搭四段骨架 + 紧盯实时字数</strong>
-          <ul>
-            <li>机考<strong>没有</strong>红色拼写波浪线，平时一律用<strong>纯记事本</strong>或机考软件练盲打，目标速度 <strong>25–30 词/分钟</strong>。</li>
-            <li>先用 3 分钟敲完 4 段首句和主题句（确保绝不跑题），再利用电脑任意插入修改的优势往中间填论据。</li>
-            <li>紧盯右下角 <code>Word Count</code>：小作文稳写 <strong>170–190 词</strong>，大作文稳写 <strong>270–300 词</strong>；最后 5 分钟专查 <strong>三单 <code>-s</code>、时态一致、逗号粘连（两个完整句不能只用逗号连）、可数名词冠词/复数</strong>。</li>
-          </ul>
-        </div>
-        <div class="step-card">
-          <strong>4. 🗣️ 口语视频通话：礼貌确认不扣分 + 4 词草稿法</strong>
-          <ul>
-            <li>隔音单间戴降噪耳机与真人考官视频连线：试音声音小<strong>立刻举手调大</strong>；听不清问题可用 <em>"Sorry, could you please say that again?"</em>（Part 1/3 礼貌确认不扣分）。</li>
-            <li>说话时自然看向屏幕考官眼睛，<strong>Part 2 桌面草稿纸只写 4 个关键词</strong>（Who/What + 3 个细节词），瞄一眼自然说满 1.5–2 分钟。</li>
-          </ul>
-        </div>
-        <div class="step-card">
-          <strong>5. ⚡ 考前 48 小时 &amp; 考后 3–5 天应急闭环</strong>
-          <ul>
-            <li><strong>考前 48h：</strong>核对准考证与身份证原件有效期；带一件易穿脱外套（机考考场空调往往极冷，防止冻僵手指掉打字速度）。</li>
-            <li><strong>考后 3–5 天出分：</strong>若总分 ≥ 6.5，直接欢呼上岸；若总分 6.0 且仅差 0.5 分（例如 <code>R7.0 + L6.5 + W5.5 + S5.5 = 24.5</code>，只差单科提 0.5 分即达 25.0 进位 6.5），确认目标方接受 <a href="https://www.chinaielts.org/book-ielts/one-skill-retake" target="_blank" rel="noopener">单科重考（OSR）</a> 后，<strong>60 天内花 1400 元单冲听力到 7.0 或阅读到 7.5</strong>，3 周即可精准补齐 6.5！</li>
-          </ul>
-        </div>
-
-        <div class="callout" style="margin-top:14px;">
-          <strong>写在最后：</strong>你有 2023 考研英语二 69 分的阅读与书面底子、没有卡死人的小分门槛，还有春节 9 天实打实的 31.5 小时闭关窗口——这一局的牌面比绝大多数在职考生好太多。<strong>只要按表守住听力 40% 精力、用好春节 9 天冲刺、加班日切 🟡 20 分钟不断链</strong>，2027 年 3 月下旬一次直出 6.5，完全在你的掌控之中！
-        </div>
-      </div>
-    </details>
+    </div>
   </section>
 
-  <!-- ==================== TAB 4: 资源导航与采购清单 ==================== -->
+  <!-- ==================== TAB 4: 直达视频库、三大题库评测与采购清单 ==================== -->
   <section id="tab-resources" class="tab-panel">
-    <!-- 319-450元黄金采购清单 -->
+    <!-- 1. 15 条全网实测 HTTP 200 B站直达视频库 -->
     <div class="card">
       <div class="card-head">
         <div>
-          <h2 class="card-title">🛒 319–450 元黄金预算采购清单（可勾选记账）</h2>
-          <p class="card-sub">不含考试报名费 1990 元；每分钱都花在提分反馈上，零浪费！</p>
+          <h2 class="card-title">🎬 15 条实测 B 站直达视频库（全部 HTTP 200 · 点开直接播）</h2>
+          <p class="card-sub">彻底告别搜索页与冗长废话课，按科目与冲刺阶段精准卡片化；只看当下需要的 1–2 个切片，立刻回真题实战！</p>
+        </div>
+        <span class="pill green">15/15 实测可播</span>
+      </div>
+
+      <div class="chip-row no-print" id="videoFilterRow">
+        <button type="button" class="chip active" data-vcat="all" onclick="filterVideos('all')">全部视频 (15)</button>
+        <button type="button" class="chip" data-vcat="L" onclick="filterVideos('L')">🎧 听力 (3)</button>
+        <button type="button" class="chip" data-vcat="R" onclick="filterVideos('R')">📖 阅读 (5)</button>
+        <button type="button" class="chip" data-vcat="W" onclick="filterVideos('W')">✍️ 写作 (4)</button>
+        <button type="button" class="chip" data-vcat="S" onclick="filterVideos('S')">🗣️ 口语 (3)</button>
+      </div>
+      <div id="videosContainer"></div>
+    </div>
+
+    <!-- 2. 九分学长 / ZYZ / 虾滑 客观评测与穿插用法 -->
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">🔥 热门三大体系客观评测与在职穿插边界（九分学长 / ZYZ / 虾滑）</h2>
+          <p class="card-sub">拒绝盲目跟风！拆解各自王牌科目、优缺点与“绝不挤占剑16–21复盘”的介入时机</p>
+        </div>
+        <span class="pill yellow">第 5 周起精准穿插</span>
+      </div>
+
+      <div class="review-grid">
+        <div class="review-card">
+          <h3><span>🎓 九分学长（写作逻辑 + 考雅机考）</span><span class="pill">推荐：机考+写作逻辑</span></h3>
+          <p><strong>核心强项：</strong>写作段落扩展逻辑（因果/条件/对比/让步）直白好懂 + 旗下考雅机考桌面/网页界面高度还原真实分屏与高亮。</p>
+          <ul>
+            <li><strong>👍 优点：</strong>帮卡 5.5 考生快速搭起大作文论证链，机考性价比高。</li>
+            <li><strong>👎 缺点：</strong>死背现成高分句易“模板痕过重”；听/读/口缺个性化纠错，部分民间机经解析有错漏。</li>
+            <li><strong>🧭 穿插用法：</strong>第 1–4 周不用；<strong>第 5 周起（尤其 2/14 春节后至 3/27）</strong>每周 1–2 次用其机考界面练限时适应，写作卡壳时只借其扩展逻辑，写完仍丢 AI 逐句改语法！</li>
+          </ul>
+        </div>
+
+        <div class="review-card">
+          <h3><span>📰 ZYZ 雅思阅读（民间高频回忆库）</span><span class="pill green">王牌：阅读 P2/P3</span></h3>
+          <p><strong>核心强项：</strong>机考圈公认的近期考场高频阅读回忆题库（网页左右分屏免费共享），贴近近期真实考情与同义替换。</p>
+          <ul>
+            <li><strong>👍 优点：</strong>题量大、还原度高、屏幕扫读体验贴近考场，免费好用。</li>
+            <li><strong>👎 缺点：</strong>本质是题库而非教学课（不教定位与 F vs NG 边界），解析深度不如剑雅官方精讲。</li>
+            <li><strong>🧭 穿插用法：</strong>第 1–4 周<strong>只刷《剑16–19》</strong>练熟平行定位；<strong>考前 4–6 周（2 月中旬–3 月底）</strong>每晚穿插刷 1 篇 ZYZ 高频 P2/P3（20–25m），补同义替换进 Anki，<strong>绝不放弃剑16–21精复盘</strong>！</li>
+          </ul>
+        </div>
+
+        <div class="review-card">
+          <h3><span>🎧 虾滑听力（@Listening永不虾滑）</span><span class="pill blue">王牌：听力 P3/P4 抗压</span></h3>
+          <p><strong>核心强项：</strong>专攻雅思听力 P1–P4 真题回忆库 + 机考在线模拟，与 ZYZ 阅读并称机考党“听虾滑、读 ZYZ”。</p>
+          <ul>
+            <li><strong>👍 优点：</strong>音频清晰、机考填框切题体验还原、P3/P4 难度贴近考场且免费，抗压加餐极佳。</li>
+            <li><strong>👎 缺点：</strong>无技巧方法论教学，民间网页域名偶有维护迁移，解析偏浅。</li>
+            <li><strong>🧭 穿插用法：</strong>第 1–4 周<strong>禁止盲刷</strong>（先用剑16–18 P1–2 盲打补辨音）；<strong>第 5 周起</strong>每周抽 1 次限时做 1 套虾滑 P3/P4 抗压加餐，错句同样单句循环盲打精听！</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout warn" style="margin-top:11px;margin-bottom:0;">
+        <strong>🛡️ 防贪多底线：</strong>90 天在职备考最忌“到处收藏题库、每套只对答案不复盘”。<strong>《剑16–21》的 1:2 精复盘永远是主食</strong>，九分学长 / ZYZ / 虾滑只在第 5 周起作为“机考界面适应 + 新题抗压加餐”精准穿插！
+      </div>
+    </div>
+
+    <!-- 3. 官方全机考 / 刷题 / 墨墨 / AI 批改工具直达 -->
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">🔗 官方全机考、刷题精听与 AI 批改工具导航（23 条实测直达）</h2>
+          <p class="card-sub">围绕你正在用的「墨墨背单词 · 《538 考点词》」精简去重，全部新窗口直达</p>
+        </div>
+        <a class="btn btn-sm research-link no-print" href="./research.html" target="_blank" rel="noopener">📘 查看完整调研归档版 ↗</a>
+      </div>
+
+      <div class="chip-row no-print" id="resFilterRow">
+        <button type="button" class="chip active" data-cat="all" onclick="filterResources('all')">全部工具 (23)</button>
+        <button type="button" class="chip" data-cat="official" onclick="filterResources('official')">🏛️ 官方机考/报名 (8)</button>
+        <button type="button" class="chip" data-cat="practice" onclick="filterResources('practice')">🎧 刷题/精听/墨墨/Anki (9)</button>
+        <button type="button" class="chip" data-cat="writing" onclick="filterResources('writing')">✍️ 写作AI/范文/应急外教 (6)</button>
+      </div>
+      <div id="resourcesContainer"></div>
+    </div>
+
+    <!-- 4. 280-380 元极简黄金预算采购清单 -->
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">🛒 280–380 元极简黄金预算采购清单（可勾选记账）</h2>
+          <p class="card-sub">不含 1990 元报名费；已在墨墨刷《538 考点词》，直接省去纸质词书与阅读总纲重复消费！</p>
         </div>
         <span class="pill" id="buySummaryPill">核心已购 0/4 · 已花 ¥0</span>
       </div>
       <div id="purchaseListContainer"></div>
 
       <div class="callout danger" style="margin-top:12px;margin-bottom:0;">
-        <strong>❌ 针对你的背景，这 5 类钱“一分都不用花”（时间与金钱黑洞）：</strong>
+        <strong>❌ 针对你的背景，这 5 类钱“一分都不用花”：</strong>
         <ul style="margin:6px 0 0;padding-left:18px;">
-          <li><strong>《剑桥英语在用》等语法书不用买：</strong>考研二 69 分的书面语法足够支撑 6.5，偶尔忘掉的从句用法直接 B 站搜 10 分钟切片查漏即可。</li>
-          <li><strong>四级/六级/8000 词大部头词书（如红宝书）不用买：</strong>纯属重复建设，直接用免费背词 App 刷雅思高频词 +《538 考点词》。</li>
-          <li><strong>前期口语外教课不用买：</strong>没有口语 6.0 小分限制！先靠雅思哥题库 + 8 个万能母题稳住 5.0–5.5；仅在 2/20 模考口语 &lt; 5.0 时才考前加购 2–3 节应急模考。</li>
-          <li><strong>《剑4–14》与整本《雅思王语料库》不用碰：</strong>旧题参考价值低，上班族直接用《剑16–21》真题答案句精听效率更高。</li>
-          <li><strong>上百小时全科录播课、“不过包退”大班课、淘宝 15–30 元廉价助教改作文：</strong>直接拉黑，全都是时间或金钱黑洞。</li>
+          <li><strong>纸质《538 考点词》与四/六级大部头词书不用买：</strong>你已在墨墨背单词推进《538 考点词》，直接坚持刷到底即可。</li>
+          <li><strong>《剑桥英语在用》等厚语法书不用买：</strong>考研二 69 分书面语法完全够用，偶忘知识点现查现补。</li>
+          <li><strong>前期口语外教课不用买：</strong>无口语小分门槛！先用 6 母题串雅思哥题库稳 5.0–5.5；仅 2/20 模考口语 &lt; 5.0 才应急加购 2–3 节。</li>
+          <li><strong>《剑4–14》与整本《雅思王语料库》不用碰：</strong>旧题参考价值低，上班族直接精听《剑16–21》错句提分更快。</li>
+          <li><strong>高价“不过包退”大班课、上百小时录播课、淘宝 15–30 元廉价助教改作文：</strong>全是时间与金钱黑洞。</li>
         </ul>
       </div>
-    </div>
-
-    <!-- 33条实测有效直达链接 -->
-    <div class="card">
-      <div class="card-head">
-        <div>
-          <h2 class="card-title">🔗 全部 33 条实测有效直达链接导航</h2>
-          <p class="card-sub">点击直达新窗口打开；只保留高频实战工具，按场景分类速查</p>
-        </div>
-        <a class="btn btn-sm research-link no-print" href="./research.html" target="_blank" rel="noopener">📘 查看完整调研归档版（44条链接）↗</a>
-      </div>
-
-      <div class="chip-row no-print" id="resFilterRow">
-        <button type="button" class="chip active" data-cat="all" onclick="filterResources('all')">全部 (33)</button>
-        <button type="button" class="chip" data-cat="official" onclick="filterResources('official')">🏛️ 官方机考/报名 (8)</button>
-        <button type="button" class="chip" data-cat="bilibili" onclick="filterResources('bilibili')">📺 B站名师切片 (9)</button>
-        <button type="button" class="chip" data-cat="practice" onclick="filterResources('practice')">🎧 刷题/精听/背词 (10)</button>
-        <button type="button" class="chip" data-cat="writing" onclick="filterResources('writing')">✍️ 写作AI/范文/外教 (6)</button>
-      </div>
-
-      <div id="resourcesContainer"></div>
     </div>
   </section>
 
   <!-- ==================== TAB 5: 手机电脑同步中心 ==================== -->
   <section id="tab-sync" class="tab-panel">
-    <!-- 模块 1：AI 复盘诊断卡（专为 Gemini / Antigravity 打造） -->
+    <!-- 模块 1：AI 复盘诊断卡 -->
     <div class="card" style="background:linear-gradient(135deg,var(--primary-soft),var(--surface));border-color:var(--primary-border);">
       <div class="card-head">
         <div>
           <h2 class="card-title">🤖 一键复制 AI 复盘诊断卡（发给 Gemini / Antigravity）</h2>
-          <p class="card-sub">实时汇总学时配速、最近 7 天打卡、四科偏科预警、清单进度与算分器拼图；自动剥离任何私密 Token</p>
+          <p class="card-sub">实时汇总 3/27 目标配速、近 7 天打卡、四科偏科预警、清单进度与算分器拼图；自动剥离任何私密 Token</p>
         </div>
         <span class="pill">随时找 AI 教练复盘</span>
       </div>
@@ -1965,7 +2393,7 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
       </details>
     </div>
 
-    <!-- 模块 2：GitHub 私有 Gist 极简全自动云同步（只填 1 个 Token，免抄 Gist ID） -->
+    <!-- 模块 2：GitHub 私有 Gist 极简全自动云同步 -->
     <div class="card">
       <div class="card-head">
         <div>
@@ -1988,13 +2416,13 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
             第 2 步：粘贴 GitHub Personal Access Token（仅存本机浏览器，导出数据与云端 JSON 绝不包含 Token）
           </label>
           <div style="display:flex;gap:6px;">
-            <input type="password" id="gistTokenInput" class="input-text" placeholder="粘贴 ghp_xxxxxxxxxxxxxxxxxxxx 后直接点下方蓝色主按钮">
+            <input type="password" id="gistTokenInput" class="input-text" placeholder="粘贴 ghp_ 开头的个人 Token 后直接点下方主按钮">
             <button type="button" class="btn" onclick="toggleTokenVis()" style="flex-shrink:0;" title="显示或隐藏 Token">👁️</button>
           </div>
         </div>
-        <label class="check-item" style="margin:0;">
+        <label class="check-item" style="margin:0;cursor:pointer;">
           <input type="checkbox" id="gistAutoSync" checked onchange="saveGistConfig(true)">
-          <span class="check-text"><strong>开启自动静默双向同步（默认开启）</strong>：每次打开网页自动从云端拉取合并；每次保存打卡、勾选清单、拖动算分器 <strong>2 秒后防抖静默上传</strong>，离线时自动暂存本机、联网即同步！</span>
+          <span class="check-body"><span class="check-main-txt"><strong>开启自动静默双向同步（默认开启）</strong>：每次打开网页自动从云端拉取合并；每次保存打卡、勾选清单、拖动算分器 <strong>2 秒后防抖静默上传</strong>，离线时自动暂存本机、联网即同步！</span></span>
         </label>
       </div>
 
@@ -2009,7 +2437,7 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
       <details style="margin-top:12px;border:1px solid var(--border);border-radius:11px;padding:10px 12px;background:var(--surface-2);">
         <summary style="cursor:pointer;font-weight:700;font-size:13px;">⚙️ 高级同步信息（全自动托管 · 平时无需手动填写）</summary>
         <div style="margin-top:9px;font-size:12.5px;color:var(--text-2);line-height:1.6;">
-          <div><strong>统一云端私密文件名：</strong><code>ielts65_tracker_sync_v1.json</code>（<code>public: false</code> 仅自己可见，与工作区 Antigravity 本地脚本 <code>一键配置并查看云端进度.bat</code> 100% 互通）</div>
+          <div><strong>统一云端私密文件名：</strong><code>ielts65_tracker_sync_v1.json</code>（<code>public: false</code> 仅自己可见，<code>schemaVersion: 2</code>，与工作区 Antigravity 脚本 100% 互通）</div>
           <div style="margin-top:6px;"><strong>当前自动绑定的私有 Gist ID：</strong><code id="gistIdDisplay">尚未绑定（点上方「一键自动绑定并同步」自动发现或新建）</code></div>
           <div style="margin-top:8px;">
             <label for="gistIdInput" style="display:block;font-size:12px;color:var(--text-muted);margin-bottom:4px;">手动指定/覆盖 Gist ID（正常情况请留空，由系统自动检索）：</label>
@@ -2019,12 +2447,12 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
       </details>
     </div>
 
-    <!-- 模块 3：GitHub Pages 3 分钟零代码拖拽上线 + iPhone 14 / 小米 13 变身独立 App -->
+    <!-- 模块 3：GitHub Pages 3 分钟零代码拖拽上线 -->
     <div class="card">
       <div class="card-head">
         <div>
           <h2 class="card-title">🚀 GitHub Pages 3 分钟拖拽上线 + iPhone 14 / 小米 13 变身独立 App</h2>
-          <p class="card-sub">零编程、零命令行！直接拖拽 <code>ielts-github-pages</code> 文件夹内文件上线，永久免费 HTTPS</p>
+          <p class="card-sub">零编程、零命令行！直接拖拽 <code>ielts-github-pages</code> 文件夹内文件上线，永久免费 HTTPS（v2 已自动升级 PWA 缓存）</p>
         </div>
         <span class="pill">PWA 原生图标体验</span>
       </div>
@@ -2040,32 +2468,31 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
       <div class="step-card">
         <strong>Step 2 · 零代码拖拽上传全部部署文件（1 分钟）</strong>
         <ol style="font-size:13.5px;margin:4px 0 0;padding-left:20px;line-height:1.65;">
-          <li>在新建好的空仓库页面，点蓝色链接 <strong>uploading an existing file</strong>（或已有文件时点右上角 <strong>Add file → Upload files</strong>）。</li>
-          <li>打开电脑工作区里的 <code>ielts-github-pages</code> 文件夹，<strong>全选里面所有 8 个文件</strong>（<code>index.html</code>、<code>research.html</code>、<code>manifest.json</code>、<code>sw.js</code>、<code>icon.svg</code>、<code>icon-192.png</code>、<code>icon-512.png</code>、<code>.nojekyll</code>），一次性拖进网页虚线框！</li>
-          <li>等进度条走完，拉到最底部点绿色按钮 <strong>Commit changes</strong>。</li>
+          <li>在仓库页面点 <strong>uploading an existing file</strong>（或已有文件时点右上角 <strong>Add file → Upload files</strong>）。</li>
+          <li>打开电脑工作区里的 <code>ielts-github-pages</code> 文件夹，<strong>全选里面所有文件</strong>（<code>index.html</code>、<code>research.html</code>、<code>manifest.json</code>、<code>sw.js</code>、<code>icon.svg</code>、<code>icon-192.png</code>、<code>icon-512.png</code>、<code>.nojekyll</code>），一次性拖进网页虚线框！</li>
+          <li>拉到最底部点绿色按钮 <strong>Commit changes</strong>。</li>
         </ol>
       </div>
 
       <div class="step-card">
         <strong>Step 3 · 开启 GitHub Pages 获取专属网址（30 秒）</strong>
         <ol style="font-size:13.5px;margin:4px 0 0;padding-left:20px;line-height:1.65;">
-          <li>点仓库顶部菜单 <strong>Settings</strong> → 左侧选 <strong>Pages</strong>。</li>
-          <li>在 <strong>Build and deployment → Branch</strong> 下拉框选 <code>main</code>，旁边文件夹保持 <code>/ (root)</code>，点 <strong>Save</strong>。</li>
-          <li>等待约 1–2 分钟刷新本页，顶部就会出现你的专属 HTTPS 永久网址：<code>https://你的用户名.github.io/ielts65/</code>！</li>
+          <li>点仓库顶部菜单 <strong>Settings</strong> → 左侧选 <strong>Pages</strong> → Branch 选 <code>main</code>、文件夹保持 <code>/ (root)</code> → 点 <strong>Save</strong>。</li>
+          <li>等待 1–2 分钟刷新本页，顶部即出现专属 HTTPS 永久网址：<code>https://你的用户名.github.io/ielts65/</code>！</li>
         </ol>
       </div>
 
       <div class="step-card" style="margin-bottom:0;">
         <strong>Step 4 · iPhone 14 &amp; 小米 13 添加到主屏幕（告别浏览器地址栏！）</strong>
         <ol style="font-size:13.5px;margin:4px 0 0;padding-left:20px;line-height:1.65;">
-          <li><strong>📱 iPhone 14（Safari）：</strong>用自带 Safari 打开上述网址 → 点底部正中央<strong>「分享按钮（方框+向上箭头）」</strong>→ 下滑点<strong>「添加到主屏幕」</strong>→ 点「添加」。桌面立刻出现深翡翠绿 <strong>6.5</strong> 圆角图标，全屏独立运行！</li>
-          <li><strong>📱 小米 13（Chrome / Edge / 小米浏览器）：</strong>打开同一网址 → 点右上角菜单 → 选<strong>「安装应用」</strong>或<strong>「添加到主屏幕」</strong>即可生成独立桌面图标。</li>
-          <li><strong>☁️ 三端秒连：</strong>在电脑、iPhone 14、小米 13 各自打开本页 → 进「同步中心」粘贴同一个 <code>ghp_...</code> Token → 点<strong>「🚀 一键自动绑定并同步」</strong>，从此任意设备打卡 2 秒自动云端互通！</li>
+          <li><strong>📱 iPhone 14（Safari）：</strong>打开上述网址 → 点底部正中央<strong>「分享按钮」</strong>→ <strong>「添加到主屏幕」</strong>→ 添加，桌面即现深翡翠绿 <strong>6.5</strong> 独立图标！</li>
+          <li><strong>📱 小米 13（Chrome / Edge / 小米浏览器）：</strong>打开同一网址 → 右上角菜单 → <strong>「安装应用 / 添加到主屏幕」</strong>。</li>
+          <li><strong>☁️ 三端秒连：</strong>电脑、iPhone 14、小米 13 各自贴入同一 <code>ghp_...</code> Token → 点<strong>「🚀 一键自动绑定并同步」</strong>，从此任意设备打卡 2 秒自动云端互通！</li>
         </ol>
       </div>
     </div>
 
-    <!-- 模块 4：离线兜底（微信口令 3 秒跨端同步 + JSON 本地备份） -->
+    <!-- 模块 4：离线兜底 -->
     <div class="card">
       <div class="card-head">
         <div>
@@ -2105,15 +2532,15 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
   </button>
   <button type="button" class="nav-tab" data-tab="checklists" onclick="switchTab('checklists')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-    <span>清单算分</span>
+    <span>每日清单</span>
   </button>
   <button type="button" class="nav-tab" data-tab="manual" onclick="switchTab('manual')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-    <span>作战手册</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H15.5"/><path d="M6 8.5V15a3 3 0 0 0 3 3h6.5"/></svg>
+    <span>树状总纲</span>
   </button>
   <button type="button" class="nav-tab" data-tab="resources" onclick="switchTab('resources')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-    <span>资源采购</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+    <span>视频采购</span>
   </button>
   <button type="button" class="nav-tab" data-tab="sync" onclick="switchTab('sync')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
@@ -2130,14 +2557,14 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
     </div>
     <div class="callout warn" style="margin-top:0;">
       <strong>铁律：回来第一晚绝对不补欠账！</strong><br>
-      你的学时账本里早就提前扣除了 <strong>15%–20% 上班族加班断更损耗</strong>，断更几天完全在作战预案之内，彻底抛弃内疚感！
+      你的新学时账本已经提前扣除了 <strong>15%–20% 加班损耗</strong> 且按 <strong>65% 可学周末</strong> 预留了忙碌周末豁免空间，断更几天完全在预案之内！
     </div>
 
     <div class="step-card">
       <strong>Step 1 · 第 1 晚（30 分钟降维热身 · 消除排斥感）</strong>
       <ul style="margin:4px 0 0;padding-left:18px;font-size:13.5px;">
-        <li>若背词 App 积压超过 200 词：立刻把每日复习上限临时调成 <strong>50–60 词、新词调为 0</strong>，分 3 天慢慢消化。</li>
-        <li>拿出 1 篇<strong>以前做过的剑雅旧文章或旧听力</strong>，轻松重听/重读 15 分钟找回熟悉感，不碰任何新难题！</li>
+        <li>若<strong>墨墨背单词</strong>积压超过 200 词：立刻把每日复习上限临时调成 <strong>50–60 词、新词调为 0</strong>，分 3 天慢慢消化。</li>
+        <li>拿出 1 篇<strong>以前做过的剑雅旧文章或旧听力</strong>，轻松重听/重读 15 分钟找回熟悉感，绝不碰任何新难题！</li>
       </ul>
     </div>
 
@@ -2145,14 +2572,14 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
       <strong>Step 2 · 第 2 晚（50 分钟轻切正轨 · 重建掌控感）</strong>
       <ul style="margin:4px 0 0;padding-left:18px;font-size:13.5px;">
         <li>在计划表上直接大方划掉断更日的任务，绝不回头补。</li>
-        <li>只保留最高优先级的 <strong>听力精听 + 阅读定位</strong>：先做 1 篇简单的 Passage 1 或 2 个 Part 听力，把节奏拉顺。</li>
+        <li>只保留最高优先级的 <strong>听力精听 + 阅读定位</strong>：先做 1 篇 Passage 1 或 2 个 Part 听力把节奏拉顺。</li>
       </ul>
     </div>
 
     <div class="step-card">
       <strong>Step 3 · 第 3 天起（丝滑切回常规节奏）</strong>
       <ul style="margin:4px 0 0;padding-left:18px;font-size:13.5px;">
-        <li>正常下班走 <strong>🟢 标准日（1.5h）</strong>；如又遇加班 21:00+，立刻切 <strong>🟡 保底日（20 分钟只复习旧词+听旧音频）</strong>，守住不断链就是胜利！</li>
+        <li>正常工作日走 <strong>🟢 1.25h 标准日</strong>（早20m墨墨 + 晚通勤10m + 晚间45m）；遇加班 21:00+ 立刻切 <strong>🟡 20m 保底日</strong>；忙碌周末直接点 <strong>🔴 0h 豁免</strong>，守住不断链就是胜利！</li>
       </ul>
     </div>
 
@@ -2187,7 +2614,7 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
 (function() {
   'use strict';
 
-  /* ================= 1. 安全本地存储封装（防 iOS 隐私模式/QuickLook 崩溃） ================= */
+  /* ================= 1. 安全本地存储封装（100% 兼容原有 STORAGE_KEY） ================= */
   var memStore = {};
   var storageAvailable = true;
   var STORAGE_KEY = 'ielts65_sprint_state_v1';
@@ -2221,16 +2648,44 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
     }
   };
 
-  /* ================= 2. 静态工程数据（严格100%忠实于源作战手册） ================= */
+  /* ================= 2. 权威 v2 数据源（Python 重算学时 + 15 条实测 HTTP 200 BV 视频） ================= */
   var SPRINT_START = '2026-12-18';
   var SPRINT_END = '2027-03-27';
   var MOCK_DATE = '2027-02-20';
 
   var EXAM_TARGETS = {
-    '2027-02-28': { label: '2027-02-28 (2月底紧绷)', targetH: 129, totalDays: 72 },
-    '2027-03-06': { label: '2027-03-06 (抢跑备选)', targetH: 138, totalDays: 78 },
-    '2027-03-20': { label: '2027-03-20 (主推窗口①)', targetH: 160, totalDays: 92 },
-    '2027-03-27': { label: '2027-03-27 (主推窗口②)', targetH: 172, totalDays: 99 }
+    '2027-02-28': {
+      label: '2027-02-28 (高危慎选 · 仅104–108.6h)',
+      targetH: 109,
+      totalDays: 72,
+      netBase: '104.0–108.6h',
+      netFull: '113.2–118.3h',
+      risk: 'high'
+    },
+    '2027-03-06': {
+      label: '2027-03-06 (抢跑备选 · 110.6–115.5h)',
+      targetH: 116,
+      totalDays: 78,
+      netBase: '110.6–115.5h',
+      netFull: '120.8–126.4h',
+      risk: 'mid'
+    },
+    '2027-03-20': {
+      label: '2027-03-20 (次推窗口 · 126.8–132.8h)',
+      targetH: 133,
+      totalDays: 92,
+      netBase: '126.8–132.8h',
+      netFull: '139.0–145.7h',
+      risk: 'low'
+    },
+    '2027-03-27': {
+      label: '2027-03-27 (主推窗口 · 134.9–141.4h)',
+      targetH: 142,
+      totalDays: 99,
+      netBase: '134.9–141.4h',
+      netFull: '148.1–155.4h',
+      risk: 'best'
+    }
   };
 
   var SPECIAL_DAYS = {
@@ -2251,10 +2706,10 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
     '2027-02-14': { tag: '调休班', cls: 'work' },
     '2027-02-20': { tag: '生死模考', cls: 'mock', isMock: true },
     '2027-02-21': { tag: '模考复盘', cls: 'mock', isMock: true },
-    '2027-02-28': { tag: '备选考', cls: '' },
+    '2027-02-28': { tag: '高危考', cls: '' },
     '2027-03-06': { tag: '抢跑考', cls: '' },
-    '2027-03-20': { tag: '主推考①', cls: '' },
-    '2027-03-27': { tag: '主推考②', cls: '' }
+    '2027-03-20': { tag: '次推考', cls: '' },
+    '2027-03-27': { tag: '主推考', cls: '' }
   };
 
   var SUBJECTS = [
@@ -2264,212 +2719,724 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
     { key: 'S', name: '🗣️ 口语', targetPct: 15, color: '#9333EA' }
   ];
 
-  // 第 1 周逐日启动清单（12/18 - 12/24，22个具体可勾选子项）
+  // 15 条全网实测 HTTP 200 + 标题 100% 匹配 B 站直达视频（0 废话，直接播放）
+  var BV_VIDEOS = [
+    // 听力 (3)
+    {
+      cat: 'L', stage: '第 1 周（Day 1–3）', dur: '5m · 3,644 播放',
+      up: '快乐星球酋长uu',
+      title: '雅思听力填空题做题技巧以及精听技巧总结！！（何琼老师第一节 两个半小时课程精华）',
+      desc: '极高密度 5 分钟浓缩精听与填空预判，第 1 晚立刻看完开练。',
+      url: 'https://www.bilibili.com/video/BV16ChLemEs9/'
+    },
+    {
+      cat: 'L', stage: '第 1–4 周（按需选分P）', dur: '17P · 690 播放',
+      up: '小熊来碗鸡汤',
+      title: '【雅思听力网课】2025年何琼雅思听力网课全集，何琼雅思听力提分必看！B站最全最细自学雅思听力全套教程',
+      desc: '只挑「地图题定位」与「单选排除」对应分 P 看，绝不从头全刷！',
+      url: 'https://www.bilibili.com/video/BV1aabJzPEus/'
+    },
+    {
+      cat: 'L', stage: '第 1–4 周（精简备选）', dur: '11P · 724 播放',
+      up: '橙叽_豆糕',
+      title: '【何琼雅思听力网课全集】2025年最新何琼听力技巧课！做题方法+作业讲解高清视频！',
+      desc: '11P 精简版做题方法 + 作业讲解，适合按题型快速查漏补缺。',
+      url: 'https://www.bilibili.com/video/BV1MCwJeAEZe/'
+    },
+    // 阅读 (5)
+    {
+      cat: 'R', stage: '第 1 周（建立节奏）', dur: '22m · 7,761 播放',
+      up: '雅思托福Rita老师',
+      title: '雅思平行阅读：怎样在16分钟拿下一篇阅读？掌握技巧暴力提升！',
+      desc: '手把手演示多题型并行推进，帮考研党彻底戒掉逐句慢译习惯。',
+      url: 'https://www.bilibili.com/video/BV1yL4y1T7vp/'
+    },
+    {
+      cat: 'R', stage: '第 1 周（9m 极速入门）', dur: '9m · 2,154 播放',
+      up: 'Bella老师教雅思托福',
+      title: '平行阅读法｜10分钟完成一篇雅思阅读｜过程很丝滑',
+      desc: '9 分钟无废话真题实操演示，第 1 周周末先花 9 分钟秒懂核心流程。',
+      url: 'https://www.bilibili.com/video/BV1EyxfzmEKX/'
+    },
+    {
+      cat: 'R', stage: '第 2–3 周（专杀 TFNG）', dur: '37m · 20,262 播放',
+      up: '米勒学长',
+      title: '雅思阅读公开课｜三个步骤判断题全对总分8｜有手就行的操作逻辑',
+      desc: '高赞拆解 False 与 Not Given 黄金边界，全程干货无推销废话。',
+      url: 'https://www.bilibili.com/video/BV1Hm411m78A/'
+    },
+    {
+      cat: 'R', stage: '第 3–4 周（专杀匹配题）', dur: '58m · 21,278 播放',
+      up: '米勒学长',
+      title: '雅思阅读公开课｜匹配题满分独家技巧｜一小时搞定阅读8分',
+      desc: '专治 Passage 2/3 乱序段落信息匹配与人名匹配失血点。',
+      url: 'https://www.bilibili.com/video/BV1uH4y1f7z8/'
+    },
+    {
+      cat: 'R', stage: '第 3–4 周（17m 速通备选）', dur: '17m · 16,225 播放',
+      up: 'Sun老师教雅思',
+      title: '雅思阅读匹配题 | 1招让信息匹配题变成送分题',
+      desc: '17 分钟速通信息匹配定位，适合工作日晚间快速补强。',
+      url: 'https://www.bilibili.com/video/BV1Pd4y1u7LE/'
+    },
+    // 写作 (4)
+    {
+      cat: 'W', stage: '第 1–2 周（Task 1 迁移）', dur: '121m (9P) · 388 播放',
+      up: '要下班喽',
+      title: '【Simon雅思小作文】前雅思考官Simon小作文最新版网课，附讲义',
+      desc: '重点看 P1 题型结构（Overview）与动静态图，直接对接考研二图表底子。',
+      url: 'https://www.bilibili.com/video/BV1SPYxzHEWf/'
+    },
+    {
+      cat: 'W', stage: '第 2–3 周（Task 2 四段式）', dur: '68m (5P) · 1,111 播放',
+      up: '雅思干货分享',
+      title: '【雅思大作文】Simon大作文网课合集+讲义分享',
+      desc: '极简四段式框架，68 分钟直接吃透，彻底戒除考研陈旧模板腔。',
+      url: 'https://www.bilibili.com/video/BV1TC1jYmEtw/'
+    },
+    {
+      cat: 'W', stage: '第 3–6 周（按话题查漏）', dur: '566m (22P) · 15.6万 播放',
+      up: '一个叫老马的雅思老师',
+      title: '全网雅思写作语料库大作文',
+      desc: '15.6 万播放高口碑语料，绝不全刷！只挑自己写卡壳的话题看 1–2P。',
+      url: 'https://www.bilibili.com/video/BV1pP411a7V9/'
+    },
+    {
+      cat: 'W', stage: '考前 2 周（1h 串联急救）', dur: '68m (1P) · 45,081 播放',
+      up: '小黄雅思',
+      title: '【雅思写作】速成出分秘籍，大/小作文提分+带练，1h光速提分！',
+      desc: '考前 1 小时大小作文审题与动笔带练，临考梳理动笔节奏。',
+      url: 'https://www.bilibili.com/video/BV122uEzKErm/'
+    },
+    // 口语 (3)
+    {
+      cat: 'S', stage: '12/25–01/19（换题期跟读）', dur: '146m (25P) · 3,010 播放',
+      up: '奈川苹果',
+      title: '【900句经典雅思口语】高频语句&经典场景对话，影子跟读修正学习！！！',
+      desc: '睡前 10 分钟盲听/影子跟读唤醒口腔肌肉，解决 3 年不开口的卡顿。',
+      url: 'https://www.bilibili.com/video/BV1fe411P77y/'
+    },
+    {
+      cat: 'S', stage: '01/20 起（6 母题串全库）', dur: '57m (6P) · 19.5万 播放',
+      up: '莱斯莉的英语频道',
+      title: '【合集】24年9-12月雅思口语Part 2串题精讲！6个素材串完P2题目，Part 2示例回答及素材精讲',
+      desc: '19.5 万播放爆款串题逻辑，方法直接套用 2027 年 1–4 月新题库！',
+      url: 'https://www.bilibili.com/video/BV1yS4bejELZ/'
+    },
+    {
+      cat: 'S', stage: '01/20 起（38m 一镜到底）', dur: '38m (1P) · 12,034 播放',
+      up: '海威老师',
+      title: '纯干货！任何一季雅思口语Part2卡片题 只要这6个素材就够！',
+      desc: '跨季度通用 6 母题框架，38 分钟一镜到底学完即套用。',
+      url: 'https://www.bilibili.com/video/BV1Ag411X7mh/'
+    }
+  ];
+
+  // 第 1 周逐日直达清单（兼容原有 ID，每个任务自带一键直达按钮）
   var WEEK1_DAYS = [
     {
       date: '12/18', dow: '周五晚', est: '60m',
       items: [
-        { id: 'w1-1218-1', html: '复盘已做完的《剑18》Test 1 听/读错题：逐题标出是“规则/漏拼”“没听出连读/替换”还是“超时蒙题”，确认短板分布。' },
-        { id: 'w1-1218-2', html: '下单精简纸质书（见「资源与采购清单」Tab，次日达）。' }
+        {
+          id: 'w1-1218-1',
+          text: '复盘已做完的《剑18》Test 1 听/读错题：标出是“规则/漏拼”“没听出连读”还是“超时蒙题”；顺手花 5 分钟看完何琼精听浓缩精华。',
+          links: [
+            { label: '▶ 5m何琼精听精华', url: 'https://www.bilibili.com/video/BV16ChLemEs9/', cls: 'vid' },
+            { label: '💻 新东方雅思Pro', url: 'https://ielts.koolearn.com' }
+          ]
+        },
+        {
+          id: 'w1-1218-2',
+          text: '核对 280–380 元极简采购清单（已有墨墨《538》免买纸质词书，只按需补 1 本正版剑雅真题护眼精读）。',
+          links: [
+            { label: '📱 墨墨背单词', url: 'https://www.maimemo.com/' }
+          ]
+        }
       ]
     },
     {
-      date: '12/19', dow: '周六', est: '2.5h',
+      date: '12/19', dow: '周六 (可学周末)', est: '2.5h',
       items: [
-        { id: 'w1-1219-1', html: '<strong>上午（75m）补测写作：</strong>打开电脑纯记事本（<strong>关闭自动拼写检查</strong>），限时 20m 写《剑18》T1 小作文 + 40m 写大作文；立刻丢进 <a href="https://newbeewriting.com" target="_blank" rel="noopener">NewBeeWriting</a> 或 <a href="https://www.essay.art/" target="_blank" rel="noopener">Essay.Art</a> 获取 AI 四项估分与语法错题数。' },
-        { id: 'w1-1219-2', html: '<strong>下午（45m）补测口语：</strong>打开 <a href="https://www.ieltsbro.com/" target="_blank" rel="noopener">雅思哥</a> App 随机抽 3 道 Part 1 + 1 张 Part 2，不查词典手机录音自测，听回放确认自己卡顿点。' },
-        { id: 'w1-1219-3', html: '<strong>晚间（30m）：</strong>在手机装好 <strong>1 个</strong>背词 App（墨墨/不背单词二选一，直接选“雅思核心高频词”词库）+《每日英语听力》。' }
+        {
+          id: 'w1-1219-1',
+          text: '<strong>上午（75m）补测写作：</strong>纯记事本（关闭自动纠错）限时写《剑18》T1 小作文 + 大作文，立刻丢 AI 批改拿四项估分与语法错题数。',
+          links: [
+            { label: '✍️ NewBeeWriting', url: 'https://newbeewriting.com', cls: 'ai' },
+            { label: '✍️ Essay.Art', url: 'https://www.essay.art/', cls: 'ai' }
+          ]
+        },
+        {
+          id: 'w1-1219-2',
+          text: '<strong>下午（45m）补测口语：</strong>打开雅思哥 App 随机抽 3 道 Part 1 + 1 张 Part 2，不查词典手机录音自测，听回放找卡顿点。',
+          links: [
+            { label: '🗣️ 雅思哥官网', url: 'https://www.ieltsbro.com/' }
+          ]
+        },
+        {
+          id: 'w1-1219-3',
+          text: '<strong>晚间（30m）建营配置：</strong>确认墨墨背单词已选好《538 考点词》+ 雅思听力高频词，装好《每日英语听力》与电脑端 Anki。',
+          links: [
+            { label: '📱 墨墨背单词', url: 'https://www.maimemo.com/' },
+            { label: '🎧 每日英语听力', url: 'https://www.eudic.net/v4/en/app/ting' },
+            { label: '🧠 Anki 桌面端', url: 'https://apps.ankiweb.net/' }
+          ]
+        }
       ]
     },
     {
-      date: '12/20', dow: '周日', est: '3.0h',
+      date: '12/20', dow: '周日 (可学周末)', est: '3.0h',
       items: [
-        { id: 'w1-1220-1', html: '<strong>上午（45m）熟悉全机考环境：</strong>电脑打开 <a href="https://www.chinaielts.org/about-ielts/computer" target="_blank" rel="noopener">官方机考指南</a> 与 <a href="https://www.chinaielts.org/prepare/ielts-practice-tests" target="_blank" rel="noopener">官方在线模拟试题</a>，完整试用听力打字切框、阅读右键高亮、写作字数统计；收藏 <a href="https://ielts.koolearn.com" target="_blank" rel="noopener">新东方雅思Pro</a>，安装 <a href="https://www.ieltsbro.com/" target="_blank" rel="noopener">雅思哥 PC 机考软件</a> 与 <a href="https://apps.ankiweb.net/" target="_blank" rel="noopener">Anki</a>。' },
-        { id: 'w1-1220-2', html: '<strong>上午（75m）阅读思维切换：</strong>B 站 1.5x 倍速看 <a href="https://space.bilibili.com/490933610" target="_blank" rel="noopener">刘洪波 B 站主页</a> 阅读真经核心切片，建立“平行定位+同义替换”认知。' },
-        { id: 'w1-1220-3', html: '<strong>下午（60m）听力首战精听：</strong>用《每日英语听力》做《剑16》Test 1 <strong>Part 1</strong>，把做错和没听清的句子单句循环听写 3 遍并在电脑敲出拼写。' }
+        {
+          id: 'w1-1220-1',
+          text: '<strong>上午（45m）熟悉全机考环境：</strong>实测官方机考听力打字切框、阅读右键高亮与写作字数统计，收藏新东方雅思Pro。',
+          links: [
+            { label: '🏛️ 官方机考指南', url: 'https://www.chinaielts.org/about-ielts/computer' },
+            { label: '💻 官方模拟试题', url: 'https://www.chinaielts.org/prepare/ielts-practice-tests' },
+            { label: '💻 新东方雅思Pro', url: 'https://ielts.koolearn.com' }
+          ]
+        },
+        {
+          id: 'w1-1220-2',
+          text: '<strong>上午（60m）阅读思维切换：</strong>直接看 9 分钟 Bella + 22 分钟 Rita 平行阅读法实操课，彻底戒掉考研逐句慢译！',
+          links: [
+            { label: '▶ 9m平行阅读(Bella)', url: 'https://www.bilibili.com/video/BV1EyxfzmEKX/', cls: 'vid' },
+            { label: '▶ 22m平行阅读(Rita)', url: 'https://www.bilibili.com/video/BV1yL4y1T7vp/', cls: 'vid' }
+          ]
+        },
+        {
+          id: 'w1-1220-3',
+          text: '<strong>下午（75m）听力首战精听：</strong>做《剑16》Test 1 Part 1，把错句和蒙对句单句循环听写 3 遍并在电脑盲打敲出拼写。',
+          links: [
+            { label: '🎧 网页精听大厅', url: 'https://ting.eudic.net/' },
+            { label: '▶ 5m何琼精听精华', url: 'https://www.bilibili.com/video/BV16ChLemEs9/', cls: 'vid' }
+          ]
+        }
       ]
     },
     {
-      date: '12/21', dow: '周一', est: '1.5h',
+      date: '12/21', dow: '周一 (1.25h)', est: '75m',
       items: [
-        { id: 'w1-1221-1', html: '早通勤（20m）：背词 App 雅思高频词 30 新词。' },
-        { id: 'w1-1221-2', html: '午休（15m）：背《538 考点词》第 1 组（30 词）。' },
-        { id: 'w1-1221-3', html: '晚间（55m）：<strong>主攻听力</strong>——做《剑16》Test 1 <strong>Part 2</strong> + 错句单句循环盲打精听（重点抓地图/单选干扰项）。' }
+        {
+          id: 'w1-1221-1',
+          text: '<strong>早通勤/早起（20m）：</strong>墨墨背《538 考点词》第 1 组（30 新词 + 复习旧词）。',
+          links: [{ label: '📱 墨墨背单词', url: 'https://www.maimemo.com/' }]
+        },
+        {
+          id: 'w1-1221-2',
+          text: '<strong>晚通勤（10m）：</strong>手机盲听昨日《剑16》T1 Part 1 错句磨耳朵，或刷 AnkiWeb 同义替换卡。',
+          links: [
+            { label: '🎧 每日英语听力', url: 'https://www.eudic.net/v4/en/app/ting' },
+            { label: '🧠 AnkiWeb', url: 'https://ankiweb.net/' }
+          ]
+        },
+        {
+          id: 'w1-1221-3',
+          text: '<strong>晚间（45m）主攻听力：</strong>做《剑16》Test 1 Part 2 + 错句单句循环盲打精听（卡地图/单选就挑何琼对应分 P 看 10m）。',
+          links: [
+            { label: '💻 新东方雅思Pro', url: 'https://ielts.koolearn.com' },
+            { label: '▶ 17P何琼(挑地图/单选)', url: 'https://www.bilibili.com/video/BV1aabJzPEus/', cls: 'vid' },
+            { label: '🎧 网页精听大厅', url: 'https://ting.eudic.net/' }
+          ]
+        }
       ]
     },
     {
-      date: '12/22', dow: '周二', est: '1.5h',
+      date: '12/22', dow: '周二 (1.25h)', est: '75m',
       items: [
-        { id: 'w1-1222-1', html: '早通勤（20m）：背词 App 30 新词 + 复习旧词。' },
-        { id: 'w1-1222-2', html: '午休（15m）：《538 考点词》第 2 组（30 词）。' },
-        { id: 'w1-1222-3', html: '晚间（55m）：<strong>主攻阅读</strong>——读《阅读真经总纲》前半本 + 限时 38 分钟在电脑端做《剑16》Test 1 <strong>Passage 1–2</strong>，把同义替换录入 Anki。' }
+        {
+          id: 'w1-1222-1',
+          text: '<strong>早通勤/早起（20m）：</strong>墨墨背《538 考点词》第 2 组 + 复习旧词。',
+          links: [{ label: '📱 墨墨背单词', url: 'https://www.maimemo.com/' }]
+        },
+        {
+          id: 'w1-1222-2',
+          text: '<strong>晚通勤（10m）：</strong>刷 AnkiWeb 同义替换错题卡（快速复盘昨日积累）。',
+          links: [{ label: '🧠 AnkiWeb', url: 'https://ankiweb.net/' }]
+        },
+        {
+          id: 'w1-1222-3',
+          text: '<strong>晚间（45m）主攻阅读：</strong>电脑限时 36m 用平行阅读法做《剑16》T1 Passage 1–2，剩 9m 把同义替换录入 Anki。',
+          links: [
+            { label: '💻 新东方雅思Pro', url: 'https://ielts.koolearn.com' },
+            { label: '▶ 37m米勒TFNG', url: 'https://www.bilibili.com/video/BV1Hm411m78A/', cls: 'vid' },
+            { label: '🧠 Anki 桌面端', url: 'https://apps.ankiweb.net/' }
+          ]
+        }
       ]
     },
     {
-      date: '12/23', dow: '周三', est: '1.5h',
+      date: '12/23', dow: '周三 (1.25h)', est: '75m',
       items: [
-        { id: 'w1-1223-1', html: '早通勤（20m）：背词 App 30 新词 + 复习。' },
-        { id: 'w1-1223-2', html: '午休（15m）：《538 考点词》第 3 组（30 词）+ Anki 刷卡。' },
-        { id: 'w1-1223-3', html: '晚间（55m）：<strong>主攻听力</strong>——B 站看 15 分钟 <a href="https://search.bilibili.com/all?keyword=%E4%BD%95%E7%90%BC+%E9%9B%85%E6%80%9D%E5%90%AC%E5%8A%9B" target="_blank" rel="noopener">何琼听力切片</a>“填空预判”，立刻做《剑16》Test 2 <strong>Part 1–2</strong> 并盲打精听错句。' }
+        {
+          id: 'w1-1223-1',
+          text: '<strong>早通勤/早起（20m）：</strong>墨墨背《538 考点词》第 3 组 + 复习旧词。',
+          links: [{ label: '📱 墨墨背单词', url: 'https://www.maimemo.com/' }]
+        },
+        {
+          id: 'w1-1223-2',
+          text: '<strong>晚通勤（10m）：</strong>盲听《剑16》T1 错句音频巩固连读吞音。',
+          links: [{ label: '🎧 每日英语听力', url: 'https://www.eudic.net/v4/en/app/ting' }]
+        },
+        {
+          id: 'w1-1223-3',
+          text: '<strong>晚间（45m）主攻听力：</strong>做《剑16》Test 2 Part 1–2 并盲打精听错句，有填空预判疑问看何琼精简版对应分 P。',
+          links: [
+            { label: '🎧 网页精听大厅', url: 'https://ting.eudic.net/' },
+            { label: '▶ 11P何琼精简版', url: 'https://www.bilibili.com/video/BV1MCwJeAEZe/', cls: 'vid' },
+            { label: '💻 新东方雅思Pro', url: 'https://ielts.koolearn.com' }
+          ]
+        }
       ]
     },
     {
-      date: '12/24', dow: '周四', est: '1.5h',
+      date: '12/24', dow: '周四 (1.25h)', est: '75m',
       items: [
-        { id: 'w1-1224-1', html: '早通勤（20m）：背词 App 30 新词 + 复习。' },
-        { id: 'w1-1224-2', html: '午休（15m）：浏览 <a href="https://ieltsliz.com/" target="_blank" rel="noopener">IELTS Liz</a> 1 篇 Task 1 动态图范文，对照体会与考研二图表作文的异同。' },
-        { id: 'w1-1224-3', html: '晚间（55m）：<strong>主攻阅读</strong>——读完《阅读真经总纲》后半本 + 做《剑16》Test 2 <strong>Passage 1–2</strong> + 复盘并录入 Anki。' },
-        { id: 'w1-1224-4', html: '睡前（10m）：跟读 <a href="https://search.bilibili.com/all?keyword=%E6%9D%A8%E5%B8%85+%E9%9B%85%E6%80%9D%E5%8F%A3%E8%AF%AD900%E5%8F%A5" target="_blank" rel="noopener">杨帅 900 句</a> 10 句热身。' }
+        {
+          id: 'w1-1224-1',
+          text: '<strong>早通勤/早起（20m）：</strong>墨墨背《538 考点词》第 4 组 + 复习旧词。',
+          links: [{ label: '📱 墨墨背单词', url: 'https://www.maimemo.com/' }]
+        },
+        {
+          id: 'w1-1224-2',
+          text: '<strong>晚通勤（10m）：</strong>手机刷 Anki 同义替换或看 1 篇 IELTS Liz 动态图范文结构。',
+          links: [
+            { label: '📝 IELTS Liz', url: 'https://ieltsliz.com/' },
+            { label: '🧠 AnkiWeb', url: 'https://ankiweb.net/' }
+          ]
+        },
+        {
+          id: 'w1-1224-3',
+          text: '<strong>晚间（35m）写作图表迁移：</strong>看 Simon 小作文 P1（Overview 写法）并梳理考研二图表复用表达。',
+          links: [
+            { label: '▶ Simon小作文(9P)', url: 'https://www.bilibili.com/video/BV1SPYxzHEWf/', cls: 'vid' },
+            { label: '📝 IELTS Advantage', url: 'https://www.ieltsadvantage.com/' }
+          ]
+        },
+        {
+          id: 'w1-1224-4',
+          text: '<strong>睡前（10m）口语热身：</strong>影子跟读 900 句经典雅思口语 10 句并手机录音，正式开启换题期开口训练！',
+          links: [{ label: '▶ 900句影子跟读(25P)', url: 'https://www.bilibili.com/video/BV1fe411P77y/', cls: 'vid' }]
+        }
       ]
     }
   ];
 
-  // 春节 9 天闭关日课表（精确总计 31.5h）
+  // 常规周循环直达模板（区分第1-4周打底 vs 第5周起穿插九分学长/ZYZ/虾滑）
+  var WEEKLY_ROUTINE = {
+    1: [
+      {
+        day: '周一 · 听力主场 (1.25h)', pill: '🎧 听力 40%', pillCls: 'blue',
+        lines: [
+          '<strong>早通勤 20m：</strong>墨墨推《538 考点词》+ 听力高频词',
+          '<strong>晚通勤 10m：</strong>盲听上周剑雅错句音频 / AnkiWeb 刷卡',
+          '<strong>晚间 45m：</strong>《剑16–18》Part 1–2 限时做题 + 错句单句循环盲打精听'
+        ],
+        links: [
+          { label: '📱 墨墨', url: 'https://www.maimemo.com/' },
+          { label: '🎧 网页精听', url: 'https://ting.eudic.net/' },
+          { label: '▶ 5m何琼精听', url: 'https://www.bilibili.com/video/BV16ChLemEs9/', cls: 'vid' },
+          { label: '💻 新东方雅思Pro', url: 'https://ielts.koolearn.com' }
+        ]
+      },
+      {
+        day: '周二 · 阅读提速 (1.25h)', pill: '📖 阅读 25%', pillCls: 'green',
+        lines: [
+          '<strong>早通勤 20m：</strong>墨墨《538 考点词》新词 + 复习',
+          '<strong>晚通勤 10m：</strong>AnkiWeb 刷阅读同义替换错题卡',
+          '<strong>晚间 45m：</strong>限时 36m 做《剑16–18》P1–2 + 9m 错题替换入 Anki（看米勒专杀 TFNG/匹配）'
+        ],
+        links: [
+          { label: '💻 新东方雅思Pro', url: 'https://ielts.koolearn.com' },
+          { label: '▶ 37m米勒TFNG', url: 'https://www.bilibili.com/video/BV1Hm411m78A/', cls: 'vid' },
+          { label: '▶ 58m米勒匹配', url: 'https://www.bilibili.com/video/BV1uH4y1f7z8/', cls: 'vid' },
+          { label: '🧠 AnkiWeb', url: 'https://ankiweb.net/' }
+        ]
+      },
+      {
+        day: '周三 · 听力攻坚 (1.25h)', pill: '🎧 听力 40%', pillCls: 'blue',
+        lines: [
+          '<strong>早通勤 20m：</strong>墨墨《538 考点词》',
+          '<strong>晚通勤 10m：</strong>盲听昨日听力错句 / 磨耳朵',
+          '<strong>晚间 45m：</strong>专攻地图题/单选干扰项分 P + 剑雅听力盲打精听'
+        ],
+        links: [
+          { label: '▶ 17P何琼(地图/单选)', url: 'https://www.bilibili.com/video/BV1aabJzPEus/', cls: 'vid' },
+          { label: '▶ 11P何琼精简版', url: 'https://www.bilibili.com/video/BV1MCwJeAEZe/', cls: 'vid' },
+          { label: '🎧 网页精听', url: 'https://ting.eudic.net/' }
+        ]
+      },
+      {
+        day: '周四 · 写作输出 (1.25h)', pill: '✍️ 写作 20%', pillCls: 'yellow',
+        lines: [
+          '<strong>早通勤 20m：</strong>墨墨《538 考点词》',
+          '<strong>晚通勤 10m：</strong>速览 1 篇 IELTS Liz 范文结构',
+          '<strong>晚间 45m：</strong>看 Simon 大小作文对应分 P 或记事本限时写 1 篇 + 立刻 AI 改光语法错'
+        ],
+        links: [
+          { label: '▶ Simon小作文', url: 'https://www.bilibili.com/video/BV1SPYxzHEWf/', cls: 'vid' },
+          { label: '▶ Simon大作文', url: 'https://www.bilibili.com/video/BV1TC1jYmEtw/', cls: 'vid' },
+          { label: '✍️ NewBeeWriting', url: 'https://newbeewriting.com', cls: 'ai' },
+          { label: '📝 IELTS Liz', url: 'https://ieltsliz.com/' }
+        ]
+      },
+      {
+        day: '周五 · 听力 + 口语 (1.25h)', pill: '🎧听 + 🗣️口', pillCls: 'purple',
+        lines: [
+          '<strong>早通勤 20m：</strong>墨墨《538 考点词》',
+          '<strong>晚通勤 10m：</strong>跟读 900 句口语唤醒口腔肌肉',
+          '<strong>晚间 45m：</strong>听力精听收尾（35m）+ 睡前 10m 口语 900 句录音纠音'
+        ],
+        links: [
+          { label: '▶ 900句影子跟读', url: 'https://www.bilibili.com/video/BV1fe411P77y/', cls: 'vid' },
+          { label: '🎧 每日英语听力', url: 'https://ting.eudic.net/' },
+          { label: '🗣️ 雅思哥', url: 'https://www.ieltsbro.com/' }
+        ]
+      },
+      {
+        day: '🟢 可学周末（3.0h）vs 🔴 忙碌周末（0h豁免）', pill: '双态弹性切换', pillCls: 'green',
+        lines: [
+          '<strong>🟢 若今日可学（3.0h）：</strong>上午电脑连刷 1 套《剑16–18》听+读（100m）+ 错句精听与替换入 Anki（50m）+ 写 1 篇作文 AI 订正或口语录音（30m）。',
+          '<strong>🔴 若今日有事/聚会/太累（0h）：</strong>在看板直接点 🔴 忙碌周末跳过！账本按 65% 周末出勤精算，计划内豁免零愧疚！',
+          '<strong>🟡 工作日加班保底（20m）：</strong>早通勤 10m 墨墨只复习旧词 + 睡前 10m 听旧音频不断链！'
+        ],
+        links: [
+          { label: '💻 新东方雅思Pro', url: 'https://ielts.koolearn.com' },
+          { label: '💻 考满分备选', url: 'https://www.kmf.com/' },
+          { label: '✍️ Essay.Art', url: 'https://www.essay.art/', cls: 'ai' }
+        ]
+      }
+    ],
+    2: [
+      {
+        day: '周一 · 听力 P3/P4 + 虾滑加餐 (1.25h)', pill: '🎧 剑17–20 + 虾滑', pillCls: 'blue',
+        lines: [
+          '<strong>早通勤 20m：</strong>墨墨二刷《538 考点词》+ 听力拼写高频词',
+          '<strong>晚通勤 10m：</strong>盲听 P3/P4 错句音频',
+          '<strong>晚间 45m：</strong>电脑刷《剑17–20》或<strong>穿插 1 套虾滑听力 P3/P4 抗压</strong> + 只精听错句盲打'
+        ],
+        links: [
+          { label: '📱 墨墨', url: 'https://www.maimemo.com/' },
+          { label: '🎧 网页精听', url: 'https://ting.eudic.net/' },
+          { label: '💻 新东方雅思Pro', url: 'https://ielts.koolearn.com' }
+        ]
+      },
+      {
+        day: '周二 · 阅读 ZYZ 穿插提速 (1.25h)', pill: '📖 剑雅 + ZYZ', pillCls: 'green',
+        lines: [
+          '<strong>早通勤 20m：</strong>墨墨复习《538》高频替换',
+          '<strong>晚通勤 10m：</strong>AnkiWeb 刷 ZYZ/剑雅同义替换卡',
+          '<strong>晚间 45m：</strong><strong>考前 4–6 周穿插刷 1 篇 ZYZ 高频阅读 P2/P3（22m）</strong>+ 深度复盘同义替换入 Anki（23m）'
+        ],
+        links: [
+          { label: '▶ 17m Sun信息匹配', url: 'https://www.bilibili.com/video/BV1Pd4y1u7LE/', cls: 'vid' },
+          { label: '▶ 58m米勒匹配', url: 'https://www.bilibili.com/video/BV1uH4y1f7z8/', cls: 'vid' },
+          { label: '🧠 AnkiWeb', url: 'https://ankiweb.net/' }
+        ]
+      },
+      {
+        day: '周三 · 听力精听 + 机考适应 (1.25h)', pill: '🎧 听力 40%', pillCls: 'blue',
+        lines: [
+          '<strong>早通勤 20m：</strong>墨墨复习旧词',
+          '<strong>晚通勤 10m：</strong>盲听 P3/P4 干扰项错句',
+          '<strong>晚间 45m：</strong>用官方模拟或九分学长考雅机考界面做 1 套限时听力 + 错句精听（严守 2m 检查 + Tab 切框）'
+        ],
+        links: [
+          { label: '💻 官方模拟试题', url: 'https://www.chinaielts.org/prepare/ielts-practice-tests' },
+          { label: '🎧 网页精听', url: 'https://ting.eudic.net/' }
+        ]
+      },
+      {
+        day: '周四 · 写作逻辑 + AI 精改 (1.25h)', pill: '✍️ 九分逻辑 + AI', pillCls: 'yellow',
+        lines: [
+          '<strong>早通勤 20m：</strong>墨墨复习 + 扫一眼写作高频错 TOP 5',
+          '<strong>晚通勤 10m：</strong>卡壳话题挑看老马大作文语料 1P 或九分学长段落扩展逻辑',
+          '<strong>晚间 45m：</strong>纯记事本限时写 1 篇 + 立刻 AI 批改订正（考前 2 周看小黄 1h 急救带练）'
+        ],
+        links: [
+          { label: '▶ 老马大作文语料', url: 'https://www.bilibili.com/video/BV1pP411a7V9/', cls: 'vid' },
+          { label: '▶ 小黄1h考前急救', url: 'https://www.bilibili.com/video/BV122uEzKErm/', cls: 'vid' },
+          { label: '✍️ NewBeeWriting', url: 'https://newbeewriting.com', cls: 'ai' },
+          { label: '✍️ Essay.Art', url: 'https://www.essay.art/', cls: 'ai' }
+        ]
+      },
+      {
+        day: '周五 · 口语 6 母题串题 (1.25h)', pill: '🗣️ 6母题串全库', pillCls: 'purple',
+        lines: [
+          '<strong>早通勤 20m：</strong>墨墨复习',
+          '<strong>晚通勤 10m：</strong>心中默过 2 道雅思哥 Part 1 高频题',
+          '<strong>晚间 45m：</strong>用 6 母题关键词提纲套 5 张当季 Part 2 新卡录音（25m）+ 听力错句复盘（20m）'
+        ],
+        links: [
+          { label: '▶ 莱斯莉6母题(6P)', url: 'https://www.bilibili.com/video/BV1yS4bejELZ/', cls: 'vid' },
+          { label: '▶ 海威38m六母题', url: 'https://www.bilibili.com/video/BV1Ag411X7mh/', cls: 'vid' },
+          { label: '🗣️ 雅思哥题库', url: 'https://www.ieltsbro.com/' }
+        ]
+      },
+      {
+        day: '🟢 可学周末（3.0h 全真模考）vs 🔴 忙碌周末（0h豁免）', pill: 'Phase 2–3 核心验收', pillCls: 'cny',
+        lines: [
+          '<strong>🟢 若今日可学（3.0h）：</strong>09:00 电脑全真连考《剑19–21》或官方 Premium（2.5h 听+读+写，或九分考雅界面适应）+ 0.5h 标错入 Anki；<strong>铁律：绝不因刷 ZYZ/虾滑而省掉剑雅复盘！</strong>',
+          '<strong>🔴 若今日忙碌（0h）：</strong>直接记 🔴 0h 计划内豁免，不熬夜不内耗。',
+          '<strong>🟡 加班保底（20m）：</strong>早通勤 10m 墨墨只复习旧词 + 睡前 10m 录音 1 个口语母题！'
+        ],
+        links: [
+          { label: '🏛️ IELTS Ready Premium', url: 'https://www.chinaielts.org/prepare/ielts-ready-premium' },
+          { label: '💻 新东方雅思Pro', url: 'https://ielts.koolearn.com' },
+          { label: '🏛️ NEEA 报名官网', url: 'https://ielts.neea.cn/' }
+        ]
+      }
+    ]
+  };
+
+  // 春节 9 天闭关日课表（精确总计 31.5h，保留全部原 ID + 每块直达按钮）
   var CNY_DAYS = [
     {
       date: '02/05', lunar: '除夕（周五）', totalH: 2.0, output: '不断链 + 听力 1 套入袋',
       blocks: [
-        { id: 'cny-0205-am', label: '早间黄金块 07:30–09:30', hours: 2.0, text: '电脑限时做《剑18》Test 2 听力全套（35m）+ 错句精听（45m）+ Anki 刷词与 3 个 Part 1 口语题（40m）。' }
+        {
+          id: 'cny-0205-am', label: '早间黄金块 07:30–09:30', hours: 2.0,
+          text: '电脑限时做《剑18》Test 2 听力全套（35m）+ 错句精听（45m）+ Anki 刷词与 3 个 Part 1 口语题（40m）。',
+          links: [
+            { label: '💻 新东方雅思Pro', url: 'https://ielts.koolearn.com' },
+            { label: '🎧 网页精听', url: 'https://ting.eudic.net/' },
+            { label: '🧠 AnkiWeb', url: 'https://ankiweb.net/' },
+            { label: '🗣️ 雅思哥', url: 'https://www.ieltsbro.com/' }
+          ]
+        }
       ],
       restNote: '午后/晚间：彻底休息！安心陪家人贴春联、吃年夜饭、看春晚。'
     },
     {
       date: '02/06', lunar: '初一（周六）', totalH: 2.0, output: '完成《剑18》T2 听读闭环',
       blocks: [
-        { id: 'cny-0206-am', label: '早间黄金块 08:00–10:00', hours: 2.0, text: '电脑限时做《剑18》Test 2 阅读全套 60m + 错题同义替换复盘入 Anki（45m）+ 背词复习（15m）。' }
+        {
+          id: 'cny-0206-am', label: '早间黄金块 08:00–10:00', hours: 2.0,
+          text: '电脑限时做《剑18》Test 2 阅读全套 60m + 错题同义替换复盘入 Anki（45m）+ 墨墨《538》复习（15m）。',
+          links: [
+            { label: '💻 新东方雅思Pro', url: 'https://ielts.koolearn.com' },
+            { label: '▶ 37m米勒TFNG', url: 'https://www.bilibili.com/video/BV1Hm411m78A/', cls: 'vid' },
+            { label: '📱 墨墨', url: 'https://www.maimemo.com/' }
+          ]
+        }
       ],
       restNote: '午后/晚间：彻底休息！走亲访友、拜年放松。'
     },
     {
-      date: '02/07', lunar: '初二（周日）', totalH: 4.0, output: '写作 2 篇闭环 + 4 个口语母题',
+      date: '02/07', lunar: '初二（周日）', totalH: 4.0, output: '写作 2 篇闭环 + 口语前 3 母题',
       blocks: [
-        { id: 'cny-0207-am', label: '早间黄金块 07:30–09:30', hours: 2.0, text: '写作闭关①——记事本限时写 1 篇 Task 1 动态图 + 1 篇 Task 2 大作文（60m）+ AI 批改并手动订正全部语法硬伤、重写 1 遍弱段（60m）。' },
-        { id: 'cny-0207-pm', label: '午后/晚间攻坚块', hours: 2.0, text: '口语母题搭建①——对照雅思哥 1–4 月新题库，写出人物类 2 个 + 地点类 2 个万能母题关键词提纲，逐一录音说满 2 分钟并回听纠卡顿。' }
+        {
+          id: 'cny-0207-am', label: '早间黄金块 07:30–09:30', hours: 2.0,
+          text: '写作闭关①——记事本限时写 1 篇 Task 1 动态图 + 1 篇 Task 2 大作文（60m）+ AI 批改并手动订正全部语法硬伤、重写弱段（60m）。',
+          links: [
+            { label: '▶ Simon小作文', url: 'https://www.bilibili.com/video/BV1SPYxzHEWf/', cls: 'vid' },
+            { label: '▶ Simon大作文', url: 'https://www.bilibili.com/video/BV1TC1jYmEtw/', cls: 'vid' },
+            { label: '✍️ NewBeeWriting', url: 'https://newbeewriting.com', cls: 'ai' }
+          ]
+        },
+        {
+          id: 'cny-0207-pm', label: '午后/晚间攻坚块', hours: 2.0,
+          text: '口语母题搭建①——按莱斯莉/海威 6 母题法对照雅思哥 1–4 月新题库，写出人物+地点类母题关键词提纲并逐一录音说满 2 分钟。',
+          links: [
+            { label: '▶ 莱斯莉6母题(6P)', url: 'https://www.bilibili.com/video/BV1yS4bejELZ/', cls: 'vid' },
+            { label: '▶ 海威38m六母题', url: 'https://www.bilibili.com/video/BV1Ag411X7mh/', cls: 'vid' },
+            { label: '🗣️ 雅思哥', url: 'https://www.ieltsbro.com/' }
+          ]
+        }
       ]
     },
     {
       date: '02/08', lunar: '初三（周一）', totalH: 4.0, output: '完整吃透《剑18》T3',
       blocks: [
-        { id: 'cny-0208-am', label: '早间黄金块 07:30–09:30', hours: 2.0, text: '电脑连考《剑18》Test 3 听力 + 阅读（100m）+ 算分标错题（20m）。' },
-        { id: 'cny-0208-pm', label: '午后/晚间攻坚块', hours: 2.0, text: '深度复盘《剑18》T3——精听 Part 3–4 错句（60m）+ 阅读错题同义替换入 Anki（45m）+ 背词（15m）。' }
+        {
+          id: 'cny-0208-am', label: '早间黄金块 07:30–09:30', hours: 2.0,
+          text: '电脑连考《剑18》Test 3 听力 + 阅读（100m）+ 算分标错题（20m）。',
+          links: [
+            { label: '💻 新东方雅思Pro', url: 'https://ielts.koolearn.com' },
+            { label: '💻 考满分备选', url: 'https://www.kmf.com/' }
+          ]
+        },
+        {
+          id: 'cny-0208-pm', label: '午后/晚间攻坚块', hours: 2.0,
+          text: '深度复盘《剑18》T3——精听 Part 3–4 错句（60m）+ 阅读错题同义替换入 Anki（45m）+ 墨墨复习（15m）。',
+          links: [
+            { label: '🎧 网页精听', url: 'https://ting.eudic.net/' },
+            { label: '🧠 Anki 桌面端', url: 'https://apps.ankiweb.net/' },
+            { label: '📱 墨墨', url: 'https://www.maimemo.com/' }
+          ]
+        }
       ]
     },
     {
-      date: '02/09', lunar: '初四（周二）', totalH: 4.0, output: '8 个口语母题全定稿！+ 听力破局',
+      date: '02/09', lunar: '初四（周二）', totalH: 4.0, output: '6–8 个口语母题全定稿！+ 听力破局',
       blocks: [
-        { id: 'cny-0209-am', label: '早间黄金块 07:30–09:30', hours: 2.0, text: '口语母题搭建②——完成物品类 2 个 + 事件类 2 个万能母题关键词提纲并录音（80m）；拿 10 道当季 Part 2 题卡做“30 秒快速套母题”演练（40m）。' },
-        { id: 'cny-0209-pm', label: '午后/晚间攻坚块', hours: 2.0, text: '听力专项攻坚——针对前 3 套错得最多的题型（通常是 Part 3 多选/配对或地图题），集中刷 15–20 题专项 + 复盘干扰项规律（90m）+ 复习 Anki（30m）。' }
+        {
+          id: 'cny-0209-am', label: '早间黄金块 07:30–09:30', hours: 2.0,
+          text: '口语母题搭建②——完成物品+事件类母题关键词提纲并录音（80m）；拿 10 道当季 Part 2 题卡做“30 秒快速套母题”演练（40m）。',
+          links: [
+            { label: '▶ 莱斯莉6母题(6P)', url: 'https://www.bilibili.com/video/BV1yS4bejELZ/', cls: 'vid' },
+            { label: '🗣️ 雅思哥', url: 'https://www.ieltsbro.com/' }
+          ]
+        },
+        {
+          id: 'cny-0209-pm', label: '午后/晚间攻坚块', hours: 2.0,
+          text: '听力专项攻坚——针对前 3 套错得最多的 Part 3 多选/配对或地图题，看何琼对应分 P 并集中刷 15–20 题 + 复盘干扰项（90m）+ Anki（30m）。',
+          links: [
+            { label: '▶ 17P何琼(地图/单选)', url: 'https://www.bilibili.com/video/BV1aabJzPEus/', cls: 'vid' },
+            { label: '🎧 网页精听', url: 'https://ting.eudic.net/' }
+          ]
+        }
       ]
     },
     {
       date: '02/10', lunar: '初五（周三）', totalH: 4.0, output: '写作再添 2 篇 + 完成《剑19》T1',
       blocks: [
-        { id: 'cny-0210-am', label: '早间黄金块 07:30–09:30', hours: 2.0, text: '写作闭关②——记事本限时写 1 篇 Task 1 静态表/饼图 + 1 篇 Task 2（60m）+ AI 批改纠错重写（60m）。' },
-        { id: 'cny-0210-pm', label: '午后/晚间攻坚块', hours: 2.0, text: '电脑连考《剑19》Test 1 听力 + 阅读（100m）+ 算分标错（20m）。' }
+        {
+          id: 'cny-0210-am', label: '早间黄金块 07:30–09:30', hours: 2.0,
+          text: '写作闭关②——记事本限时写 1 篇 Task 1 静态表/饼图 + 1 篇 Task 2（60m）+ AI 批改纠错重写（60m，卡壳话题挑看老马语料 1P）。',
+          links: [
+            { label: '✍️ Essay.Art', url: 'https://www.essay.art/', cls: 'ai' },
+            { label: '▶ 老马大作文语料', url: 'https://www.bilibili.com/video/BV1pP411a7V9/', cls: 'vid' }
+          ]
+        },
+        {
+          id: 'cny-0210-pm', label: '午后/晚间攻坚块', hours: 2.0,
+          text: '电脑连考《剑19》Test 1 听力 + 阅读（100m）+ 算分标错（20m）。',
+          links: [
+            { label: '💻 新东方雅思Pro', url: 'https://ielts.koolearn.com' },
+            { label: '▶ 58m米勒匹配', url: 'https://www.bilibili.com/video/BV1uH4y1f7z8/', cls: 'vid' }
+          ]
+        }
       ]
     },
     {
       date: '02/11', lunar: '初六（周四）', totalH: 4.0, output: '吃透《剑19》T1 + Part 1/3 成型',
       blocks: [
-        { id: 'cny-0211-am', label: '早间黄金块 07:30–09:30', hours: 2.0, text: '深度复盘《剑19》T1——听力 Part 3–4 精听盲打（65m）+ 阅读 Passage 2–3 错题精析入 Anki（55m）。' },
-        { id: 'cny-0211-pm', label: '午后/晚间攻坚块', hours: 2.0, text: '口语 Part 1 + Part 3 串刷——用雅思哥过完 15 个高频 Part 1 话题（每题 25 秒答法录音），再练 3 组 Part 3 观点延伸话术（90m）+ 词库复习（30m）。' }
+        {
+          id: 'cny-0211-am', label: '早间黄金块 07:30–09:30', hours: 2.0,
+          text: '深度复盘《剑19》T1——听力 Part 3–4 精听盲打（65m）+ 阅读 Passage 2–3 错题精析入 Anki（55m）。',
+          links: [
+            { label: '🎧 网页精听', url: 'https://ting.eudic.net/' },
+            { label: '▶ 17m Sun信息匹配', url: 'https://www.bilibili.com/video/BV1Pd4y1u7LE/', cls: 'vid' },
+            { label: '🧠 Anki 桌面端', url: 'https://apps.ankiweb.net/' }
+          ]
+        },
+        {
+          id: 'cny-0211-pm', label: '午后/晚间攻坚块', hours: 2.0,
+          text: '口语 Part 1 + Part 3 串刷——用雅思哥过 15 个高频 Part 1（25 秒答法录音），再练 3 组 Part 3 观点延伸（90m）+ 墨墨复习（30m）。',
+          links: [
+            { label: '🗣️ 雅思哥', url: 'https://www.ieltsbro.com/' },
+            { label: '📱 墨墨', url: 'https://www.maimemo.com/' }
+          ]
+        }
       ]
     },
     {
       date: '02/12', lunar: '初七（周五）', totalH: 4.0, output: '6 篇闭关写作收官 + 《剑19》T2',
       blocks: [
-        { id: 'cny-0212-am', label: '早间黄金块 07:30–09:30', hours: 2.0, text: '写作闭关③——限时写 1 篇 Task 1 流程图/地图 + 1 篇 Task 2（60m）+ AI 批改并整理自己的“高频语法错 TOP 5 清单”（60m）。' },
-        { id: 'cny-0212-pm', label: '午后/晚间攻坚块', hours: 2.0, text: '电脑连考《剑19》Test 2 听力 + 阅读（100m）+ 算分对答案（20m）。' }
+        {
+          id: 'cny-0212-am', label: '早间黄金块 07:30–09:30', hours: 2.0,
+          text: '写作闭关③——限时写 1 篇 Task 1 流程图/地图 + 1 篇 Task 2（60m）+ AI 批改并整理“高频语法错 TOP 5 清单”（60m）。',
+          links: [
+            { label: '✍️ NewBeeWriting', url: 'https://newbeewriting.com', cls: 'ai' },
+            { label: '📝 IELTS Liz', url: 'https://ieltsliz.com/' }
+          ]
+        },
+        {
+          id: 'cny-0212-pm', label: '午后/晚间攻坚块', hours: 2.0,
+          text: '电脑连考《剑19》Test 2 听力 + 阅读（100m）+ 算分对答案（20m）。',
+          links: [{ label: '💻 新东方雅思Pro', url: 'https://ielts.koolearn.com' }]
+        }
       ]
     },
     {
       date: '02/13', lunar: '初八（周六）', totalH: 3.5, output: '闭关收官，锁定 2/20 模考冲刺势能',
       blocks: [
-        { id: 'cny-0213-am', label: '早间黄金块 08:00–10:30', hours: 2.5, text: '深度复盘《剑19》T2 听读全部错题入 Anki（90m）；把 8 个口语母题从头到尾脱稿计时连过 1 遍（60m）。' },
-        { id: 'cny-0213-pm', label: '午后收尾块', hours: 1.0, text: '整理春节 9 天听读分数曲线与错题清单，打包收尾，晚间早睡备战 02/14（周日）调休复工！' }
+        {
+          id: 'cny-0213-am', label: '早间黄金块 08:00–10:30', hours: 2.5,
+          text: '深度复盘《剑19》T2 听读全部错题入 Anki（90m）；把 6–8 个口语母题脱稿计时连过 1 遍（60m）。',
+          links: [
+            { label: '🎧 网页精听', url: 'https://ting.eudic.net/' },
+            { label: '🧠 AnkiWeb', url: 'https://ankiweb.net/' }
+          ]
+        },
+        {
+          id: 'cny-0213-pm', label: '午后收尾块', hours: 1.0,
+          text: '整理春节 9 天听读分数曲线与错题清单，复制 AI 诊断卡复盘，晚间早睡备战 02/14 调休复工！',
+          links: [
+            { label: '💻 官方模拟试题', url: 'https://www.chinaielts.org/prepare/ielts-practice-tests' }
+          ]
+        }
       ]
     }
   ];
 
-  // 采购清单（4项核心 + 1项应急选配）
+  // 极简采购清单（280–380 元，兼容原有 ID）
   var PURCHASE_ITEMS = [
     {
-      id: 'buy-1', core: true, defaultCost: 85, budget: '55 – 110 元',
+      id: 'buy-1', core: true, defaultCost: 65, budget: '50 – 95 元',
       name: '《剑桥雅思官方真题集》选买 1–2 本',
-      sub: '认准群言出版社正版；最新已出至剑21（2026年7月发布）；若已有剑18只需补买剑19，或买剑17+19两本。',
-      roi: '纸质书仅用于机考做完后离线精读、划同义替换（下班护眼）；《剑16/20/21》直接用新东方雅思Pro 或雅思哥免费机考完成。'
+      sub: '认准群言出版社正版；最新已出至剑21（2026年7月发布）；已有剑18只需补 1 本剑19。',
+      roi: '纸质书仅用于机考做完后离线精读、划同义替换（护眼）；《剑16/20/21》直接用新东方雅思Pro 或雅思哥免费机考完成。'
     },
     {
-      id: 'buy-2', core: true, defaultCost: 55, budget: '35 – 75 元',
-      name: '刘洪波《雅思阅读真经总纲》+《538 考点词》',
-      sub: '单买总纲配免费电子词表约 35 元；纸质套装约 75 元。',
-      roi: '考研党阅读思维切换最快抓手：1 周读完总纲，3 周刷完《538 考点词》，直接推向阅读 7.0–7.5。'
+      id: 'buy-2', core: true, defaultCost: 0, budget: '0 – 25 元（按需）',
+      name: '墨墨背单词词量按需扩容（免买纸质 538 词书！）',
+      sub: '已在墨墨推进《538 考点词》+ 雅思听力高频词，先用每日签到免费上限，不够再小额扩容。',
+      roi: '直接省掉 50–75 元纸质词书和总纲重复消费，早通勤 20m 手机轻量化推进到底。'
     },
     {
       id: 'buy-3', core: true, defaultCost: 40, budget: '29 – 55 元',
       name: 'AI 写作批改月卡（1–2 个月）',
       sub: 'NewBeeWriting / Essay.Art 二选一。',
-      roi: '从 1 月中旬到 3 月考前，每写完 1 篇作文 20 秒扫光拼写、三单、冠词、单复数和时态硬伤。'
+      roi: '1 月中旬到 3/27 考前，每写完 1 篇作文 20 秒扫光拼写、三单、冠词、单复数和时态硬伤。'
     },
     {
-      id: 'buy-4', core: true, defaultCost: 200, budget: '200 – 210 元',
+      id: 'buy-4', core: true, defaultCost: 200, budget: '200 – 205 元',
       name: '考前 2 篇资深老师/前考官人工写作精批',
-      sub: '约 100–105 元/篇（Phase 3 考前 3 周 & 考前 10 天各 1 篇）。',
-      roi: '专查 AI 看不出的“考研模板腔”“Overview 漏写”“Task 2 偏题/逻辑跳跃”，稳稳锁住 5.5 冲 6.0。'
+      sub: '约 100 元/篇（Phase 3 考前 3 周 & 考前 10 天各 1 篇）。',
+      roi: '专查 AI 看不出的“考研模板腔”“Overview 漏写”“Task 2 偏题/逻辑跳跃”，稳锁 5.5 争 6.0。'
     },
     {
       id: 'buy-opt', core: false, defaultCost: 200, budget: '约 150–300 元（选配应急）',
       name: '口语外教全真模考 2–3 节（仅 2/20 模考口语 <5.0 时触发）',
       sub: 'Preply（15–30 美元/50m）、Cambly（9–18.75 美元/30m）或靠谱菲教（25–80 元/25m）。',
-      roi: '仅用于克服考前开口紧张与卡壳救场，平时不花这笔钱。'
+      roi: '仅用于克服考前开口紧张与卡壳救场，平时绝不花这笔钱。'
     }
   ];
 
-  // 全部 33 条实测有效直达链接（100% 源自作战手册，零新增编造）
+  // 官方全机考 + 实战工具（23 条实测有效直达链接，已去除旧 B 站搜索页与多余背词 App）
   var RESOURCES = [
     // 官方全机考/报名/政策 (8)
     { cat: 'official', name: '官方机考指南', fee: '免费', desc: '第 1 周必进！了解 2026.9 后大陆全机考界面规则与操作细节。', url: 'https://www.chinaielts.org/about-ielts/computer' },
     { cat: 'official', name: '官方在线模拟试题', fee: '免费', desc: '亲测左右分屏高亮、听力填词切框、Heading 拖拽与倒计时。', url: 'https://www.chinaielts.org/prepare/ielts-practice-tests' },
-    { cat: 'official', name: 'NEEA 雅思报名官网', fee: '报名 1990 元', desc: '2/20 模考达标后锁定 3 月下旬（或抢跑 2/28、3/6）周末机考。', url: 'https://ielts.neea.cn/' },
-    { cat: 'official', name: 'IELTS Ready: Premium 专页', fee: '报名后免费激活', desc: '报名机考后立即白嫖解锁 40 套官方全真机考模考打最后 4 周冲刺。', url: 'https://www.chinaielts.org/prepare/ielts-ready-premium' },
+    { cat: 'official', name: 'NEEA 雅思报名官网', fee: '报名 1990 元', desc: '2/20 模考达标后锁定 3 月 27 日（主推）周末机考。', url: 'https://ielts.neea.cn/' },
+    { cat: 'official', name: 'IELTS Ready: Premium 专页', fee: '报名后免费激活', desc: '报名机考后立即免费解锁 40 套官方全真机考模考打最后 4–5 周冲刺。', url: 'https://www.chinaielts.org/prepare/ielts-ready-premium' },
     { cat: 'official', name: '官方评分标准解读', fee: '免费', desc: '核查总分 .25 进 .5 规则，以及写作/口语 5.5 评分界限。', url: 'https://www.chinaielts.org/prepare/understand-ielts-score' },
     { cat: 'official', name: '单科重考（OSR）专页', fee: 'OSR 1400 元', desc: '了解考后 60 天内单科补考（限 1 次 1 科）兜底规则与认可范围。', url: 'https://www.chinaielts.org/book-ielts/one-skill-retake' },
     { cat: 'official', name: 'Cambridge English CEFR 标准', fee: '免费', desc: '官方 CEFR 等级标准与各级别所需指导学时权威依据。', url: 'https://www.cambridgeenglish.org/exams-and-tests/cefr/' },
     { cat: 'official', name: 'IELTS–CEFR 映射', fee: '免费', desc: '官方雅思分数与 CEFR 欧标能力等级（4.0 B1 → 6.5 B2 上限）对照。', url: 'https://www.ielts.org/about-ielts/ielts-in-cefr-scale' },
 
-    // B站名师切片 (9)
-    { cat: 'bilibili', name: '刘洪波 B 站主页', fee: '免费', desc: '1.5x 倍速看阅读真经核心切片，建立“平行定位+同义替换”认知。', url: 'https://space.bilibili.com/490933610' },
-    { cat: 'bilibili', name: '刘洪波 538 考点词', fee: '免费', desc: '直切雅思阅读高频同义替换考点词，3 周刷完第 1 轮。', url: 'https://search.bilibili.com/all?keyword=%E5%88%98%E6%B4%AA%E6%B3%A2+538%E8%80%83%E7%82%B9%E8%AF%8D' },
-    { cat: 'bilibili', name: '何琼雅思听力切片', fee: '免费', desc: '只看痛点切片：填空预判、地图题方位词与审题定位技巧。', url: 'https://search.bilibili.com/all?keyword=%E4%BD%95%E7%90%BC+%E9%9B%85%E6%80%9D%E5%90%AC%E5%8A%9B' },
-    { cat: 'bilibili', name: '郭佳荣雅思听力切片', fee: '免费', desc: '专攻听力选择/配对干扰项拆解与地图题方位词训练。', url: 'https://search.bilibili.com/all?keyword=%E9%83%AD%E4%BD%B3%E8%8D%A3+%E9%9B%85%E6%80%9D%E5%90%AC%E5%8A%9B' },
-    { cat: 'bilibili', name: '雅思哥 B 站主页', fee: '免费', desc: '考情速报、当季口语换题动态与机考操作讲解切片。', url: 'https://space.bilibili.com/351670004' },
-    { cat: 'bilibili', name: '杨帅雅思口语 900 句', fee: '免费', desc: '12/25–1/19 换题期每晚睡前 10 分钟跟读录音，把口腔肌肉活动开。', url: 'https://search.bilibili.com/all?keyword=%E6%9D%A8%E5%B8%85+%E9%9B%85%E6%80%9D%E5%8F%A3%E8%AF%AD900%E5%8F%A5' },
-    { cat: 'bilibili', name: '顾家北 B 站主页', fee: '免费', desc: '写作逻辑展开与常见语法硬伤纠错痛点切片（绝不追长课）。', url: 'https://space.bilibili.com/521525432' },
-    { cat: 'bilibili', name: '杜仕明 B 站主页', fee: '免费', desc: '写作思路破题与避免中式模板腔的干货短视频切片。', url: 'https://space.bilibili.com/1656775038' },
-    { cat: 'bilibili', name: '雅思长难句与基础语法速查', fee: '免费', desc: '无需买语法书！偶有遗忘的从句知识点花 10 分钟现搜现补。', url: 'https://search.bilibili.com/all?keyword=%E9%9B%85%E6%80%9D%E9%95%BF%E9%9A%BE%E5%8F%A5+%E5%9F%BA%E7%A1%80%E8%AF%AD%E6%B3%95' },
-
-    // 刷题/精听/背词工具 (10)
-    { cat: 'practice', name: '新东方雅思Pro', fee: '核心免费', desc: '电脑端主力刷正版《剑16–21》全真分屏机考，免费好用。', url: 'https://ielts.koolearn.com' },
+    // 刷题/精听/墨墨/Anki (9)
+    { cat: 'practice', name: '墨墨背单词（正在使用 · 主推）', fee: '签到免费/按需扩容', desc: '早通勤 20m 稳推《538 考点词》+ 雅思听力高频词；加班日新词调 0 只复习旧词 10m！', url: 'https://www.maimemo.com/' },
+    { cat: 'practice', name: '新东方雅思Pro', fee: '核心免费', desc: '电脑端主力刷正版《剑16–21》全真分屏机考，免费稳定。', url: 'https://ielts.koolearn.com' },
     { cat: 'practice', name: '雅思哥官网（App + PC）', fee: '核心免费', desc: '电脑端机考模拟 + 手机端刷 2027 年 1–4 月当季口语题库。', url: 'https://www.ieltsbro.com/' },
-    { cat: 'practice', name: '每日英语听力（客户端下载）', fee: '基础免费', desc: '听力冲 7.0 主力：剑雅真题单句循环精听、AB 复读、通勤听 6 Minute English。', url: 'https://www.eudic.net/v4/en/app/ting' },
-    { cat: 'practice', name: '每日英语听力（网页版精听大厅）', fee: '基础免费', desc: '电脑端网页直接精听真题音频，配合盲打听写效率极高。', url: 'https://ting.eudic.net/' },
+    { cat: 'practice', name: '每日英语听力（客户端）', fee: '基础免费', desc: '听力冲 7.0 主力：剑雅真题单句循环精听、AB 复读、晚通勤盲听错句。', url: 'https://www.eudic.net/v4/en/app/ting' },
+    { cat: 'practice', name: '每日英语听力（网页精听大厅）', fee: '基础免费', desc: '电脑端网页直接单句循环精听真题音频，配合盲打听写效率极高。', url: 'https://ting.eudic.net/' },
     { cat: 'practice', name: '考满分官网', fee: '基础免费', desc: '新东方雅思Pro 偶发卡顿时无缝顶上的免费分屏刷题备选。', url: 'https://www.kmf.com/' },
     { cat: 'practice', name: '小站雅思官网', fee: '基础免费', desc: '另一款免费机考刷题与听读练习备用平台。', url: 'https://www.zhan.com/' },
-    { cat: 'practice', name: '墨墨背单词', fee: '免费/扩容费', desc: '背词 App 二选一，早通勤 15–20 分钟刷雅思核心高频词。', url: 'https://www.maimemo.com/' },
-    { cat: 'practice', name: '不背单词', fee: '免费/扩容费', desc: '背词 App 二选一，带真实语境例句，适合通勤复习旧词。', url: 'https://bbdc.cn/' },
     { cat: 'practice', name: 'Anki 桌面端', fee: 'Win/Android 免费', desc: '专门录入听读漏掉的“题干词 ↔ 原文同义替换”错题卡片。', url: 'https://apps.ankiweb.net/' },
-    { cat: 'practice', name: 'AnkiWeb 网页同步', fee: '免费', desc: '手机浏览器午休直接刷电脑录入的同义替换卡，免费跨端。', url: 'https://ankiweb.net/' },
+    { cat: 'practice', name: 'AnkiWeb 网页同步', fee: '免费', desc: '晚通勤 10m 手机浏览器直接刷电脑录入的同义替换卡，免费跨端。', url: 'https://ankiweb.net/' },
 
     // 写作AI与范文/外教 (6)
     { cat: 'writing', name: 'NewBeeWriting', fee: '免费额度/月卡', desc: '写完立刻丢进去获取四项估分，20 秒扫光拼写/三单/冠词/时态硬伤。', url: 'https://newbeewriting.com' },
     { cat: 'writing', name: 'Essay.Art', fee: '免费额度/月卡', desc: 'AI 雅思作文批改二选一，适合 1 月中旬到考前高频纠错。', url: 'https://www.essay.art/' },
-    { cat: 'writing', name: 'IELTS Liz', fee: '文章免费', desc: '午休必看 Task 1/2 极简四段式范文，快速去掉考研模板腔。', url: 'https://ieltsliz.com/' },
+    { cat: 'writing', name: 'IELTS Liz', fee: '文章免费', desc: 'Task 1/2 极简四段式范文与结构拆解，快速去掉考研模板腔。', url: 'https://ieltsliz.com/' },
     { cat: 'writing', name: 'IELTS Advantage', fee: '文章免费', desc: '极简高分结构与自然逻辑衔接范例，专治机械连接词。', url: 'https://www.ieltsadvantage.com/' },
-    { cat: 'writing', name: 'Preply 外教平台', fee: '15–30美元/50m', desc: '应急选配（仅 2/20 模考口语 <5.0 启用，支持支付宝；偶有波动建议连稳 Wi-Fi）。', url: 'https://preply.com' },
+    { cat: 'writing', name: 'Preply 外教平台', fee: '15–30美元/50m', desc: '应急选配（仅 2/20 模考口语 <5.0 启用，支持支付宝；建议连稳 Wi-Fi）。', url: 'https://preply.com' },
     { cat: 'writing', name: 'Cambly 外教平台', fee: '9–18.75美元/30m', desc: '应急选配（仅 2/20 模考口语 <5.0 启用，考前约 2–3 次全真模考治紧张）。', url: 'https://www.cambly.com' }
   ];
 
-  /* ================= 3. 状态初始化与持久化 ================= */
+  /* ================= 3. 状态初始化与持久化（100% 保留原有数据与同步协议） ================= */
   var GIST_FILENAME = 'ielts65_tracker_sync_v1.json';
   var LEGACY_GIST_FILENAME = 'ielts65_progress.json';
 
@@ -2566,6 +3533,7 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
     if (t > SPRINT_END) return SPRINT_END;
     return t;
   }
+  window.getDefaultToday = getDefaultToday;
 
   /* ================= 5. Toast 与主题 ================= */
   var toastTimer = null;
@@ -2574,7 +3542,7 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
     el.textContent = msg;
     el.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function() { el.classList.remove('show'); }, 2500);
+    toastTimer = setTimeout(function() { el.classList.remove('show'); }, 2800);
   }
 
   function applyTheme(t) {
@@ -2590,7 +3558,7 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
     persistState(true);
   };
 
-  /* ================= 6. Tab 切换与手册折叠 ================= */
+  /* ================= 6. Tab 切换与树状总纲控制 ================= */
   window.switchTab = function(tabName) {
     var panels = document.querySelectorAll('.tab-panel');
     for (var i = 0; i < panels.length; i++) {
@@ -2603,13 +3571,22 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  window.toggleAllManual = function(open) {
-    var secs = document.querySelectorAll('details.manual-sec');
-    for (var i = 0; i < secs.length; i++) secs[i].open = open;
+  window.expandMindmapAll = function(open) {
+    var nodes = document.querySelectorAll('#mindmapContainer details');
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].open = !!open;
+    }
   };
-  window.openSection = function(id) {
-    var el = document.getElementById(id);
-    if (el && el.tagName === 'DETAILS') el.open = true;
+
+  var isClassicMindmap = false;
+  window.toggleMindmapClassicView = function() {
+    isClassicMindmap = !isClassicMindmap;
+    var box = document.getElementById('mindmapContainer');
+    var btn = document.getElementById('btnClassicMode');
+    if (box) box.classList.toggle('classic-mode', isClassicMindmap);
+    if (btn) btn.textContent = isClassicMindmap ? '🌳 切回树状导图' : '📄 一键切换经典全览';
+    window.expandMindmapAll(isClassicMindmap);
+    showToast(isClassicMindmap ? '已切换为经典全览（已展开全部节点）' : '已切回精简树状总纲（只留 6 大主干）');
   };
 
   /* ================= 7. Tab 1 看板、打卡与 99 天热力图 ================= */
@@ -2622,6 +3599,13 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
     if (dateStr <= '2027-01-14') return 'Phase 1 · 听力止血';
     if (dateStr <= '2027-02-21') return 'Phase 2 · 闭关模考';
     return 'Phase 3 · 全真冲刺';
+  }
+
+  function isScheduledWeekendOrHoliday(dateStr) {
+    if (dateStr === '2027-01-31' || dateStr === '2027-02-14') return false; // 调休上班
+    if (dateStr >= '2027-01-01' && dateStr <= '2027-01-03') return true;
+    var dObj = parseYMD(dateStr);
+    return dObj.getDay() === 0 || dObj.getDay() === 6;
   }
 
   function calcStats() {
@@ -2645,7 +3629,6 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
       }
     }
 
-    // 计算当前连胜（🟢 和 🟡 都算不断链）与最长连胜
     var activeDates = dates.filter(function(d) {
       var st = state.logs[d].status;
       return st === 'green' || st === 'yellow';
@@ -2668,7 +3651,6 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
     if (activeDates.length > 0) {
       var anchor = activeDates[activeDates.length - 1];
       var today = getTodayYMD();
-      // 如果最近一次打卡就在今天/昨天，或者当前日期处于冲刺区间内则直接以最近有效记录往前算
       if (diffDays(anchor, today) <= 1 || today < SPRINT_START || today > SPRINT_END) {
         currentStreak = 1;
         for (var m = activeDates.length - 2; m >= 0; m--) {
@@ -2706,19 +3688,27 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
       ? '距 2/20 生死模考：' + mockRemain + ' 天'
       : (mockRemain === 0 ? '⚡ 今日就是 2/20 生死模考日！' : '2/20 模考节点已过，全力机考冲刺！');
 
+    var riskBanner = document.getElementById('examRiskBanner');
+    var riskText = document.getElementById('examRiskText');
+    if (state.targetExam === '2027-02-28') {
+      riskText.textContent = '⚠️ 高风险提示：在“早晚1.25h + 65%周末”真实节律下，2027-02-28 有效净学时仅 104.0–108.6h（远低于 130h 唤醒底线），极易卡 6.0！强烈建议优先锁定 2027-03-27（134.9–155.4h）！';
+      riskBanner.classList.add('show');
+    } else {
+      riskBanner.classList.remove('show');
+    }
+
     var pct = Math.min(100, Math.round((stats.totalHours / target.targetH) * 100));
     document.getElementById('kpiTotalHours').innerHTML = stats.totalHours.toFixed(1) + '<small>/ ' + target.targetH + 'h</small>';
     document.getElementById('kpiPctText').textContent = pct + '%';
     document.getElementById('kpiHoursBar').style.width = pct + '%';
     document.getElementById('kpiHoursMeta').textContent = stats.totalHours >= 130
-      ? '🎉 已跨过 130h 唤醒底线，稳步锁定 6.5！'
-      : '距 130h 唤醒底线还差 ' + Math.max(0, 130 - stats.totalHours).toFixed(1) + 'h';
+      ? '🎉 已跨过 130h 唤醒底线！当前考期基准 ' + target.netBase
+      : '距 130h 底线还差 ' + Math.max(0, 130 - stats.totalHours).toFixed(1) + 'h · 基准 ' + target.netBase;
 
     document.getElementById('kpiStreak').innerHTML = stats.currentStreak + '<small>天</small>';
     document.getElementById('kpiTierCounts').textContent = '🟢 ' + stats.counts.green + '天 · 🟡 ' + stats.counts.yellow + '天 · 🔴 ' + stats.counts.red + '天';
     document.getElementById('kpiBestStreak').textContent = '历史最长连胜：' + stats.bestStreak + ' 天';
 
-    // 同步第1周和春节进度到顶部第4张卡
     var w1Total = 0, w1Done = 0;
     for (var i = 0; i < WEEK1_DAYS.length; i++) {
       for (var j = 0; j < WEEK1_DAYS[i].items.length; j++) {
@@ -2737,7 +3727,6 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
     }
     document.getElementById('kpiCnyPill').textContent = '春节 ' + cnyEarned.toFixed(1) + '/31.5h';
 
-    // 渲染四科占比条
     var sumSubj = stats.subjHours.L + stats.subjHours.R + stats.subjHours.W + stats.subjHours.S;
     var barsHtml = '';
     for (var s = 0; s < SUBJECTS.length; s++) {
@@ -2755,14 +3744,13 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
     }
     document.getElementById('subjBars').innerHTML = barsHtml;
 
-    // 动态策略提示
-    var tip = '把 40% 火力压在听力短板，唤醒考研阅读核武器冲 7.0–7.5，加班日切 🟡 20 分钟只求不断链！';
+    var tip = '工作日稳守 1.25h（早通勤20m墨墨《538》+ 晚通勤10m + 晚间45m）；周末按计划区分 🟢3h 可学与 🔴0h 忙碌跳过，零内耗直冲 3/27！';
     if (sumSubj >= 3) {
       var lPct = (stats.subjHours.L / sumSubj) * 100;
       if (lPct < 30) {
-        tip = '⚠️ 听力占比目前仅 ' + Math.round(lPct) + '%（目标 40%），今晚优先安排 1 组剑雅真题单句循环盲打精听！';
+        tip = '⚠️ 听力占比目前仅 ' + Math.round(lPct) + '%（目标 40%），今晚 45m 优先安排 1 组剑雅单句循环盲打精听！';
       } else if (stats.counts.green + stats.counts.yellow >= 7) {
-        tip = '👏 已累计坚持 ' + (stats.counts.green + stats.counts.yellow) + ' 个有效学习日！记得周末保留周日 16:00 后彻底休息防过劳。';
+        tip = '👏 已累计坚持 ' + (stats.counts.green + stats.counts.yellow) + ' 个有效学习日！周末若忙大胆点 🔴0h 豁免，保住长期续航才是王道！';
       }
     }
     document.getElementById('dailyStrategyTip').textContent = tip;
@@ -2775,7 +3763,11 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
     state.targetExam = val;
     persistState();
     renderDashboard();
-    showToast('已切换目标考期为 ' + val);
+    if (val === '2027-02-28') {
+      showToast('⚠️ 提醒：2/28 仅约 104–108.6h 风险极高，建议优先选 2027-03-27！');
+    } else {
+      showToast('已切换目标考期为 ' + val + '（基准 ' + EXAM_TARGETS[val].netBase + '）');
+    }
   };
 
   /* 打卡表单交互 */
@@ -2786,7 +3778,8 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
     var dows = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
     var dowText = dows[dObj.getDay()];
     var todayStr = getDefaultToday();
-    var badge = dateStr + ' ' + dowText + (sp ? ' · ' + sp.tag : '');
+    var isWknd = isScheduledWeekendOrHoliday(dateStr);
+    var badge = dateStr + ' ' + dowText + (sp ? ' · ' + sp.tag : (isWknd ? ' · 可学/忙碌周末' : ''));
     if (dateStr === todayStr) badge = '今日 ' + badge;
     document.getElementById('editDateBadge').textContent = badge;
 
@@ -2799,19 +3792,20 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
       document.getElementById('editDateSub').textContent = '已读取该日打卡记录，修改后点保存即可更新。';
     } else {
       formTier = 'green';
-      var defH = 1.5;
+      var defH = 1.25;
       if (sp && sp.planH) defH = sp.planH;
-      else if ((dObj.getDay() === 0 || dObj.getDay() === 6) && dateStr !== '2027-01-31' && dateStr !== '2027-02-14') defH = 3.0;
-      else if (dateStr >= '2027-01-01' && dateStr <= '2027-01-03') defH = 3.0;
+      else if (isWknd) defH = 3.0;
       document.getElementById('checkinHours').value = defH;
-      // 按常规周模板预选主攻科目
+
       var dayIdx = dObj.getDay();
       if (dayIdx === 1 || dayIdx === 3 || dayIdx === 5) formSubjects = ['L'];
       else if (dayIdx === 2) formSubjects = ['R'];
       else if (dayIdx === 4) formSubjects = ['W'];
       else formSubjects = ['L', 'R'];
       document.getElementById('checkinNote').value = '';
-      document.getElementById('editDateSub').textContent = '下班前 10 秒按体力切档，选任意一档均算今日合规！';
+      document.getElementById('editDateSub').textContent = isWknd
+        ? '今日为周末/节假日：有空点 🟢 3.0h 可学周末；有事直接点 🔴 0h 忙碌周末（计划内豁免不内耗）！'
+        : '今日为工作日：早20m墨墨《538》+ 晚通勤10m + 晚间45m = 1.25h；加班切 🟡 0.35h（20m）不断链！';
     }
     syncFormUI();
     renderHeatmap();
@@ -2842,7 +3836,8 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
     var hInput = document.getElementById('checkinHours');
     if (tier === 'green') {
       var sp = SPECIAL_DAYS[selectedDate];
-      hInput.value = (sp && sp.planH) ? sp.planH : 1.5;
+      if (sp && sp.planH) hInput.value = sp.planH;
+      else hInput.value = isScheduledWeekendOrHoliday(selectedDate) ? 3.0 : 1.25;
     } else if (tier === 'yellow') {
       hInput.value = 0.35;
     } else {
@@ -2865,6 +3860,7 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
   window.setQuickHours = function(h, tier) {
     document.getElementById('checkinHours').value = h;
     formTier = tier;
+    if (tier === 'red') formSubjects = [];
     syncFormUI();
   };
 
@@ -2889,7 +3885,12 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
     };
     persistState();
     renderDashboard();
-    var labelMap = { green: '🟢 标准日', yellow: '🟡 加班保底日', red: '🔴 停摆日' };
+    var isWknd = isScheduledWeekendOrHoliday(selectedDate);
+    var labelMap = {
+      green: isWknd ? '🟢 可学周末' : '🟢 标准日',
+      yellow: '🟡 加班保底日',
+      red: isWknd ? '🔴 忙碌周末(豁免)' : '🔴 停摆日'
+    };
     showToast('已保存 ' + selectedDate + ' · ' + labelMap[formTier] + ' (' + h + 'h)');
   };
 
@@ -2905,20 +3906,18 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
     showToast('已清除 ' + selectedDate + ' 的记录');
   };
 
-  /* 99天热力图渲染（2026年12月 ~ 2027年3月） */
   function renderHeatmap() {
     var months = [
-      { y: 2026, m: 12, title: '2026 年 12 月', sub: '极速唤醒 · 听力止血' },
+      { y: 2026, m: 12, title: '2026 年 12 月', sub: '极速唤醒 · 墨墨538起跑' },
       { y: 2027, m: 1,  title: '2027 年 1 月',  sub: '元旦冲刺 · 1/20母题 · 1/31调休' },
       { y: 2027, m: 2,  title: '2027 年 2 月',  sub: '春节9天31.5h · 2/20生死模考' },
-      { y: 2027, m: 3,  title: '2027 年 3 月',  sub: '全真机考冲刺 · 一次直出6.5' }
+      { y: 2027, m: 3,  title: '2027 年 3 月',  sub: '全真冲刺 · 3/27主推上岸' }
     ];
     var html = '';
     for (var mi = 0; mi < months.length; mi++) {
       var mo = months[mi];
       var firstDay = new Date(mo.y, mo.m - 1, 1);
       var daysInMonth = new Date(mo.y, mo.m, 0).getDate();
-      // 周一为第一列：Mon=0 ... Sun=6
       var startCol = (firstDay.getDay() + 6) % 7;
 
       html += '<div class="month-box">' +
@@ -2984,7 +3983,7 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
       mode: 'yellow',
       hours: 0.5,
       subjects: ['L'],
-      note: '断更重启 Step 1：30分钟降维热身（旧音频+复习50词）',
+      note: '断更重启 Step 1：30分钟降维热身（墨墨只复习50旧词 + 听剑雅旧音频）',
       updatedAt: new Date().toISOString()
     };
     persistState();
@@ -2995,8 +3994,133 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
     showToast('⚡ 已完成今日 0.5h 无痛重启打卡，欢迎回到正轨！');
   };
 
-  /* ================= 8. Tab 2 清单与雅思 6.5 算分器 ================= */
-  // 严格对照 A类阅读 & 听力主流官方 40 题换算标准
+  /* ================= 8. Tab 2 每日直达清单、常规周模板与算分器 ================= */
+  function renderTaskLinksHtml(links) {
+    if (!links || !links.length) return '';
+    var out = '<div class="task-links">';
+    for (var i = 0; i < links.length; i++) {
+      var lk = links[i];
+      out += '<a class="tlink-btn' + (lk.cls ? ' ' + lk.cls : '') + '" href="' + lk.url + '" target="_blank" rel="noopener">' + lk.label + '</a>';
+    }
+    out += '</div>';
+    return out;
+  }
+
+  function renderWeek1() {
+    var total = 0, done = 0;
+    var html = '';
+    for (var i = 0; i < WEEK1_DAYS.length; i++) {
+      var day = WEEK1_DAYS[i];
+      var dayDone = 0;
+      for (var j = 0; j < day.items.length; j++) {
+        total++;
+        if (state.week1Checks[day.items[j].id]) { done++; dayDone++; }
+      }
+      html += '<div class="check-day-card">' +
+        '<div class="check-day-head">' +
+          '<div class="day-badge"><span>📅 ' + day.date + ' ' + day.dow + '</span><span class="pill">预计 ' + day.est + '</span></div>' +
+          '<span style="font-size:12px;color:var(--text-muted);font-weight:700;">' + dayDone + '/' + day.items.length + '</span>' +
+        '</div>';
+      for (var k = 0; k < day.items.length; k++) {
+        var it = day.items[k];
+        var checked = !!state.week1Checks[it.id];
+        html += '<div class="check-item' + (checked ? ' done' : '') + '">' +
+          '<input type="checkbox" id="chk-' + it.id + '" ' + (checked ? 'checked' : '') + ' onchange="toggleWeek1(\'' + it.id + '\', this.checked)">' +
+          '<div class="check-body">' +
+            '<label class="check-main-txt" for="chk-' + it.id + '">' + it.text + '</label>' +
+            renderTaskLinksHtml(it.links) +
+          '</div>' +
+        '</div>';
+      }
+      html += '</div>';
+    }
+    document.getElementById('week1ListContainer').innerHTML = html;
+    var pct = total ? Math.round((done / total) * 100) : 0;
+    document.getElementById('w1ProgressBadge').textContent = done + ' / ' + total + ' 项 (' + pct + '%)';
+    document.getElementById('w1ProgressBar').style.width = pct + '%';
+  }
+
+  window.toggleWeek1 = function(id, checked) {
+    state.week1Checks[id] = !!checked;
+    persistState();
+    renderWeek1();
+    renderDashboard();
+  };
+
+  var currentRoutinePhase = 1;
+  window.setRoutinePhase = function(phase) {
+    currentRoutinePhase = phase;
+    document.getElementById('routinePhase1Btn').classList.toggle('active', phase === 1);
+    document.getElementById('routinePhase2Btn').classList.toggle('active', phase === 2);
+    renderRoutineTemplate();
+  };
+
+  function renderRoutineTemplate() {
+    var list = WEEKLY_ROUTINE[currentRoutinePhase] || WEEKLY_ROUTINE[1];
+    var html = '<div class="week-routine-grid">';
+    for (var i = 0; i < list.length; i++) {
+      var r = list[i];
+      html += '<div class="routine-slot">' +
+        '<div class="routine-slot-head">' +
+          '<span class="routine-slot-title">' + r.day + '</span>' +
+          '<span class="pill ' + (r.pillCls || '') + '">' + r.pill + '</span>' +
+        '</div>';
+      for (var j = 0; j < r.lines.length; j++) {
+        html += '<div class="routine-line">• ' + r.lines[j] + '</div>';
+      }
+      html += renderTaskLinksHtml(r.links) + '</div>';
+    }
+    html += '</div>';
+    document.getElementById('routineTemplateContainer').innerHTML = html;
+  }
+
+  function renderCny() {
+    var earned = 0;
+    var html = '';
+    for (var i = 0; i < CNY_DAYS.length; i++) {
+      var day = CNY_DAYS[i];
+      var dayEarned = 0;
+      for (var j = 0; j < day.blocks.length; j++) {
+        if (state.cnyChecks[day.blocks[j].id]) {
+          earned += day.blocks[j].hours;
+          dayEarned += day.blocks[j].hours;
+        }
+      }
+      html += '<div class="check-day-card" style="border-color:var(--cny-border);">' +
+        '<div class="check-day-head">' +
+          '<div class="day-badge"><span>🏮 ' + day.date + ' ' + day.lunar + '</span><span class="pill cny">' + dayEarned.toFixed(1) + ' / ' + day.totalH.toFixed(1) + 'h</span></div>' +
+          '<span style="font-size:12px;color:var(--primary);font-weight:700;">产出：' + day.output + '</span>' +
+        '</div>';
+      for (var k = 0; k < day.blocks.length; k++) {
+        var blk = day.blocks[k];
+        var checked = !!state.cnyChecks[blk.id];
+        html += '<div class="check-item' + (checked ? ' done' : '') + '">' +
+          '<input type="checkbox" id="chk-' + blk.id + '" ' + (checked ? 'checked' : '') + ' onchange="toggleCny(\'' + blk.id + '\', this.checked)">' +
+          '<div class="check-body">' +
+            '<label class="check-main-txt" for="chk-' + blk.id + '"><strong>' + blk.label + '（' + blk.hours.toFixed(1) + 'h）：</strong>' + blk.text + '</label>' +
+            renderTaskLinksHtml(blk.links) +
+          '</div>' +
+        '</div>';
+      }
+      if (day.restNote) {
+        html += '<div style="font-size:12.5px;color:var(--text-muted);padding:4px 8px 0;">✨ ' + day.restNote + '</div>';
+      }
+      html += '</div>';
+    }
+    document.getElementById('cnyListContainer').innerHTML = html;
+    var pct = Math.min(100, Math.round((earned / 31.5) * 100));
+    document.getElementById('cnyHoursBadge').textContent = '已赚 ' + earned.toFixed(1) + ' / 31.5 h (' + pct + '%)';
+    document.getElementById('cnyProgressBar').style.width = pct + '%';
+  }
+
+  window.toggleCny = function(id, checked) {
+    state.cnyChecks[id] = !!checked;
+    persistState();
+    renderCny();
+    renderDashboard();
+  };
+
+  /* 算分器 */
   function rawReadingAToBand(n) {
     n = Number(n) || 0;
     if (n >= 39) return 9.0;
@@ -3025,13 +4149,8 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
     if (n >= 13) return 4.5;
     return 4.0;
   }
-
-  // 官方雅思总分进位规则（.25 进 .5 / .75 进 1，使用整数倍防止浮点误差）
   function calcOfficialOverall(L, R, W, S) {
-    var sum2 = Math.round((L + R + W + S) * 2); // 0.5 分为 1 个单位
-    // avg = sum2 / 8; 小数部分按 1/8 步进：
-    // 0/8 -> +0, 1/8 (0.125) -> +0, 2/8 (0.25) -> +0.5, 3/8 (0.375) -> +0.5
-    // 4/8 (0.5) -> +0.5, 5/8 (0.625) -> +0.5, 6/8 (0.75) -> +1.0, 7/8 (0.875) -> +1.0
+    var sum2 = Math.round((L + R + W + S) * 2);
     var base = Math.floor(sum2 / 8);
     var rem = sum2 % 8;
     if (rem >= 6) return base + 1.0;
@@ -3121,119 +4240,115 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
       pill.className = 'pill yellow';
     }
 
-    // 2/20 生死模考报名决策自动匹配
     var decisionEl = document.getElementById('calcMockDecision');
     var lrSum = c.L + c.R;
     var speakingWarn = c.S < 5.0 ? '<br>⚠️ <strong>口语应急触发：</strong>当前口语 &lt; 5.0，建议考前 3 周加购 2–3 节外教全真模考（Preply/Cambly/菲教）治紧张卡壳！' : '';
 
     if (overall >= 6.5 && lrSum >= 14.0) {
       decisionEl.className = 'verdict-box go-fast';
-      decisionEl.innerHTML = '<strong>🚀 2/20 生死模考判定：超预期抢跑窗口！</strong><br>总分已达 <strong>' + overall.toFixed(1) + '</strong> 且听读之和 <strong>' + lrSum.toFixed(1) + ' ≥ 14.0</strong>！可立即登录 NEEA 官网卡考前 7 天线报 <strong>2月28日或 3月6日</strong> 周末机考，提前 3 周光速解放！' + speakingWarn;
+      decisionEl.innerHTML = '<strong>🚀 2/20 生死模考判定：超预期黑马抢跑！</strong><br>总分已达 <strong>' + overall.toFixed(1) + '</strong> 且听读之和 <strong>' + lrSum.toFixed(1) + ' ≥ 14.0</strong>！可登录 NEEA 官网抢跑报 <strong>3月6日</strong> 周末机考提前上岸！' + speakingWarn;
     } else if ((overall >= 5.5 && c.L >= 6.0 && c.R >= 6.0) || overall >= 6.5) {
       decisionEl.className = 'verdict-box go-main';
-      decisionEl.innerHTML = '<strong>🎯 2/20 生死模考判定：典型正常进度，锁定 3 月下旬！</strong><br>立即报名 <strong>3月20日或 3月27日</strong> 周末机考！马上免费解锁官方 <strong>IELTS Ready: Premium（40 套全真机考模考）</strong>，用最后 4 周把听读拉稳到 7.0+。' + speakingWarn;
+      decisionEl.innerHTML = '<strong>🎯 2/20 生死模考判定：典型正常进度，锁定 3月27日主推考期！</strong><br>立即报名 <strong>2027-03-27</strong>（或 3/20）周末机考，马上免费解锁官方 <strong>IELTS Ready: Premium（40 套全真机考）</strong>，配合 ZYZ/虾滑穿插冲稳 6.5！' + speakingWarn;
     } else {
       decisionEl.className = 'verdict-box go-hold';
-      decisionEl.innerHTML = '<strong>🛡️ 2/20 生死模考判定：暂不交 1990 元，延考零损止损！</strong><br>当前总分 <strong>' + overall.toFixed(1) + '</strong>（或听读未均达 6.0），建议直接顺延至 4 月下旬，一分 380 元转退考费都不白花，先把听力 Part 1–2 和阅读定位再砸实 3 周！' + speakingWarn;
+      decisionEl.innerHTML = '<strong>🛡️ 2/20 生死模考判定：暂不交 1990 元，延考零损止损！</strong><br>当前总分 <strong>' + overall.toFixed(1) + '</strong>（或听读未均达 6.0），建议直接顺延至 4 月下旬，一分 380 元转退考费都不白花！' + speakingWarn;
     }
 
-    // OSR 1400元单科重考测算
     var osrEl = document.getElementById('calcOsrAdvice');
     if (overall >= 6.5) {
-      osrEl.innerHTML = '<strong>🏆 OSR 单科重考评估：无需重考！</strong><br>当前组合已直接达成总分 <strong>' + overall.toFixed(1) + '</strong>（无小分限制直接上岸）。' + (sum === 25.0 ? '提示：实考建议平时按 <strong>25.5 安全冗余⑥</strong> 练，留出 0.5 分考场紧张垫。' : '');
+      osrEl.innerHTML = '<strong>🏆 OSR 单科重考评估：无需重考！</strong><br>当前组合已直接达成总分 <strong>' + overall.toFixed(1) + '</strong>（无小分限制直接上岸）。' + (sum === 25.0 ? '提示：平时按 <strong>25.5 安全冗余⑥</strong> 练，留出 0.5 分考场紧张垫。' : '');
     } else if (gap <= 1.0) {
       var targetL = Math.min(9.0, c.L + gap);
       var targetR = Math.min(9.0, c.R + gap);
-      osrEl.innerHTML = '<strong>🛟 OSR 单科重考（1400 元）极高性价比补齐区！</strong><br>若实考出此分（仅差 <strong>' + gap.toFixed(1) + ' 分</strong> 进位 6.5），确认目标方认可 OSR 后，考后 60 天内只需花 1400 元单科重考——把<strong>听力提到 ' + targetL.toFixed(1) + '</strong> 或把<strong>阅读提到 ' + targetR.toFixed(1) + '</strong>，3 周即可精准补齐 6.5！';
+      osrEl.innerHTML = '<strong>🛟 OSR 单科重考（1400 元）极高性价比补齐区！</strong><br>若实考仅差 <strong>' + gap.toFixed(1) + ' 分</strong> 进位 6.5，确认目标方认可 OSR 后，60 天内花 1400 元单冲<strong>听力至 ' + targetL.toFixed(1) + '</strong> 或<strong>阅读至 ' + targetR.toFixed(1) + '</strong>，3 周补齐 6.5！';
     } else {
-      osrEl.innerHTML = '<strong>📌 OSR 单科重考评估：</strong>当前距 25.0 差 <strong>' + gap.toFixed(1) + ' 分</strong>，靠单科一次提 ' + gap.toFixed(1) + ' 分压力较大，优先在考前把<strong>听力（40%）与阅读（25%）</strong>同步往上推，比考后补考更省钱稳妥。';
+      osrEl.innerHTML = '<strong>📌 OSR 单科重考评估：</strong>当前距 25.0 差 <strong>' + gap.toFixed(1) + ' 分</strong>，优先在考前把<strong>听力（40%）与阅读（25%）</strong>同步往上推，比考后补考更省钱稳妥。';
     }
   }
 
-  /* 渲染第 1 周清单 */
-  function renderWeek1() {
-    var total = 0, done = 0;
+  /* ================= 9. Tab 4 直达视频库、工具导航与采购清单 ================= */
+  var currentVideoCat = 'all';
+  window.filterVideos = function(cat) {
+    currentVideoCat = cat;
+    var btns = document.querySelectorAll('#videoFilterRow .chip');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.toggle('active', btns[i].getAttribute('data-vcat') === cat);
+    }
+    renderVideos();
+  };
+
+  function renderVideos() {
+    var groups = [
+      { key: 'L', title: '🎧 听力直达切片（3 条 · 何琼精听与地图/单选）', pillCls: 'blue' },
+      { key: 'R', title: '📖 阅读直达切片（5 条 · 平行阅读 + 米勒 TFNG/匹配 + Sun 速通）', pillCls: 'green' },
+      { key: 'W', title: '✍️ 写作直达切片（4 条 · 前考官 Simon 大小作文 + 老马语料 + 小黄 1h 急救）', pillCls: 'yellow' },
+      { key: 'S', title: '🗣️ 口语直达切片（3 条 · 900 句影子跟读 + 莱斯莉/海威 6 母题）', pillCls: 'purple' }
+    ];
     var html = '';
-    for (var i = 0; i < WEEK1_DAYS.length; i++) {
-      var day = WEEK1_DAYS[i];
-      var dayDone = 0;
-      for (var j = 0; j < day.items.length; j++) {
-        total++;
-        if (state.week1Checks[day.items[j].id]) { done++; dayDone++; }
-      }
-      html += '<div class="check-day-card">' +
-        '<div class="check-day-head">' +
-          '<div class="day-badge"><span>📅 ' + day.date + ' ' + day.dow + '</span><span class="pill">预计 ' + day.est + '</span></div>' +
-          '<span style="font-size:12px;color:var(--text-muted);font-weight:700;">' + dayDone + '/' + day.items.length + '</span>' +
+    for (var g = 0; g < groups.length; g++) {
+      var grp = groups[g];
+      if (currentVideoCat !== 'all' && currentVideoCat !== grp.key) continue;
+      var items = BV_VIDEOS.filter(function(v) { return v.cat === grp.key; });
+      html += '<h3 style="font-size:14.5px;margin:14px 0 9px;color:var(--primary);">' + grp.title + '</h3>' +
+        '<div class="res-grid">';
+      for (var i = 0; i < items.length; i++) {
+        var v = items[i];
+        html += '<div class="res-card">' +
+          '<div>' +
+            '<div class="res-top"><h4 class="res-name">' + v.title + '</h4></div>' +
+            '<div class="res-meta-row">' +
+              '<span class="pill ' + grp.pillCls + '">' + v.stage + '</span>' +
+              '<span class="pill">' + v.dur + '</span>' +
+            '</div>' +
+            '<p class="res-desc" style="margin-top:7px;"><strong>UP主：' + v.up + '</strong> — ' + v.desc + '</p>' +
+          '</div>' +
+          '<a class="res-link-btn vid-play" href="' + v.url + '" target="_blank" rel="noopener">▶ B 站直达播放 ↗</a>' +
         '</div>';
-      for (var k = 0; k < day.items.length; k++) {
-        var it = day.items[k];
-        var checked = !!state.week1Checks[it.id];
-        html += '<label class="check-item' + (checked ? ' done' : '') + '">' +
-          '<input type="checkbox" ' + (checked ? 'checked' : '') + ' onchange="toggleWeek1(\'' + it.id + '\', this.checked)">' +
-          '<span class="check-text">' + it.html + '</span>' +
-        '</label>';
       }
       html += '</div>';
     }
-    document.getElementById('week1ListContainer').innerHTML = html;
-    var pct = total ? Math.round((done / total) * 100) : 0;
-    document.getElementById('w1ProgressBadge').textContent = done + ' / ' + total + ' 项 (' + pct + '%)';
-    document.getElementById('w1ProgressBar').style.width = pct + '%';
+    document.getElementById('videosContainer').innerHTML = html;
   }
 
-  window.toggleWeek1 = function(id, checked) {
-    state.week1Checks[id] = !!checked;
-    persistState();
-    renderWeek1();
-    renderDashboard();
+  var currentResCat = 'all';
+  window.filterResources = function(cat) {
+    currentResCat = cat;
+    var btns = document.querySelectorAll('#resFilterRow .chip');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.toggle('active', btns[i].getAttribute('data-cat') === cat);
+    }
+    renderResources();
   };
 
-  /* 渲染春节 9 天闭关日课表 */
-  function renderCny() {
-    var earned = 0;
+  function renderResources() {
+    var groups = [
+      { key: 'official', title: '🏛️ 官方全机考 / 报名 / 评分政策（8 条）' },
+      { key: 'practice', title: '🎧 刷题 / 精听 / 墨墨背单词 / Anki（9 条）' },
+      { key: 'writing',  title: '✍️ 写作 AI 批改 / 英文范文 / 应急外教（6 条）' }
+    ];
     var html = '';
-    for (var i = 0; i < CNY_DAYS.length; i++) {
-      var day = CNY_DAYS[i];
-      var dayEarned = 0;
-      for (var j = 0; j < day.blocks.length; j++) {
-        if (state.cnyChecks[day.blocks[j].id]) {
-          earned += day.blocks[j].hours;
-          dayEarned += day.blocks[j].hours;
-        }
-      }
-      html += '<div class="check-day-card" style="border-color:var(--cny-border);">' +
-        '<div class="check-day-head">' +
-          '<div class="day-badge"><span>🏮 ' + day.date + ' ' + day.lunar + '</span><span class="pill cny">' + dayEarned.toFixed(1) + ' / ' + day.totalH.toFixed(1) + 'h</span></div>' +
-          '<span style="font-size:12px;color:var(--primary);font-weight:700;">产出：' + day.output + '</span>' +
+    for (var g = 0; g < groups.length; g++) {
+      var grp = groups[g];
+      if (currentResCat !== 'all' && currentResCat !== grp.key) continue;
+      var items = RESOURCES.filter(function(r) { return r.cat === grp.key; });
+      html += '<h3 style="font-size:14.5px;margin:14px 0 9px;color:var(--primary);">' + grp.title + '</h3>' +
+        '<div class="res-grid">';
+      for (var i = 0; i < items.length; i++) {
+        var r = items[i];
+        html += '<div class="res-card">' +
+          '<div>' +
+            '<div class="res-top"><h4 class="res-name">' + r.name + '</h4><span class="pill" style="flex-shrink:0;">' + r.fee + '</span></div>' +
+            '<p class="res-desc" style="margin-top:6px;">' + r.desc + '</p>' +
+          '</div>' +
+          '<a class="res-link-btn" href="' + r.url + '" target="_blank" rel="noopener">直达打开 ↗</a>' +
         '</div>';
-      for (var k = 0; k < day.blocks.length; k++) {
-        var blk = day.blocks[k];
-        var checked = !!state.cnyChecks[blk.id];
-        html += '<label class="check-item' + (checked ? ' done' : '') + '">' +
-          '<input type="checkbox" ' + (checked ? 'checked' : '') + ' onchange="toggleCny(\'' + blk.id + '\', this.checked)">' +
-          '<span class="check-text"><strong>' + blk.label + '（' + blk.hours.toFixed(1) + 'h）：</strong>' + blk.text + '</span>' +
-        '</label>';
-      }
-      if (day.restNote) {
-        html += '<div style="font-size:12.5px;color:var(--text-muted);padding:4px 8px 0;">✨ ' + day.restNote + '</div>';
       }
       html += '</div>';
     }
-    document.getElementById('cnyListContainer').innerHTML = html;
-    var pct = Math.min(100, Math.round((earned / 31.5) * 100));
-    document.getElementById('cnyHoursBadge').textContent = '已赚 ' + earned.toFixed(1) + ' / 31.5 h (' + pct + '%)';
-    document.getElementById('cnyProgressBar').style.width = pct + '%';
+    document.getElementById('resourcesContainer').innerHTML = html;
   }
 
-  window.toggleCny = function(id, checked) {
-    state.cnyChecks[id] = !!checked;
-    persistState();
-    renderCny();
-    renderDashboard();
-  };
-
-  /* ================= 9. Tab 4 采购清单与 33 条资源导航 ================= */
   function renderPurchases() {
     var coreBought = 0;
     var coreSpent = 0;
@@ -3281,50 +4396,10 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
     renderPurchases();
   };
 
-  var currentResCat = 'all';
-  window.filterResources = function(cat) {
-    currentResCat = cat;
-    var btns = document.querySelectorAll('#resFilterRow .chip');
-    for (var i = 0; i < btns.length; i++) {
-      btns[i].classList.toggle('active', btns[i].getAttribute('data-cat') === cat);
-    }
-    renderResources();
-  };
-
-  function renderResources() {
-    var groups = [
-      { key: 'official', title: '🏛️ 官方全机考 / 报名 / 评分政策（8 条）' },
-      { key: 'bilibili', title: '📺 B 站名师痛点切片（9 条 · 1.5x 倍速只看痛点）' },
-      { key: 'practice', title: '🎧 刷题 / 精听 / 背词与错题工具（10 条）' },
-      { key: 'writing',  title: '✍️ 写作 AI 批改 / 英文范文 / 应急外教（6 条）' }
-    ];
-    var html = '';
-    for (var g = 0; g < groups.length; g++) {
-      var grp = groups[g];
-      if (currentResCat !== 'all' && currentResCat !== grp.key) continue;
-      var items = RESOURCES.filter(function(r) { return r.cat === grp.key; });
-      html += '<h3 style="font-size:14.5px;margin:14px 0 9px;color:var(--primary);">' + grp.title + '</h3>' +
-        '<div class="res-grid">';
-      for (var i = 0; i < items.length; i++) {
-        var r = items[i];
-        html += '<div class="res-card">' +
-          '<div>' +
-            '<div class="res-top"><h4 class="res-name">' + r.name + '</h4><span class="pill" style="flex-shrink:0;">' + r.fee + '</span></div>' +
-            '<p class="res-desc" style="margin-top:6px;">' + r.desc + '</p>' +
-          '</div>' +
-          '<a class="res-link-btn" href="' + r.url + '" target="_blank" rel="noopener">直达打开 ↗</a>' +
-        '</div>';
-      }
-      html += '</div>';
-    }
-    document.getElementById('resourcesContainer').innerHTML = html;
-  }
-
-  /* ================= 10. AI 复盘诊断卡（专为 Gemini / Antigravity 打造） ================= */
+  /* ================= 10. AI 复盘诊断卡（v2 早晚1.25h + 双态周末版） ================= */
   function formatHHMM(d) {
     return pad2(d.getHours()) + ':' + pad2(d.getMinutes());
   }
-
   function addDaysYMD(ymd, deltaDays) {
     var d = parseYMD(ymd);
     d.setDate(d.getDate() + deltaDays);
@@ -3339,7 +4414,6 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
     var remainDays = Math.max(0, diffDays(refDate, state.targetExam));
     var mockRemain = diffDays(refDate, MOCK_DATE);
 
-    // 按已过天数折算参考配速（以冲刺起跑日 SPRINT_START 起算）
     var elapsedDays = 0;
     if (today >= SPRINT_START) {
       elapsedDays = Math.min(target.totalDays, diffDays(SPRINT_START, today) + 1);
@@ -3352,7 +4426,6 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
       : (paceDiff > 0.2 ? '超前参考配速 +' + paceDiff.toFixed(1) + 'h'
         : (paceDiff < -0.2 ? '落后参考配速 ' + paceDiff.toFixed(1) + 'h' : '与参考配速基本持平'));
 
-    // 最近 7 天逐日打卡明细
     var loggedDates = Object.keys(state.logs || {}).sort();
     var windowEnd = (today >= SPRINT_START && today <= SPRINT_END)
       ? today
@@ -3360,7 +4433,7 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
     if (loggedDates.length && loggedDates[loggedDates.length - 1] > windowEnd) {
       windowEnd = loggedDates[loggedDates.length - 1];
     }
-    var tierMap = { green: '🟢标准日', yellow: '🟡加班保底', red: '🔴停摆日' };
+    var tierMap = { green: '🟢标准/可学', yellow: '🟡加班保底', red: '🔴忙碌/停摆' };
     var subjNameMap = { L: '听', R: '读', W: '写', S: '口' };
     var recentLines = [];
     for (var i = 6; i >= 0; i--) {
@@ -3372,7 +4445,7 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
         var hText = (Number(log.hours) || 0).toFixed(2).replace(/\.00$/, '').replace(/(\.\d)0$/, '$1') + 'h';
         var subjText = (Array.isArray(log.subjects) && log.subjects.length)
           ? log.subjects.map(function(k) { return subjNameMap[k] || k; }).join('+')
-          : (st === 'red' ? '休息' : '未选科');
+          : (st === 'red' ? '休息/豁免' : '未选科');
         var noteText = log.note ? (' | 备注：' + log.note) : '';
         recentLines.push('  - ' + dStr + ' | ' + stText + ' ' + hText + ' | 主攻：' + subjText + noteText);
       } else if (dStr < SPRINT_START) {
@@ -3382,7 +4455,6 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
       }
     }
 
-    // 四科累计时长与目标配比偏差
     var sumSubj = stats.subjHours.L + stats.subjHours.R + stats.subjHours.W + stats.subjHours.S;
     var subjLines = [];
     var worstUnder = null;
@@ -3406,7 +4478,6 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
           (worstOver && worstOver.dev >= 5 ? '；同时 ' + worstOver.name + ' 偏高 ' + worstOver.dev.toFixed(1) + '%，下周需向短板回拨精力。' : '，下周需重点补齐！')
         : '✅ 当前四科精力配比与目标（听40/读25/写20/口15）偏差均在 ±5% 内，节奏健康！');
 
-    // 第 1 周启动清单 & 春节 9 天闭关进度
     var w1Total = 0, w1Done = 0;
     for (var wi = 0; wi < WEEK1_DAYS.length; wi++) {
       for (var wj = 0; wj < WEEK1_DAYS[wi].items.length; wj++) {
@@ -3424,7 +4495,6 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
     }
     var cnyPct = Math.min(100, Math.round((cnyEarned / 31.5) * 100));
 
-    // 算分器实时数据
     var c = state.calc;
     var scoreSum = Math.round((c.L + c.R + c.W + c.S) * 10) / 10;
     var overall = calcOfficialOverall(c.L, c.R, c.W, c.S);
@@ -3434,8 +4504,8 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
       : '距 25.0（直出 6.5）还差 ' + gap25.toFixed(1) + ' 分';
 
     var lines = [
-      '【雅思 6.5 专属冲刺 · AI 复盘诊断卡】',
-      '■ 考生画像与硬约束：四级 457 分 + 2023 考研英语(二) 69 分 + 全职上班族 + 无单科小分要求 + 总分目标 6.5（四科总和≥25.0，.25进.5）+ 2027春节9天闭关计划（2/5除夕–2/13初八，31.5h）',
+      '【雅思 6.5 专属冲刺 v2 · AI 复盘诊断卡】',
+      '■ 考生画像与真实约束：四级 457 分 + 2023 考研英语(二) 69 分 + 全职上班族（工作日仅早通勤20m+晚通勤10m+晚间45m=1.25h，非所有周末都能学按65%测算）+ 已在用墨墨《538 考点词》+ 无单科小分要求 + 目标 6.5（总和≥25.0）+ 春节9天闭关（31.5h）',
       '',
       '■ 1. 考期与学时配速',
       '  - 当前日期：' + today + '（所处阶段：' + getPhaseLabel(refDate) + '）',
@@ -3444,7 +4514,7 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
       '  - 配速对比：已过冲刺第 ' + elapsedDays + '/' + target.totalDays + ' 天，按日均参考应完成 ' + expectedH.toFixed(1) + 'h → ' + paceLabel,
       '',
       '■ 2. 连续性与最近 7 天逐日打卡',
-      '  - 当前连续不断链：' + stats.currentStreak + ' 天（历史最长 ' + stats.bestStreak + ' 天；累计 🟢标准 ' + stats.counts.green + '天 / 🟡加班保底 ' + stats.counts.yellow + '天 / 🔴停摆 ' + stats.counts.red + '天）',
+      '  - 当前连续不断链：' + stats.currentStreak + ' 天（历史最长 ' + stats.bestStreak + ' 天；累计 🟢标准/可学 ' + stats.counts.green + '天 / 🟡加班保底 ' + stats.counts.yellow + '天 / 🔴忙碌/停摆 ' + stats.counts.red + '天）',
       '  - 最近 7 天明细（截至 ' + windowEnd + '）：'
     ];
     lines = lines.concat(recentLines);
@@ -3462,9 +4532,9 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
     lines.push('  - 四科总和：' + scoreSum.toFixed(1) + '（官方进位总分 ' + overall.toFixed(1) + '）→ ' + gapText);
     lines.push('');
     lines.push('【请 Gemini / Antigravity 作为我的雅思 6.5 冲刺主教练，严格基于以上真实数据给我反馈】');
-    lines.push('1. 一句话诊断我当前的学时配速与连续性风险，判断目前选定的考期是否合理、是否需要微调；');
-    lines.push('2. 针对我当前最大的偏科短板和最近 7 天备注，给出下周 7 天具体可执行纠偏方案（区分 🟢1.5h标准日 与 🟡20分钟加班保底日）；');
-    lines.push('3. 结合我“考研二69分阅读优势 + 无小分要求”的拼图，指出下一个性价比最高的 +0.5 分突破口；');
+    lines.push('1. 一句话诊断我当前的学时配速与连续性风险，判断目前选定的考期（主推 3/27）是否需要微调；');
+    lines.push('2. 针对我当前最大的偏科短板和最近 7 天备注，给出下周 7 天具体可执行纠偏方案（严格区分 🟢1.25h工作日、🟡20m加班保底、🟢3h可学周末与🔴0h忙碌周末，绝不安排白天碎片）；');
+    lines.push('3. 结合“考研二69分阅读优势 + 无小分要求”以及剑16–21/九分学长/ZYZ/虾滑的穿插节奏，指出下一个性价比最高的 +0.5 分突破口；');
     lines.push('4. 给我 1 句务实、反内耗的教练打气提醒。');
 
     return lines.join('\n');
@@ -3474,21 +4544,17 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
     var box = document.getElementById('tab5AiPreview');
     if (box) box.value = buildAiDiagnosticReport();
   };
-
   window.refreshAiReportModal = function() {
     var box = document.getElementById('aiReportText');
     if (box) box.value = buildAiDiagnosticReport();
   };
-
   window.openAiReportModal = function() {
     window.refreshAiReportModal();
     document.getElementById('aiReportModal').classList.add('open');
   };
-
   window.closeAiReportModal = function() {
     document.getElementById('aiReportModal').classList.remove('open');
   };
-
   window.copyAiReport = function() {
     var text = buildAiDiagnosticReport();
     var modalBox = document.getElementById('aiReportText');
@@ -3505,8 +4571,7 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
     });
   };
 
-  /* ================= 11. 跨端同步中心（统一 Gist 协议 v2 + 微信口令 + JSON） ================= */
-  // 构建统一云端协议 JSON（schemaVersion: 2，固定文件名 ielts65_tracker_sync_v1.json，严禁包含任何 Token！）
+  /* ================= 11. 跨端同步中心（100% 兼容 Gist v2 协议 + 微信口令 + JSON） ================= */
   function buildCloudPayload() {
     var checkins = {};
     var dates = Object.keys(state.logs || {}).sort();
@@ -3544,7 +4609,6 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
     };
   }
 
-  // 构建微信口令专用紧凑导出数据（同样严禁包含 GitHub Token！）
   function buildPortablePayload() {
     return {
       v: 2,
@@ -3586,7 +4650,6 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
     var calcObj = state.calc;
 
     if (p && p.lg !== undefined) {
-      // 紧凑微信口令格式
       targetExamCandidate = p.te;
       rawLogs = p.lg || {};
       week1Obj = p.w1 || {};
@@ -3595,7 +4658,6 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
       buyCostsObj = p.pk || {};
       calcObj = p.ca || state.calc;
     } else if (p && (p.schemaVersion >= 2 || p.checkins !== undefined || p.settings !== undefined)) {
-      // 统一云端协议 v2 格式
       var settings = p.settings || {};
       targetExamCandidate = settings.targetExam || settings.targetDate || p.targetExam || p.targetDate;
       if (Array.isArray(p.checkins)) {
@@ -3613,7 +4675,6 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
       buyCostsObj = pur.costs || p.purchaseCosts || {};
       calcObj = p.calc || p.scoreCalc || state.calc;
     } else if (p && typeof p === 'object') {
-      // 旧版 v1 完整 JSON 格式
       targetExamCandidate = p.targetExam || p.targetDate;
       rawLogs = p.logs || {};
       week1Obj = p.week1Checks || {};
@@ -3728,7 +4789,6 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
       state.purchaseCosts = data.purchaseCosts;
       state.calc = Object.assign({}, state.calc, data.calc);
     } else {
-      // 智能时间戳 + 并集合并（绝不弄丢任何一端已打的卡或已勾的项）
       if (incomingIsNewer && data.targetExam) {
         state.targetExam = data.targetExam;
       }
@@ -4076,7 +5136,6 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
     }
   }
 
-  // 一键自动发现/创建私有 Gist + 智能合并 + 写回云端（彻底免抄 Gist ID！）
   window.gistAutoBindAndSync = function(silent) {
     if (!silent) window.saveGistConfig(false);
     var token = state.gist.token;
@@ -4103,8 +5162,6 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
           var beforePayloadStr = JSON.stringify(buildCloudPayload());
           applyImportedData(remote.data, 'merge');
           var mergedPayload = buildCloudPayload();
-          var mergedStr = JSON.stringify(mergedPayload, null, 2);
-          // 若手动触发、或本地有新变化、或需要从旧文件名迁移到标准名，则写回云端
           var remoteComparable = JSON.stringify(remote.data);
           var mergedComparable = JSON.stringify(mergedPayload);
           var needPushBack = !silent || remote.usedLegacy || hasPendingUpload || (beforePayloadStr !== remoteComparable && mergedComparable !== remoteComparable);
@@ -4118,7 +5175,6 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
           });
         });
       }
-      // 未找到任何已有档案 -> 自动创建一个绝对私密（public: false）的新 Gist
       if (!silent && logBox) logBox.textContent = '⏳ 未发现已有档案，正在为你自动创建私密云端档案...';
       var initialPayload = buildCloudPayload();
       return writeCloudGist('', token, initialPayload).then(function(created) {
@@ -4159,7 +5215,6 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
       markSyncSuccess(gid, '✅ 已上传最新进度至私有 Gist（' + GIST_FILENAME + '）', silent, '☁️ 已同步到 GitHub 私有云端！');
     }).catch(function(err) {
       if (err && err.status === 404) {
-        // 原 Gist 被手动删除时自动重新检索/重建
         isSyncing = false;
         state.gist.gistId = '';
         return window.gistAutoBindAndSync(silent);
@@ -4263,7 +5318,9 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
     renderDashboard();
     applyCalcModeUI(state.calc.mode || 'band');
     renderWeek1();
+    renderRoutineTemplate();
     renderCny();
+    renderVideos();
     renderPurchases();
     renderResources();
     renderGistUI();
@@ -4274,7 +5331,6 @@ details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
   checkIosFileHint();
   registerPwaServiceWorker();
 
-  // 打开网页时若已配置 Token 且开启自动同步，自动静默拉取合并云端最新进度
   if (state.gist && state.gist.autoSync && state.gist.token) {
     setTimeout(function() {
       if (typeof navigator === 'undefined' || navigator.onLine !== false) {
