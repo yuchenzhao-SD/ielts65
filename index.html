@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="雅思6.5冲刺">
 <meta name="theme-color" content="#1B5E4B">
-<title>雅思6.5专属冲刺作战台 v2（早晚1.25h·非全周末·树状总纲·直达视频）</title>
+<title>雅思6.5专属冲刺作战台 v3（思维导图·早晚1.25h·非全周末·直达视频）</title>
 <style>
 :root {
   --bg: #F6F7F4;
@@ -1309,6 +1309,414 @@ details.mm-sub-branch[open] > summary::after { transform: rotate(90deg); color: 
   border-left: none;
 }
 
+/* ==================== Tab 3: XMind Horizontal Interactive Mind Map (v3) ==================== */
+.xm-shell {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  margin-bottom: 14px;
+  max-width: 100%;
+}
+.xm-header {
+  padding: 12px 14px 10px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--surface);
+}
+.xm-header-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.xm-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.xm-zoom-group {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.xm-zoom-btn {
+  min-width: 36px;
+  min-height: 34px;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  padding: 0 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.14s;
+}
+.xm-zoom-btn:hover { background: var(--surface-3); }
+.xm-zoom-pct {
+  min-width: 48px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-2);
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  padding: 0 6px;
+  line-height: 34px;
+}
+.xm-tool-btns {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.xm-tool-btn {
+  min-height: 34px;
+  padding: 5px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  transition: all 0.14s;
+}
+.xm-tool-btn:hover { background: var(--surface-3); border-color: var(--primary-border); }
+.xm-tool-btn.primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+[data-theme="dark"] .xm-tool-btn.primary { color: #0B1914; }
+
+.xm-viewport {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  height: 410px;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  background-color: #F7FAF8;
+  background-image: radial-gradient(circle, rgba(27, 94, 75, 0.15) 1.15px, transparent 1.15px);
+  background-size: 22px 22px;
+}
+[data-theme="dark"] .xm-viewport {
+  background-color: #111815;
+  background-image: radial-gradient(circle, rgba(52, 211, 153, 0.14) 1.15px, transparent 1.15px);
+}
+.xm-viewport.is-dragging { cursor: grabbing; }
+.xm-stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.xm-svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.xm-nodes {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.xm-hint-pill {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 6;
+  pointer-events: none;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* 6 Branch Color Themes */
+.xm-c-emerald { --bc: #15803D; --bsoft: #ECFDF3; --bborder: #86EFAC; --bring: rgba(21,128,61,0.28); }
+.xm-c-cobalt  { --bc: #1D4ED8; --bsoft: #EFF6FF; --bborder: #93C5FD; --bring: rgba(29,78,216,0.28); }
+.xm-c-amber   { --bc: #D97706; --bsoft: #FFFBEB; --bborder: #FCD34D; --bring: rgba(217,119,6,0.28); }
+.xm-c-violet  { --bc: #7C3AED; --bsoft: #F5F3FF; --bborder: #C4B5FD; --bring: rgba(124,58,237,0.28); }
+.xm-c-teal    { --bc: #0F766E; --bsoft: #F0FDFA; --bborder: #5EEAD4; --bring: rgba(15,118,110,0.28); }
+.xm-c-rose    { --bc: #E11D48; --bsoft: #FFF1F2; --bborder: #FDA4AF; --bring: rgba(225,29,72,0.28); }
+
+[data-theme="dark"] .xm-c-emerald { --bc: #34D399; --bsoft: rgba(52,211,153,0.13); --bborder: rgba(52,211,153,0.42); --bring: rgba(52,211,153,0.34); }
+[data-theme="dark"] .xm-c-cobalt  { --bc: #60A5FA; --bsoft: rgba(96,165,250,0.13); --bborder: rgba(96,165,250,0.42); --bring: rgba(96,165,250,0.34); }
+[data-theme="dark"] .xm-c-amber   { --bc: #FBBF24; --bsoft: rgba(251,191,36,0.13); --bborder: rgba(251,191,36,0.42); --bring: rgba(251,191,36,0.34); }
+[data-theme="dark"] .xm-c-violet  { --bc: #C084FC; --bsoft: rgba(192,132,252,0.13); --bborder: rgba(192,132,252,0.42); --bring: rgba(192,132,252,0.34); }
+[data-theme="dark"] .xm-c-teal    { --bc: #2DD4BF; --bsoft: rgba(45,212,191,0.13); --bborder: rgba(45,212,191,0.42); --bring: rgba(45,212,191,0.34); }
+[data-theme="dark"] .xm-c-rose    { --bc: #FB7185; --bsoft: rgba(251,113,133,0.13); --bborder: rgba(251,113,133,0.42); --bring: rgba(251,113,133,0.34); }
+
+/* Mind Map Nodes */
+.xm-node {
+  position: absolute;
+  box-sizing: border-box;
+  cursor: pointer;
+  text-align: left;
+  transition: box-shadow 0.16s, border-color 0.16s, background 0.16s;
+}
+.xm-node-root {
+  width: 214px;
+  padding: 14px 16px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #145342, #227A61);
+  color: #FFFFFF;
+  border: 2px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 10px 26px rgba(20, 74, 58, 0.28);
+}
+[data-theme="dark"] .xm-node-root {
+  background: linear-gradient(135deg, #134B3A, #1D6E55);
+  border-color: rgba(52, 211, 153, 0.45);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+.xm-node-root .xm-n-title {
+  font-size: 14.5px;
+  font-weight: 900;
+  line-height: 1.35;
+  color: #FFFFFF;
+}
+.xm-node-root .xm-n-sub {
+  margin-top: 5px;
+  font-size: 11px;
+  line-height: 1.38;
+  color: #DDF7EC;
+  font-weight: 600;
+}
+.xm-node-root.selected {
+  box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.45), 0 12px 30px rgba(20, 74, 58, 0.36);
+  z-index: 4;
+}
+
+.xm-node-l1 {
+  width: 204px;
+  padding: 10px 18px 10px 13px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 2px solid var(--bc);
+  border-left-width: 6px;
+  box-shadow: 0 4px 14px rgba(15, 28, 22, 0.08);
+}
+[data-theme="dark"] .xm-node-l1 {
+  background: #1A231F;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.36);
+}
+.xm-node-l1 .xm-n-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--text);
+}
+.xm-node-l1 .xm-n-sub {
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--bc);
+}
+.xm-node-l1:hover {
+  box-shadow: 0 6px 18px rgba(15, 28, 22, 0.14);
+}
+.xm-node-l1.selected {
+  background: var(--bsoft);
+  box-shadow: 0 0 0 3.5px var(--bring), 0 8px 20px rgba(15, 28, 22, 0.15);
+  z-index: 4;
+}
+
+.xm-node-l2 {
+  width: 214px;
+  padding: 8px 12px;
+  border-radius: 11px;
+  background: var(--bsoft);
+  border: 1.5px solid var(--bborder);
+  box-shadow: 0 2px 8px rgba(15, 28, 22, 0.05);
+}
+.xm-node-l2 .xm-n-title {
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.32;
+  color: var(--text);
+}
+.xm-node-l2 .xm-n-sub {
+  margin-top: 2px;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.28;
+  color: var(--text-2);
+}
+.xm-node-l2:hover {
+  border-color: var(--bc);
+}
+.xm-node-l2.selected {
+  border-color: var(--bc);
+  border-width: 2px;
+  box-shadow: 0 0 0 3px var(--bring), 0 6px 16px rgba(15, 28, 22, 0.14);
+  z-index: 4;
+}
+
+/* Circular + / - toggle button on right edge of Level-1 branches */
+.xm-toggle {
+  position: absolute;
+  right: -15px;
+  top: 50%;
+  transform: translateY(-50%);
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  border-radius: 999px;
+  border: 2px solid var(--surface);
+  background: var(--bc);
+  color: #FFFFFF;
+  font-size: 11.5px;
+  font-weight: 900;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  z-index: 5;
+  transition: transform 0.14s, filter 0.14s;
+}
+[data-theme="dark"] .xm-toggle {
+  border-color: #111815;
+  color: #0D1612;
+}
+.xm-toggle:hover { transform: translateY(-50%) scale(1.1); filter: brightness(1.06); }
+.xm-toggle.is-open {
+  background: var(--surface);
+  color: var(--bc);
+  border: 2px solid var(--bc);
+  font-size: 15px;
+}
+[data-theme="dark"] .xm-toggle.is-open {
+  background: #1A231F;
+  color: var(--bc);
+}
+
+/* Node Detail Drawer / Card below Canvas */
+.xm-detail-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-top: 4px solid var(--bc, var(--primary));
+  border-radius: var(--radius);
+  padding: 15px 16px;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 14px;
+  max-width: 100%;
+  animation: fadeIn 0.18s ease;
+}
+.xm-detail-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--border);
+}
+.xm-detail-crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+  background: var(--bsoft, var(--primary-soft));
+  color: var(--bc, var(--primary));
+  border: 1px solid var(--bborder, var(--primary-border));
+  margin-bottom: 6px;
+}
+.xm-detail-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--text);
+  line-height: 1.35;
+}
+.xm-detail-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+.xm-detail-body {
+  font-size: 13.5px;
+  color: var(--text);
+  line-height: 1.62;
+}
+.xm-detail-body ul, .xm-detail-body ol {
+  margin: 6px 0;
+  padding-left: 19px;
+}
+.xm-detail-body li { margin-bottom: 6px; }
+.xm-detail-body li:last-child { margin-bottom: 0; }
+.xm-child-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+}
+.xm-child-pill {
+  min-height: 36px;
+  padding: 6px 11px;
+  border-radius: 10px;
+  border: 1.5px solid var(--bborder, var(--primary-border));
+  background: var(--bsoft, var(--primary-soft));
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.14s;
+}
+.xm-child-pill:hover { border-color: var(--bc, var(--primary)); transform: translateY(-1px); }
+.xm-classic-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
 .callout {
   border-left: 4px solid var(--primary);
   background: var(--primary-soft);
@@ -1496,6 +1904,7 @@ details.mm-sub-branch[open] > summary::after { transform: rotate(90deg); color: 
   .mm-branches { margin-left: 20px; padding-left: 24px; }
   .mm-branch::before { left: -26px; width: 25px; }
   .mm-branch::after { left: -31px; }
+  .xm-viewport { height: 540px; }
   .ai-coach-banner { flex-direction: row; align-items: center; justify-content: space-between; }
   .ai-coach-actions { flex-shrink: 0; }
   .toast { bottom: 26px; }
@@ -1510,6 +1919,8 @@ details.mm-sub-branch[open] > summary::after { transform: rotate(90deg); color: 
   body { background: #fff !important; color: #111 !important; padding: 0 !important; font-size: 12pt; }
   .tab-panel { display: block !important; page-break-after: always; }
   .tab-panel#tab-sync { display: none !important; }
+  .xm-shell, .xm-detail-card, .xm-classic-bar { display: none !important; }
+  #mindmapClassicView { display: block !important; }
   .card, details.mm-branch { box-shadow: none !important; border: 1px solid #ccc !important; break-inside: avoid; }
   .table-wrap { overflow: visible !important; border: none !important; }
   table { min-width: 0 !important; font-size: 10pt !important; }
@@ -1534,7 +1945,7 @@ details.mm-sub-branch[open] > summary::after { transform: rotate(90deg); color: 
     <div class="brand">
       <div class="brand-badge">6.5</div>
       <div class="brand-text">
-        <h1 class="brand-title">雅思 6.5 冲刺作战台 v2</h1>
+        <h1 class="brand-title">雅思 6.5 冲刺作战台 v3</h1>
         <p class="brand-sub">主攻 2027.03.27 · 无小分 · 无早中切碎/非全周末 · 墨墨538 · 15条B站直达</p>
       </div>
     </div>
@@ -1562,7 +1973,7 @@ details.mm-sub-branch[open] > summary::after { transform: rotate(90deg); color: 
   <nav class="desktop-nav no-print" aria-label="主导航">
     <button type="button" class="nav-tab active" data-tab="dashboard" onclick="switchTab('dashboard')">📊 打卡与看板</button>
     <button type="button" class="nav-tab" data-tab="checklists" onclick="switchTab('checklists')">✅ 每日直达清单 &amp; 算分器</button>
-    <button type="button" class="nav-tab" data-tab="manual" onclick="switchTab('manual')">🌳 树状总纲导图</button>
+    <button type="button" class="nav-tab" data-tab="manual" onclick="switchTab('manual')">🧠 思维导图</button>
     <button type="button" class="nav-tab" data-tab="resources" onclick="switchTab('resources')">🔗 视频库 / 评测 / 采购</button>
     <button type="button" class="nav-tab" data-tab="sync" onclick="switchTab('sync')">☁️ 手机电脑同步</button>
   </nav>
@@ -1877,23 +2288,57 @@ details.mm-sub-branch[open] > summary::after { transform: rotate(90deg); color: 
     </div>
   </section>
 
-  <!-- ==================== TAB 3: 交互式思维导图 / 树状总纲 ==================== -->
+  <!-- ==================== TAB 3: XMind 横向交互式思维导图 ==================== -->
   <section id="tab-manual" class="tab-panel">
-    <div class="card" style="padding:14px 16px;">
-      <div class="card-head" style="margin-bottom:6px;">
-        <div>
-          <h2 class="card-title">🌳 交互式树状总纲（3 秒看清全局，按需点击展开）</h2>
-          <p class="card-sub">默认只展开「根节点 + 6 大一级主干」；点任意主干丝滑展开下级树枝、精确账本与 B 站直达按钮。</p>
+    <!-- XMind 风格横向交互式思维导图主壳 -->
+    <div id="xmMindmapShell">
+      <div class="xm-shell">
+        <div class="xm-header no-print">
+          <div class="xm-header-top">
+            <div>
+              <h2 class="card-title">🧠 XMind 横向交互式思维导图</h2>
+              <p class="card-sub">默认只展开「中心主干 + 6 大彩色分支」；点右侧 <strong>+ / −</strong> 展开收起分支，点任意节点在下方查看精炼数据与 B 站直达视频。</p>
+            </div>
+          </div>
+          <div class="xm-controls">
+            <div class="xm-zoom-group" role="group" aria-label="画布缩放控制">
+              <button type="button" class="xm-zoom-btn" onclick="xmZoomStep(-0.15)" title="缩小画布">🔍 −</button>
+              <span class="xm-zoom-pct" id="xmZoomPct">100%</span>
+              <button type="button" class="xm-zoom-btn" onclick="xmZoomStep(0.15)" title="放大画布">🔍 +</button>
+            </div>
+            <div class="xm-tool-btns">
+              <button type="button" class="xm-tool-btn primary" onclick="xmFitView()">🎯 居中适应</button>
+              <button type="button" class="xm-tool-btn" onclick="xmExpandAll(true)">🌐 展开全部</button>
+              <button type="button" class="xm-tool-btn" onclick="xmExpandAll(false)">📦 仅看主干</button>
+              <button type="button" class="xm-tool-btn" id="btnClassicMode" onclick="toggleMindmapClassicView()">📄 经典全览</button>
+            </div>
+          </div>
         </div>
-        <div class="mm-toolbar no-print">
-          <button type="button" class="btn btn-sm btn-primary" onclick="expandMindmapAll(true)">📂 全部展开</button>
-          <button type="button" class="btn btn-sm" onclick="expandMindmapAll(false)">📁 全部收起</button>
-          <button type="button" class="btn btn-sm" id="btnClassicMode" onclick="toggleMindmapClassicView()">📄 一键切换经典全览</button>
+
+        <div class="xm-viewport" id="xmViewport" aria-label="横向交互式思维导图画布">
+          <div class="xm-stage" id="xmStage">
+            <svg class="xm-svg" id="xmSvg" xmlns="http://www.w3.org/2000/svg"></svg>
+            <div class="xm-nodes" id="xmNodes"></div>
+          </div>
+          <div class="xm-hint-pill no-print">拖拽平移 · 滚轮/按钮缩放 · 点节点看详情 · 点 + 展开</div>
         </div>
       </div>
+
+      <!-- 节点详情抽屉卡片 -->
+      <div class="xm-detail-card" id="xmDetailCard" aria-live="polite"></div>
     </div>
 
-    <div class="mm-container" id="mindmapContainer">
+    <!-- 经典全览模式（一键切换 / 打印 PDF 自动显示） -->
+    <div id="mindmapClassicView" style="display:none;">
+      <div class="card xm-classic-bar no-print" style="padding:12px 14px;">
+        <div>
+          <strong style="font-size:14.5px;">📄 经典纯文本与表格全览（适合线性阅读或导出 PDF）</strong>
+          <div class="card-sub" style="margin-top:2px;">已展开全部 6 大战略板块，点击右侧随时切回横向交互式思维导图。</div>
+        </div>
+        <button type="button" class="btn btn-sm btn-primary" onclick="toggleMindmapClassicView()">🧠 切回思维导图</button>
+      </div>
+
+      <div class="mm-container classic-mode" id="mindmapContainer">
       <!-- 根节点 -->
       <div class="mm-root">
         <h2 class="mm-root-title">🎯 2027.03.27 雅思 6.5 冲刺总纲（无小分 · 考研二69底子 · 早晚1.25h/非全周末）</h2>
@@ -2258,6 +2703,7 @@ details.mm-sub-branch[open] > summary::after { transform: rotate(90deg); color: 
 
       </div>
     </div>
+    </div>
   </section>
 
   <!-- ==================== TAB 4: 直达视频库、三大题库评测与采购清单 ==================== -->
@@ -2535,8 +2981,8 @@ details.mm-sub-branch[open] > summary::after { transform: rotate(90deg); color: 
     <span>每日清单</span>
   </button>
   <button type="button" class="nav-tab" data-tab="manual" onclick="switchTab('manual')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H15.5"/><path d="M6 8.5V15a3 3 0 0 0 3 3h6.5"/></svg>
-    <span>树状总纲</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="9" width="6" height="6" rx="1.5"/><rect x="15" y="3" width="7" height="4.5" rx="1.2"/><rect x="15" y="9.75" width="7" height="4.5" rx="1.2"/><rect x="15" y="16.5" width="7" height="4.5" rx="1.2"/><path d="M8 12c3.5 0 3.5-6.75 7-6.75"/><path d="M8 12h7"/><path d="M8 12c3.5 0 3.5 6.75 7 6.75"/></svg>
+    <span>思维导图</span>
   </button>
   <button type="button" class="nav-tab" data-tab="resources" onclick="switchTab('resources')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
@@ -3552,13 +3998,14 @@ details.mm-sub-branch[open] > summary::after { transform: rotate(90deg); color: 
     if (meta) meta.setAttribute('content', t === 'dark' ? '#101513' : '#1B5E4B');
     document.getElementById('themeIcon').textContent = t === 'dark' ? '☀️' : '🌙';
     document.getElementById('themeLabel').textContent = t === 'dark' ? '浅色纸张' : '护眼暗色';
+    if (typeof xmRefreshSvgTheme === 'function') xmRefreshSvgTheme();
   }
   window.toggleTheme = function() {
     applyTheme(state.theme === 'dark' ? 'light' : 'dark');
     persistState(true);
   };
 
-  /* ================= 6. Tab 切换与树状总纲控制 ================= */
+  /* ================= 6. Tab 切换与 XMind 横向交互式思维导图引擎 (v3) ================= */
   window.switchTab = function(tabName) {
     var panels = document.querySelectorAll('.tab-panel');
     for (var i = 0; i < panels.length; i++) {
@@ -3568,25 +4015,1090 @@ details.mm-sub-branch[open] > summary::after { transform: rotate(90deg); color: 
     for (var j = 0; j < tabs.length; j++) {
       tabs[j].classList.toggle('active', tabs[j].getAttribute('data-tab') === tabName);
     }
+    if (tabName === 'manual' && !isClassicMindmap) {
+      requestAnimationFrame(function() { xmOnTabVisible(); });
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  window.expandMindmapAll = function(open) {
+  var XM_PALETTE = {
+    light: {
+      emerald: '#15803D',
+      cobalt:  '#1D4ED8',
+      amber:   '#D97706',
+      violet:  '#7C3AED',
+      teal:    '#0F766E',
+      rose:    '#E11D48'
+    },
+    dark: {
+      emerald: '#34D399',
+      cobalt:  '#60A5FA',
+      amber:   '#FBBF24',
+      violet:  '#C084FC',
+      teal:    '#2DD4BF',
+      rose:    '#FB7185'
+    }
+  };
+
+  var XM_TREE = {
+    id: 'root',
+    title: '🎯 2027.03.27 雅思 6.5 冲刺总纲',
+    sub: '无小分 · 考研二69底子 · 早晚1.25h',
+    color: 'emerald',
+    detailTitle: '🎯 2027.03.27 雅思 6.5 冲刺总纲（一句话全局战略）',
+    detailHtml:
+      '<p style="margin:0 0 8px;"><strong>核心战略：</strong>跳过四级词与厚语法书，<strong>40% 火力死磕听力</strong>、<strong>25% 唤醒考研阅读核武器冲 7.5</strong>、<strong>20% 借力考研图表写作稳 5.5 争 6.0</strong>、<strong>15% 六母题低成本保口语 5.0–5.5</strong>，锁死 <strong>2027-03-27</strong> 一次直出 6.5！</p>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">' +
+        '<span class="pill green">🎯 主推 2027-03-27 (134.9–155.4h)</span>' +
+        '<span class="pill blue">🧮 四科总和 ≥25.0 直出 6.5</span>' +
+        '<span class="pill" style="background:var(--cny-bg);border-color:var(--cny-border);color:var(--cny);">🏮 春节 9 天 31.5h 零损耗</span>' +
+        '<span class="pill">📱 墨墨《538考点词》主推</span>' +
+      '</div>' +
+      '<div class="callout" style="margin:10px 0 0;">💡 <strong>导图用法：</strong>点击任意彩色分支右侧的 <strong>+ / −</strong> 圆形按钮横向展开子主题；点击任意节点即可在此处查看精确数据表格、执行动作与 B 站直达视频！</div>',
+    children: [
+      {
+        id: 'b1',
+        title: '📊 可行性与新学时',
+        sub: '主推3/27 · 134.9–155.4h',
+        color: 'emerald',
+        expanded: false,
+        detailTitle: '📊 1. 可行性与新学时账本（Python 精确重算）',
+        detailHtml:
+          '<p style="margin:0 0 8px;"><strong>核心结论：</strong>主推 <strong>2027-03-27</strong>（基准 <strong>134.9–141.4h</strong> / 挤满 <strong>148.1–155.4h</strong>），稳跨 130–160h 唤醒甜点区；2/28 仅 104–108.6h 风险极高，绝不盲报！</p>' +
+          '<ul>' +
+            '<li><strong>考研二 69 分隐性底子：</strong>等效书面 5.0–5.5，需求学时从 250h 下调至 <strong>130–160h</strong>。</li>' +
+            '<li><strong>无小分红利：</strong>四科总和 ≥ <strong>25.0</strong>（均分 6.25 进位 6.5）即可一次直出。</li>' +
+            '<li><strong>点击右侧 +3 或下方子主题：</strong>查看 4 场景精确学时表与 6 套拼图矩阵。</li>' +
+          '</ul>',
+        children: [
+          {
+            id: 'b1-1',
+            title: '为什么主推 3/27',
+            sub: '考研二69底子 · 虚低唤醒',
+            color: 'emerald',
+            detailTitle: '为什么你的 4.0 是典型“虚低唤醒型”？为什么主推 3/27？',
+            detailHtml:
+              '<ul>' +
+                '<li><strong>考研英语（二）69 分隐性底子（等效书面 5.0–5.5）：</strong>长难句、核心语法和图表作文底子都在，只是 3 年钝化，唤醒速度比零基础快 2–3 倍，直接省去 25–35h 基础词法弯路，总需求下调至 <strong>130–160h</strong>。</li>' +
+                '<li><strong>两大真病灶：</strong>① 考研二完全不考听力 → 耳朵冷启动 + 没练过机考边听边敲字；② 考研逐句慢译习惯与雅思 60 分钟 3 篇快定位冲突。</li>' +
+                '<li><strong>无小分红利 + 春节 31.5h：</strong>依据 <a href="https://www.chinaielts.org/prepare/understand-ielts-score" target="_blank" rel="noopener">官方评分规则</a>（.25 进 .5），四科总和 ≥ 25.0 即直出 6.5；口语保 5.0–5.5 彻底绕开冲 6.0 泥潭；春节 9 天 31.5h 零损耗直接抹平在职缺口。</li>' +
+              '</ul>'
+          },
+          {
+            id: 'b1-2',
+            title: '早晚+非全周末4场景学时',
+            sub: '工1.25h + 65%周末基准',
+            color: 'emerald',
+            detailTitle: '新学时账本：早晚工作日 + 50%/65% 可学周末（4 场景精确对比）',
+            detailHtml:
+              '<p style="margin:0 0 6px;font-size:12.5px;color:var(--text-2);"><strong>计算公式：</strong>起算 <code>2026-12-18</code> 至考前 1 天；含元旦 3 天（<code>01/01–01/03</code>）、春节 9 天（<code>02/05–02/13</code> 锁 <code>31.5h</code> 零损耗），扣除调休上班日 <code>01/31</code>、<code>02/14</code>；有效净学时 = <code>[工作日×单日时长 + (周末+元旦)×出勤率×3.0h] × (1 - 损耗15%~20%) + 31.5h</code>。</p>' +
+              '<div class="table-wrap"><table><thead><tr>' +
+                '<th>目标考期 (天/工/周)</th><th>场景A 推荐基准<br>工1.25h+65%周</th><th>场景B 偏紧保守<br>工1.25h+50%周</th><th>场景C 高压极限<br>工1.00h+50%周</th><th>场景D 早晚挤满<br>工1.50h+65%周</th><th>战略评级</th>' +
+              '</tr></thead><tbody>' +
+                '<tr><td><strong>2027-02-28</strong><br><small>72天(46工/14周)</small></td><td><strong>104.0–108.6h</strong><br><small>毛 122.2h</small></td><td>97.9–102.0h<br><small>毛 114.5h</small></td><td>88.7–92.3h<br><small>毛 103.0h</small></td><td>113.2–118.3h<br><small>毛 133.7h</small></td><td>🔴 <strong>不推荐</strong>：全线低于 130h</td></tr>' +
+                '<tr><td><strong>2027-03-06</strong><br><small>78天(51工/15周)</small></td><td><strong>110.6–115.5h</strong><br><small>毛 130.3h</small></td><td>104.1–108.6h<br><small>毛 122.2h</small></td><td>93.9–97.8h<br><small>毛 109.5h</small></td><td>120.8–126.4h<br><small>毛 143.1h</small></td><td>🟡 <strong>黑马备选</strong>：仅 2/20 ≥6.5 报</td></tr>' +
+                '<tr><td><strong>2027-03-20</strong><br><small>92天(61工/19周)</small></td><td><strong>126.8–132.8h</strong><br><small>毛 150.7h</small></td><td>118.9–124.4h<br><small>毛 140.8h</small></td><td>106.7–111.4h<br><small>毛 125.5h</small></td><td>139.0–145.7h<br><small>毛 165.9h</small></td><td>🟡/🟢 <strong>次推窗口</strong>：守 1.25–1.5h</td></tr>' +
+                '<tr style="background:color-mix(in srgb, var(--green-bg) 35%, transparent);"><td><strong>2027-03-27</strong><br><small>99天(66工/21周)</small></td><td><strong>134.9–141.4h</strong><br><small>毛 160.8h</small></td><td>126.3–132.2h<br><small>毛 150.0h</small></td><td>113.1–118.2h<br><small>毛 133.5h</small></td><td><strong>148.1–155.4h</strong><br><small>毛 177.3h</small></td><td>🟢 <strong>第一主推</strong>：稳跨 135–155h</td></tr>' +
+              '</tbody></table></div>' +
+              '<p style="margin:4px 0 0;font-size:11.5px;color:var(--text-muted);">参考标准：<a href="https://www.cambridgeenglish.org/exams-and-tests/cefr/" target="_blank" rel="noopener">CEFR 标准</a> 与 <a href="https://www.ielts.org/about-ielts/ielts-in-cefr-scale" target="_blank" rel="noopener">IELTS–CEFR 映射</a>，仅供进度规划参考，实际出分以真题模考与正式考试为准。</p>'
+          },
+          {
+            id: 'b1-3',
+            title: '6套无小分 6.5 拼图',
+            sub: '四科总和 ≥25.0 直出',
+            color: 'emerald',
+            detailTitle: '6 套无小分 6.5 拼图矩阵（总和 ≥ 25.0 即直出 6.5）',
+            detailHtml:
+              '<div class="table-wrap"><table><thead><tr>' +
+                '<th>拼图方案</th><th>读(R)</th><th>听(L)</th><th>写(W)</th><th>口(S)</th><th>总和/均分</th><th>阅读/听力需对</th><th>战略点评</th>' +
+              '</tr></thead><tbody>' +
+                '<tr><td><strong>主攻① 极简口语</strong></td><td><strong>7.5</strong></td><td><strong>7.0</strong></td><td>5.5</td><td>5.0</td><td>25.0 / 6.25</td><td>33–34 / 30–31</td><td>最省钱省力，靠听读双王牌通关</td></tr>' +
+                '<tr><td><strong>主攻② 听力容错</strong></td><td><strong>7.5</strong></td><td><strong>6.5</strong></td><td>5.5</td><td>5.5</td><td>25.0 / 6.25</td><td>33–34 / 26–29</td><td>听力略紧张拿 6.5 照样过关</td></tr>' +
+                '<tr><td><strong>经典③ 均衡标准</strong></td><td><strong>7.0</strong></td><td><strong>7.0</strong></td><td>5.5</td><td>5.5</td><td>25.0 / 6.25</td><td>30–32 / 30–31</td><td>四科均无需超常发挥</td></tr>' +
+                '<tr><td><strong>图表④ 写作发力</strong></td><td><strong>7.5</strong></td><td><strong>6.5</strong></td><td><strong>6.0</strong></td><td>5.0</td><td>25.0 / 6.25</td><td>33–34 / 26–29</td><td>借力考研图表冲 6.0，听口零压力</td></tr>' +
+                '<tr><td><strong>超神⑤ 阅读冲8</strong></td><td><strong>8.0</strong></td><td><strong>6.5</strong></td><td>5.5</td><td>5.0</td><td>25.0 / 6.25</td><td>35–36 / 26–29</td><td>阅读黑马爆发，余科全保底线</td></tr>' +
+                '<tr><td><strong>冗余⑥ 模考标尺</strong></td><td><strong>7.5</strong></td><td><strong>7.0</strong></td><td>5.5</td><td>5.5</td><td><strong>25.5</strong> / 6.375</td><td>33–34 / 30–31</td><td>平时按此练，留 0.5 分容错垫</td></tr>' +
+              '</tbody></table></div>' +
+              '<div class="btn-row" style="margin-top:8px;"><button type="button" class="btn btn-sm btn-primary" onclick="switchTab(\'checklists\');setTimeout(function(){var el=document.getElementById(\'sec-calc\');if(el)el.scrollIntoView({behavior:\'smooth\'});},90);">🧮 去 Tab 2 算分器自由试算 →</button></div>'
+          }
+        ]
+      },
+      {
+        id: 'b2',
+        title: '🧭 四科打法(40/25/20/15)',
+        sub: '15条实测B站BV直达',
+        color: 'cobalt',
+        expanded: false,
+        detailTitle: '🧭 2. 四科精准打法（40% 听 / 25% 读 / 20% 写 / 15% 口）',
+        detailHtml:
+          '<p style="margin:0 0 8px;"><strong>火力分配核心：</strong>把 <strong>65% 精力学时</strong>砸向最快见效的客观题双王牌（听力 40% + 阅读 25%），写作 20% 直接迁移考研二图表底子，口语 15% 用 6 母题低成本守住 5.0–5.5！</p>' +
+          '<ul>' +
+            '<li><strong>🎧 听力 40%（54–62h）：</strong>目标 6.5–7.0（对 26–31 题）· 头号主战场</li>' +
+            '<li><strong>📖 阅读 25%（34–39h）：</strong>目标 7.0–7.5（对 30–34 题）· 拉分核武器</li>' +
+            '<li><strong>✍️ 写作 20%（27–31h）：</strong>目标 保 5.5 争 6.0 · 借力考研图表</li>' +
+            '<li><strong>🗣️ 口语 15%（20–23h）：</strong>目标 保 5.0–5.5 · 无小分红利兜底</li>' +
+          '</ul>',
+        children: [
+          {
+            id: 'b2-1',
+            title: '🎧 听力 40% 冲 7.0',
+            sub: '约54–62h · 错句盲打',
+            color: 'cobalt',
+            detailTitle: '🎧 听力（40% · 约 54–62h · 目标 6.5–7.0 / 对 26–31 题）',
+            detailHtml:
+              '<ol>' +
+                '<li><strong>前 4 周啃死 Part 1–2（目标 ≥17/20）：</strong>用《每日英语听力》做《剑16–18》，<strong>只针对错句与蒙对句做单句循环 + 电脑盲打听写</strong>，专治数字、日期、邮编、人名、单复数 <code>-s</code> 与英澳吞音。</li>' +
+                '<li><strong>第 5 周起专杀 Part 3 选择配对 + Part 4 学术填空（11–14/20）：</strong>P3 抓说话人态度转折与选项同义替换；P4 用 30 秒空档找路标词，跟丢立刻跳下一空绝不发呆。</li>' +
+                '<li><strong>不碰整本《语料库》，第 5 周起用虾滑抗压：</strong>每周抽 1 次限时刷 1 套虾滑 P3/P4 适应快语速与干扰项，错句同样单句盲打。</li>' +
+              '</ol>' +
+              '<div class="task-links" style="margin-top:10px;">' +
+                '<a class="tlink-btn vid" href="https://www.bilibili.com/video/BV16ChLemEs9/" target="_blank" rel="noopener">▶ 5m何琼精听精华</a>' +
+                '<a class="tlink-btn vid" href="https://www.bilibili.com/video/BV1aabJzPEus/" target="_blank" rel="noopener">▶ 17P何琼(地图/单选)</a>' +
+                '<a class="tlink-btn vid" href="https://www.bilibili.com/video/BV1MCwJeAEZe/" target="_blank" rel="noopener">▶ 11P何琼精简技巧+作业</a>' +
+                '<a class="tlink-btn" href="https://ting.eudic.net/" target="_blank" rel="noopener">🎧 每日英语听力网页版</a>' +
+              '</div>'
+          },
+          {
+            id: 'b2-2',
+            title: '📖 阅读 25% 冲 7.5',
+            sub: '约34–39h · 平行阅读',
+            color: 'cobalt',
+            detailTitle: '📖 阅读（25% · 约 34–39h · 目标 7.0–7.5 / 对 30–34 题）',
+            detailHtml:
+              '<ol>' +
+                '<li><strong>彻底戒掉考研逐句慢译，直接上“平行阅读法”：</strong>第 1 周看 9m/22m 平行阅读实操视频，电脑分屏先读右侧题目划定位词，再扫左侧定位句并右键 <code>Highlight</code>；早通勤靠墨墨稳推《538 考点词》。</li>' +
+                '<li><strong>卡死时间配速与题型杀手锏：</strong>P1+P2 压在 <strong>36–38 分钟</strong>拿 24–25 题，P3 留 22–24 分钟拿 7–9 题；第 2–4 周用米勒学长 37m/58m 专杀 TFNG 与匹配题。</li>' +
+                '<li><strong>Anki 同义替换 + 考前穿插 ZYZ：</strong>每篇漏掉的“题干词 ↔ 原文替换词”录入 Anki 晚通勤刷；考前 4–6 周每晚穿插 1 篇 ZYZ 高频阅读 P2/P3 适应考场新题。</li>' +
+              '</ol>' +
+              '<div class="task-links" style="margin-top:10px;">' +
+                '<a class="tlink-btn vid" href="https://www.bilibili.com/video/BV1EyxfzmEKX/" target="_blank" rel="noopener">▶ 9m平行阅读(Bella)</a>' +
+                '<a class="tlink-btn vid" href="https://www.bilibili.com/video/BV1yL4y1T7vp/" target="_blank" rel="noopener">▶ 22m平行阅读(Rita)</a>' +
+                '<a class="tlink-btn vid" href="https://www.bilibili.com/video/BV1Hm411m78A/" target="_blank" rel="noopener">▶ 37m米勒TFNG</a>' +
+                '<a class="tlink-btn vid" href="https://www.bilibili.com/video/BV1uH4y1f7z8/" target="_blank" rel="noopener">▶ 58m米勒匹配题</a>' +
+                '<a class="tlink-btn vid" href="https://www.bilibili.com/video/BV1Pd4y1u7LE/" target="_blank" rel="noopener">▶ 17m Sun信息匹配</a>' +
+              '</div>'
+          },
+          {
+            id: 'b2-3',
+            title: '✍️ 写作 20% 借考研图表',
+            sub: '约27–31h · 保5.5争6.0',
+            color: 'cobalt',
+            detailTitle: '✍️ 写作（20% · 约 27–31h · 保 5.5 争 6.0）',
+            detailHtml:
+              '<ol>' +
+                '<li><strong>无缝迁移考研二图表底子 + 必写 Overview：</strong>看前考官 Simon 小作文 P1 与动静态图，<strong>绝不漏写 Overview 总体趋势段</strong>（漏写最高 5.5），同时戒掉 <em>As is vividly depicted...</em> 等考研陈旧套话。</li>' +
+                '<li><strong>Task 2 极简四段式 + 戒除机械连接词：</strong>68m 吃透 Simon 大作文四段式（引入立场 → 主体1 → 主体2 → 1句总结）；第 5 周起可看九分学长“因果/对比/让步”段落扩展逻辑（不死背模板），按薄弱话题挑看老马语料 1–2P。</li>' +
+                '<li><strong>纯记事本盲打 + AI 20 秒扫错 + 考前 2 篇人工精批：</strong>关掉自动纠错限时敲完，当晚丢 AI 改光三单/时态/冠词/单复数，考前 3 周和 10 天各做 1 次人工精批防偏题。</li>' +
+              '</ol>' +
+              '<div class="task-links" style="margin-top:10px;">' +
+                '<a class="tlink-btn vid" href="https://www.bilibili.com/video/BV1SPYxzHEWf/" target="_blank" rel="noopener">▶ Simon小作文(9P)</a>' +
+                '<a class="tlink-btn vid" href="https://www.bilibili.com/video/BV1TC1jYmEtw/" target="_blank" rel="noopener">▶ Simon大作文(5P)</a>' +
+                '<a class="tlink-btn vid" href="https://www.bilibili.com/video/BV1pP411a7V9/" target="_blank" rel="noopener">▶ 老马大作文语料(挑P)</a>' +
+                '<a class="tlink-btn vid" href="https://www.bilibili.com/video/BV122uEzKErm/" target="_blank" rel="noopener">▶ 小黄1h考前急救</a>' +
+                '<a class="tlink-btn ai" href="https://newbeewriting.com" target="_blank" rel="noopener">✍️ NewBeeWriting</a>' +
+              '</div>'
+          },
+          {
+            id: 'b2-4',
+            title: '🗣️ 口语 15% 6母题保底',
+            sub: '约20–23h · 保5.0–5.5',
+            color: 'cobalt',
+            detailTitle: '🗣️ 口语（15% · 约 20–23h · 保 5.0–5.5 · 无小分红利兜底）',
+            detailHtml:
+              '<ol>' +
+                '<li><strong>明确及格线，绝不花冤枉钱：</strong>拿 5.0–5.5 只需 3 件事：停顿 &lt;3 秒不冷场、不背机器模板、Part 2 持续说满 1.5 分钟。</li>' +
+                '<li><strong>12/25–01/19 换题期先练张嘴：</strong>每晚睡前 10 分钟跟读 900 句高频口语并录音，先把 3 年未开口的口腔肌肉唤醒。</li>' +
+                '<li><strong>01/20 新题稳定后“6 母题串全库”：</strong>照莱斯莉/海威的 6 母题法，结合雅思哥 2027 1–4 月新题库写 6–8 个自己真实经历的<strong>关键词提纲</strong>（绝不写 50 篇逐字稿），晚通勤或睡前循环录音！</li>' +
+              '</ol>' +
+              '<div class="task-links" style="margin-top:10px;">' +
+                '<a class="tlink-btn vid" href="https://www.bilibili.com/video/BV1fe411P77y/" target="_blank" rel="noopener">▶ 900句影子跟读(25P)</a>' +
+                '<a class="tlink-btn vid" href="https://www.bilibili.com/video/BV1yS4bejELZ/" target="_blank" rel="noopener">▶ 莱斯莉6母题(6P)</a>' +
+                '<a class="tlink-btn vid" href="https://www.bilibili.com/video/BV1Ag411X7mh/" target="_blank" rel="noopener">▶ 海威38m六母题</a>' +
+                '<a class="tlink-btn" href="https://www.ieltsbro.com/" target="_blank" rel="noopener">🗣️ 雅思哥题库</a>' +
+              '</div>'
+          }
+        ]
+      },
+      {
+        id: 'b3',
+        title: '🗓️ 四阶段 & 2/20模考',
+        sub: '精刷12–15套 · 2/20定考期',
+        color: 'amber',
+        expanded: false,
+        detailTitle: '🗓️ 3. 四阶段路线图 & 2/20 生死模考报名决策',
+        detailHtml:
+          '<p style="margin:0 0 8px;"><strong>推进铁律：</strong>99 天只精吃透 <strong>12–15 套真题</strong>（宁精勿滥），第 5 周起精准穿插九分/ZYZ/虾滑，<strong>2027-02-20 模考前绝不提前交 1990 元报名费</strong>！</p>' +
+          '<div class="table-wrap"><table><thead><tr><th>阶段</th><th>精确日期</th><th>硬性验收指标</th></tr></thead><tbody>' +
+            '<tr><td><strong>Phase 0 唤醒</strong></td><td><code>12/18–12/24</code></td><td>写口基线摸清；熟悉机考；墨墨/Anki 启动</td></tr>' +
+            '<tr><td><strong>Phase 1 止血</strong></td><td><code>12/25–01/14</code></td><td>听 P1–2 ≥16/20；读 P1+P2 ≤38m 且 ≥75%</td></tr>' +
+            '<tr><td><strong>Phase 2 闭关</strong></td><td><code>01/15–02/21</code></td><td>春节 31.5h 闭关；<code>02/20</code>《剑20》T1 ≥5.5–6.0</td></tr>' +
+            '<tr><td><strong>Phase 3 冲刺</strong></td><td><code>02/22–03/26</code></td><td>R7.0–7.5 / L6.5–7.0 / W5.5–6.0 / S5.0–5.5</td></tr>' +
+          '</tbody></table></div>',
+        children: [
+          {
+            id: 'b3-1',
+            title: 'Phase 0–1 打底止血',
+            sub: '12/18–01/14 · 禁盲刷民间库',
+            color: 'amber',
+            detailTitle: 'Phase 0–1 极速唤醒与听力止血（12/18–01/14 · 第 1–4 周）',
+            detailHtml:
+              '<ul>' +
+                '<li><strong>Phase 0 极速唤醒（第 1 周 <code>12/18–12/24</code>）：</strong>复盘剑18 T1 + 补测写口基线 + 墨墨开推《538》+ 看 5m 何琼精听 &amp; 9m/22m 平行阅读 + 启动剑16 P1–2。</li>' +
+                '<li><strong>Phase 1 止血提速（第 2–4 周 <code>12/25–01/14</code>）：</strong>啃死《剑16–18》听 P1–2 盲打精听 + 刷完《538》第 1 轮 + 米勒 TFNG/匹配 + Simon 大小作文 + 900 句跟读。</li>' +
+                '<li><strong>阶段硬指标：</strong>听 P1–2 稳 ≥16/20；读 P1+P2 压在 ≤38 分钟且正确率 ≥75%。</li>' +
+                '<li><strong>阶段红线：</strong>前 4 周<strong>禁止盲刷 ZYZ / 虾滑</strong>，先靠剑雅官方题打牢辨音与平行定位！</li>' +
+              '</ul>'
+          },
+          {
+            id: 'b3-2',
+            title: 'Phase 2 春节31.5h闭关',
+            sub: '01/15–02/21 · 零损耗9天',
+            color: 'amber',
+            detailTitle: 'Phase 2 闭关提分与春节 9 天 31.5h 黄金窗口（01/15–02/21）',
+            detailHtml:
+              '<ul>' +
+                '<li><strong>核心推进：</strong>精刷《剑17–19》完整套题；<strong>01/20</strong> 雅思哥 1–4 月新题稳定后立刻启动 <strong>6–8 个口语母题关键词提纲</strong>。</li>' +
+                '<li><strong>🏮 春节 9 天闭关（<code>02/05–02/13</code> · 锁 31.5h 零损耗）：</strong>每日稳定 3.5h（上午 1.5h 听读全真 + 下午 1.25h 写作/精复盘 + 晚间 0.75h 口语母题与墨墨），直接把在职学时缺口彻底抹平！</li>' +
+                '<li><strong>阶段验收：</strong><code>2027-02-20</code>（周六）上午 09:00 严格计时全真连考《剑20》Test 1，目标 ≥ 5.5–6.0（听读均 ≥ 6.0）。</li>' +
+              '</ul>'
+          },
+          {
+            id: 'b3-3',
+            title: '2/20 生死模考决策',
+            sub: '三档报3/06·3/27·4月',
+            color: 'amber',
+            detailTitle: '2027-02-20（周六）《剑20》T1 生死模考三档报名决策树',
+            detailHtml:
+              '<ul>' +
+                '<li><strong>🚀 总分 ≥ 6.5 且听读之和 ≥ 14.0：</strong>唤醒速度超预期！可卡考前 7 天线抢跑报 <strong>3月6日</strong>（极少数人报 2/28）提前解放。</li>' +
+                '<li><strong>🎯 总分 5.5–6.0（听读均 ≥ 6.0，最典型）：</strong>立刻锁定 <strong>3月27日（主推）</strong> 或 3月20日周末机考！报名后立刻免费激活 <a href="https://www.chinaielts.org/prepare/ielts-ready-premium" target="_blank" rel="noopener">IELTS Ready: Premium（40 套官方全真机考）</a> 打最后 4–5 周冲刺！</li>' +
+                '<li><strong>🛡️ 总分 ≤ 5.0 或春节后周末出勤 &lt; 50%：</strong>果断顺延至 <strong>4 月下旬</strong>，一分 380 元转退考费都不白花！</li>' +
+              '</ul>' +
+              '<div class="task-links" style="margin-top:10px;">' +
+                '<a class="tlink-btn" href="https://ielts.neea.cn/" target="_blank" rel="noopener">🏛️ NEEA 报名官网</a>' +
+                '<a class="tlink-btn" href="https://www.chinaielts.org/prepare/ielts-ready-premium" target="_blank" rel="noopener">💎 IELTS Ready: Premium</a>' +
+              '</div>'
+          },
+          {
+            id: 'b3-4',
+            title: '九分/ZYZ/虾滑穿插时机',
+            sub: '第5周起加餐 · 护剑雅主食',
+            color: 'amber',
+            detailTitle: 'Phase 3 冲刺（02/22–03/26）与九分 / ZYZ / 虾滑精准穿插时机',
+            detailHtml:
+              '<ul>' +
+                '<li><strong>🎓 九分学长（第 5 周起）：</strong>每周 1–2 次用其考雅机考界面练屏幕适应；大作文卡壳时只借其“因果/对比/让步”段落扩展逻辑，绝不死背模板。</li>' +
+                '<li><strong>🎧 虾滑听力（第 5 周起）：</strong>每周抽 1 次限时刷 1 套虾滑 P3/P4 抗压加餐，错句同样单句循环盲打精听。</li>' +
+                '<li><strong>📰 ZYZ 阅读（考前 4–6 周 · 2月中旬–3月底）：</strong>每晚穿插刷 1 篇 ZYZ 高频阅读 P2/P3（20–25m），补同义替换进 Anki。</li>' +
+                '<li><strong>Phase 3 全真冲刺：</strong>可学周六 09:00 连考《剑20–21》+ 官方 Premium + 2 篇人工精批 + 小黄 1h 写作急救，<strong>绝不让民间题库挤占剑 16–21 的 1:2 精复盘！</strong></li>' +
+              '</ul>'
+          }
+        ]
+      },
+      {
+        id: 'b4',
+        title: '🛡️ 抗断更与非全周末',
+        sub: '🟢1.25h · 🟡20m · 🔴0h',
+        color: 'violet',
+        expanded: false,
+        detailTitle: '🛡️ 4. 抗断更与非全周末规则（反内耗机制）',
+        detailHtml:
+          '<p style="margin:0 0 8px;"><strong>核心原则：</strong>在职冲刺最怕“断更两天 → 觉得欠账太多 → 彻底摆烂”。整套学时账本已预留 <strong>15%–20% 加班损耗</strong> 与 <strong>35% 忙碌周末豁免</strong>，守住节奏就是全胜！</p>' +
+          '<ul>' +
+            '<li><strong>🟢 标准工作日：</strong>1.25h（75m）纯早晚推进；状态好可拉满 1.5h。</li>' +
+            '<li><strong>🟡 加班保底日：</strong>20m（早10m旧词 + 睡前10m磨耳朵）不断链即胜利。</li>' +
+            '<li><strong>🔴 忙碌周末 / 0h：</strong>计划内豁免，绝不熬夜透支周一。</li>' +
+          '</ul>',
+        children: [
+          {
+            id: 'b4-1',
+            title: '🟢1.25h / 🟡20m / 🔴0h',
+            sub: '早晚75m标准 · 加班20m保底',
+            color: 'violet',
+            detailTitle: '三档工作日弹性切换法则（纯早晚推进，不切碎白班）',
+            detailHtml:
+              '<ul>' +
+                '<li><strong>🟢 工作日标准日（1.25h = 75m）：</strong>早通勤/早起 <strong>20m</strong>（墨墨《538考点词》）+ 晚通勤 <strong>10m</strong>（盲听/Anki）+ 晚间/睡前 <strong>45m</strong>（单科主力）；状态好时可拉满至 <strong>1.5h 挤满日</strong>。</li>' +
+                '<li><strong>🟡 加班保底日（0.35h = 20m）：</strong>加班到 21:00+ 时，早通勤 <strong>10m</strong> 墨墨新词调 0 只复习旧词 + 睡前 <strong>10m</strong> 磨耳朵听旧音频/跟读，保住不断链就是全胜！</li>' +
+                '<li><strong>🔴 极端出差/生病日（0h）：</strong>坦然休整，第二天按保底或标准衔接，绝不焦虑自责。</li>' +
+              '</ul>'
+          },
+          {
+            id: 'b4-2',
+            title: '忙碌周末计划内豁免',
+            sub: '65%可学3.0h vs 35%豁免',
+            color: 'violet',
+            detailTitle: '非全周末双态规则：可学周末 3.0h vs 忙碌周末 0h 豁免',
+            detailHtml:
+              '<ul>' +
+                '<li><strong>🟢 可学周末（约 65% 周末 · 3.0h）：</strong>上午 09:00 模拟全真听读或精听复盘（1.5h）+ 下午写作/口语母题打磨（1.5h），稳稳吃进大块净学时。</li>' +
+                '<li><strong>🔴 忙碌周末（约 35% 周末 · 0h 豁免）：</strong>遇聚会、家事、值班或周末加班时，在打卡看板直接点 🔴 0h 豁免跳过！</li>' +
+                '<li><strong>为什么不用愧疚：</strong>3/27 的 <strong>134.9–141.4h</strong> 基准账本本就是按 65% 周末出勤率精算的，忙碌周末早已被写进数学模型里了！</li>' +
+              '</ul>'
+          },
+          {
+            id: 'b4-3',
+            title: '断更3–7天绝不补账SOP',
+            sub: '48h两晚降维无痛重启',
+            color: 'violet',
+            detailTitle: '断更 3–7 天绝不补账 · 48 小时无痛重启 SOP',
+            detailHtml:
+              '<ol>' +
+                '<li><strong>第 1 晚（30m 降维热身）：</strong>墨墨积压超 200 词？复习上限临时改 <strong>50–60 词、新词调 0</strong> 分 3 天消化；只重听/重读 1 篇做过的剑雅旧材料 15m 消除排斥感。</li>' +
+                '<li><strong>第 2 晚（50m 轻切正轨）：</strong>直接大方划掉断更日任务<strong>绝不补账</strong>，只做最简单的听力 P1 或阅读 P1 找回掌控感。</li>' +
+                '<li><strong>第 3 天起：</strong>丝滑切回 🟢 1.25h 工作日标准节奏！</li>' +
+              '</ol>' +
+              '<div class="btn-row" style="margin-top:8px;"><button type="button" class="btn btn-sm btn-primary" onclick="openRestartModal()">🔁 打开一键无痛重启 SOP 弹窗</button></div>'
+          }
+        ]
+      },
+      {
+        id: 'b5',
+        title: '💻 2026.9全机考铁律',
+        sub: '肌肉记忆多保0.5分 + OSR',
+        color: 'teal',
+        expanded: false,
+        detailTitle: '💻 5. 2026.9 全机考必练肌肉记忆（多保 0.5 分 + 1400 元 OSR 兜底）',
+        detailHtml:
+          '<p style="margin:0 0 8px;"><strong>核心提醒：</strong>2026 年 9 月起内地全面推行全机考，提前把“听 Tab 盲打、读分屏高亮粘贴、写关纠错、口 4 词法”练成肌肉记忆，考场直接多保 0.5 分！</p>' +
+          '<ul>' +
+            '<li><strong>听：</strong>无 10m 誊写，只给 2m 检查 + <code>Tab</code> 切空。</li>' +
+            '<li><strong>读：</strong>左右分屏 + 右键 <code>Highlight</code> + <code>Ctrl+C/V</code>。</li>' +
+            '<li><strong>写：</strong>纯记事本关纠错盲打 + 先搭四段骨架 + 盯 Word Count。</li>' +
+            '<li><strong>口 &amp; OSR：</strong>视频通话 4 词法 + 60 天内 1400 元单科重考兜底。</li>' +
+          '</ul>',
+        children: [
+          {
+            id: 'b5-1',
+            title: '听：2m检查 + Tab键',
+            sub: '边听边打 · 查单复数-s',
+            color: 'teal',
+            detailTitle: '🎧 听力机考铁律：无 10 分钟誊写，只给 2 分钟检查！',
+            detailHtml:
+              '<ul>' +
+                '<li>第一天起就练“<strong>边听边在电脑输入框打字</strong>”，填完立刻按 <code>Tab</code> 跳下一空，绝不先抄纸上再誊写！</li>' +
+                '<li>最后 2 分钟只做三件事：核对字数限制（如 <em>ONE WORD AND/OR A NUMBER</em>）、专查名词单复数 <code>-s</code> 与时态、检查日期/货币格式。</li>' +
+                '<li><strong>大小写保命技：</strong>拿不准首字母是否大写时可直接全大写，官方评分完全允许。</li>' +
+              '</ul>'
+          },
+          {
+            id: 'b5-2',
+            title: '读：分屏高亮 + 粘贴',
+            sub: 'Ctrl+C/V防拼写错',
+            color: 'teal',
+            detailTitle: '📖 阅读机考铁律：左右分屏 + 右键高亮 + 复制粘贴',
+            detailHtml:
+              '<ul>' +
+                '<li>左文章右题目天然适配平行阅读：扫读到定位句立刻选中右键 <code>Highlight</code> 标黄，回头复查省一半时间。</li>' +
+                '<li>原文词填空优先 <code>Ctrl+C / Ctrl+V</code> 彻底杜绝拼写失误（粘贴后确认没有多带标点或空格）。</li>' +
+                '<li>考前务必在官方免费模拟题里练熟 <em>List of Headings</em> 段落标题拖拽操作。</li>' +
+              '</ul>' +
+              '<div class="task-links" style="margin-top:10px;"><a class="tlink-btn" href="https://www.chinaielts.org/prepare/ielts-practice-tests" target="_blank" rel="noopener">💻 官方全真机考模拟题</a></div>'
+          },
+          {
+            id: 'b5-3',
+            title: '写：关纠错盲打',
+            sub: '25–30词/分 · 盯词数',
+            color: 'teal',
+            detailTitle: '✍️ 写作机考铁律：关掉自动纠错 + 先搭骨架 + 盯 Word Count',
+            detailHtml:
+              '<ul>' +
+                '<li>平时一律用<strong>纯记事本/无拼写检查文本框</strong>练习盲打，稳定在 <strong>25–30 词/分</strong>，绝不依赖 Word 红线纠错。</li>' +
+                '<li>动笔前先花 3 分钟敲出四段主题句骨架防跑题，再往里填论据与数据。</li>' +
+                '<li>盯紧右下角实时 <code>Word Count</code>：小作文稳 <strong>170–190 词</strong>、大作文 <strong>270–300 词</strong>；最后 5 分钟专查三单、时态、逗号粘连与冠词。</li>' +
+              '</ul>'
+          },
+          {
+            id: 'b5-4',
+            title: '口：视频通话 + 4词法',
+            sub: '试音举手 · 纸写4关键词',
+            color: 'teal',
+            detailTitle: '🗣️ 口语视频通话铁律 + 考场 4 词保命法',
+            detailHtml:
+              '<ul>' +
+                '<li>进入考位视频连线试音时，声音偏小或有杂音<strong>立刻举手请考务调大</strong>；正式作答听不清可礼貌请求重复（<em>Could you please rephrase that?</em>），不扣分！</li>' +
+                '<li>Part 2 给 1 分钟准备时，桌面纸上<strong>只写 4 个关键词</strong>（Who/Where/What/Feeling），眼睛多看屏幕自然讲满 1.5–2 分钟，绝不低头念长句。</li>' +
+                '<li>机考室空调普遍较冷，考前带一件易穿脱薄外套防手指冻僵影响盲打。</li>' +
+              '</ul>'
+          },
+          {
+            id: 'b5-5',
+            title: '1400元 OSR 单科兜底',
+            sub: '差0.5分 · 60天内单冲',
+            color: 'teal',
+            detailTitle: '🛟 考后 3–5 天出分与 1400 元 OSR 单科重考兜底策略',
+            detailHtml:
+              '<ul>' +
+                '<li>全机考 <strong>3–5 天快速出分</strong>，若不幸差 0.5 分（例如四科总和 24.5 差 0.5 进 6.5），不必重考全科！</li>' +
+                '<li>先核实目标院校/单位认可 <strong>One Skill Retake (OSR)</strong> 后，60 天内花 <strong>1400 元</strong>单冲最容易拉分的 <strong>听力或阅读</strong>，3 周精准补齐 0.5 分直出 6.5！</li>' +
+              '</ul>' +
+              '<div class="task-links" style="margin-top:10px;"><a class="tlink-btn" href="https://www.chinaielts.org/book-ielts/one-skill-retake" target="_blank" rel="noopener">🛟 官方 OSR 单科重考说明</a></div>'
+          }
+        ]
+      },
+      {
+        id: 'b6',
+        title: '💰 预算(280-380元)与避坑',
+        sub: '墨墨538为核心 · 0冤枉钱',
+        color: 'rose',
+        expanded: false,
+        detailTitle: '💰 6. 极简预算（280–380 元）与 5 大避坑红线',
+        detailHtml:
+          '<p style="margin:0 0 8px;"><strong>核心原则（不含 1990 元报名费）：</strong>你已在墨墨推进《538 考点词》，<strong>彻底省掉纸质词书、厚语法书与高价录播大班课</strong>，把 280–380 元全部花在 ROI 最高的写作批改与护眼真题上！</p>' +
+          '<ul>' +
+            '<li><strong>核心支出仅 4 项：</strong>剑雅选买 1–2 本 + 墨墨按需扩容 + AI 批改月卡 + 考前 2 篇人工精批。</li>' +
+            '<li><strong>避坑底线：</strong>绝不买厚重老旧总纲与上百小时录播课，绝不让民间题库挤占剑 16–21 精复盘。</li>' +
+          '</ul>',
+        children: [
+          {
+            id: 'b6-1',
+            title: '只围绕墨墨《538》',
+            sub: '免买纸质词书与语法书',
+            color: 'rose',
+            detailTitle: '只围绕你正在用的「墨墨背单词 · 《538 考点词》」精简去重',
+            detailHtml:
+              '<ul>' +
+                '<li>你已在墨墨推进《538 考点词》，按需扩容上限仅 <strong>0–25 元</strong>，直接坚持刷到底即可。</li>' +
+                '<li><strong>彻底免买：</strong>纸质《538》词书、四/六级/红宝书大部头、厚重阅读总纲、以及《剑桥英语在用》厚语法书——考研二 69 分底子完全够用，偶忘语法现查现补！</li>' +
+              '</ul>'
+          },
+          {
+            id: 'b6-2',
+            title: '280–380元精简采购',
+            sub: '4项刀刃支出 · 可勾选记账',
+            color: 'rose',
+            detailTitle: '280–380 元极简黄金预算采购清单（不含 1990 元报名费）',
+            detailHtml:
+              '<ul>' +
+                '<li><strong>《剑桥真题》选买 1–2 本（50–95 元）：</strong>仅作护眼离线精读，《剑16/20/21》用免费电脑机考即可。</li>' +
+                '<li><strong>墨墨背单词按需扩容（0–25 元）：</strong>继续稳推《538 考点词》。</li>' +
+                '<li><strong>AI 写作批改月卡（29–55 元）：</strong>每晚 20 秒扫光三单、时态、冠词与单复数硬伤。</li>' +
+                '<li><strong>考前 2 篇人工精批（200–205 元）：</strong>考前 3 周 &amp; 考前 10 天各 1 次，专治偏题与模板腔，ROI 全场最高！</li>' +
+              '</ul>' +
+              '<div class="btn-row" style="margin-top:8px;"><button type="button" class="btn btn-sm btn-primary" onclick="switchTab(\'resources\')">🛒 去 Tab 4 勾选采购记账 →</button></div>'
+          },
+          {
+            id: 'b6-3',
+            title: '淘汰冗长网课与时间黑洞',
+            sub: '5类钱一分不花 · 防贪多',
+            color: 'rose',
+            detailTitle: '5 大避坑铁律（淘汰冗余长课与时间黑洞）',
+            detailHtml:
+              '<ul>' +
+                '<li>❌ <strong>淘汰冗长阅读总纲与上百小时大班录播课：</strong>全用 Tab 4 精选的 <strong>15 条短平快 B 站直达 BV 视频</strong>，按需切片即看即练。</li>' +
+                '<li>❌ <strong>不碰《剑4–14》与整本《雅思王语料库》：</strong>旧题参考价值低，上班族直接盲打精听《剑16–21》错句提分更快。</li>' +
+                '<li>❌ <strong>前期不买高价口语外教课：</strong>无小分限制下先靠 6 母题兜底，仅 2/20 模考口语 &lt; 5.0 才考前加购 2–3 节模考。</li>' +
+                '<li>❌ <strong>不买淘宝 15–30 元廉价助教改作文：</strong>只挑拼写不管逻辑，远不如 AI + 2 篇考官级人工精批。</li>' +
+                '<li>❌ <strong>九分/ZYZ/虾滑防贪多红线：</strong>第 5 周起作为加餐与机考适应器，<strong>绝不挤占《剑16–21》1:2 错句精听与同义替换复盘</strong>！</li>' +
+              '</ul>'
+          }
+        ]
+      }
+    ]
+  };
+
+  var xmState = {
+    scale: 1,
+    panX: 20,
+    panY: 20,
+    selectedId: 'root',
+    hasAutoFitted: false,
+    lastVpWidth: 0,
+    bounds: { minX: 0, minY: 0, maxX: 600, maxY: 420 },
+    layoutMap: {},
+    interactionsBound: false
+  };
+
+  function xmEsc(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function xmFindNode(id) {
+    if (XM_TREE.id === id) return { node: XM_TREE, parent: null, level: 0, index: 0 };
+    for (var i = 0; i < XM_TREE.children.length; i++) {
+      var b = XM_TREE.children[i];
+      if (b.id === id) return { node: b, parent: XM_TREE, level: 1, index: i };
+      for (var j = 0; j < b.children.length; j++) {
+        if (b.children[j].id === id) return { node: b.children[j], parent: b, level: 2, index: j };
+      }
+    }
+    return { node: XM_TREE, parent: null, level: 0, index: 0 };
+  }
+
+  function xmGetColor(colorKey) {
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    var map = dark ? XM_PALETTE.dark : XM_PALETTE.light;
+    return map[colorKey] || (dark ? '#34D399' : '#1B5E4B');
+  }
+
+  function xmApplyTransform() {
+    var stage = document.getElementById('xmStage');
+    var pct = document.getElementById('xmZoomPct');
+    if (stage) {
+      stage.style.transform = 'translate3d(' + xmState.panX.toFixed(1) + 'px,' + xmState.panY.toFixed(1) + 'px,0) scale(' + xmState.scale.toFixed(4) + ')';
+    }
+    if (pct) {
+      pct.textContent = Math.round(xmState.scale * 100) + '%';
+    }
+  }
+
+  function xmRenderSvgPaths() {
+    var svg = document.getElementById('xmSvg');
+    if (!svg) return;
+    var lm = xmState.layoutMap;
+    var rootBox = lm[XM_TREE.id];
+    if (!rootBox) return;
+    var maxX = xmState.bounds.maxX + 40;
+    var maxY = xmState.bounds.maxY + 40;
+    svg.setAttribute('width', Math.ceil(maxX));
+    svg.setAttribute('height', Math.ceil(maxY));
+    svg.setAttribute('viewBox', '0 0 ' + Math.ceil(maxX) + ' ' + Math.ceil(maxY));
+
+    var parts = [];
+    for (var i = 0; i < XM_TREE.children.length; i++) {
+      var b = XM_TREE.children[i];
+      var bBox = lm[b.id];
+      if (!bBox) continue;
+      var col = xmGetColor(b.color);
+      var x1 = rootBox.x + rootBox.w;
+      var y1 = rootBox.y + rootBox.h / 2;
+      var x2 = bBox.x;
+      var y2 = bBox.y + bBox.h / 2;
+      var dx = x2 - x1;
+      var cx1 = x1 + dx * 0.5;
+      var cx2 = x2 - dx * 0.5;
+      var isBranchHot = (xmState.selectedId === b.id || xmState.selectedId.indexOf(b.id + '-') === 0);
+      parts.push(
+        '<path d="M ' + x1.toFixed(1) + ' ' + y1.toFixed(1) + ' C ' + cx1.toFixed(1) + ' ' + y1.toFixed(1) + ', ' + cx2.toFixed(1) + ' ' + y2.toFixed(1) + ', ' + x2.toFixed(1) + ' ' + y2.toFixed(1) + '" fill="none" stroke="' + col + '" stroke-width="' + (isBranchHot ? '3.8' : '3') + '" stroke-linecap="round" opacity="' + (isBranchHot ? '1' : '0.88') + '"/>'
+      );
+      parts.push('<circle cx="' + x2.toFixed(1) + '" cy="' + y2.toFixed(1) + '" r="3.6" fill="' + col + '"/>');
+
+      if (b.expanded && b.children && b.children.length) {
+        for (var j = 0; j < b.children.length; j++) {
+          var c = b.children[j];
+          var cBox = lm[c.id];
+          if (!cBox) continue;
+          var bx1 = bBox.x + bBox.w + 13;
+          var by1 = bBox.y + bBox.h / 2;
+          var bx2 = cBox.x;
+          var by2 = cBox.y + cBox.h / 2;
+          var bdx = bx2 - bx1;
+          var bcx1 = bx1 + bdx * 0.48;
+          var bcx2 = bx2 - bdx * 0.48;
+          var isLeafHot = (xmState.selectedId === c.id);
+          parts.push(
+            '<path d="M ' + bx1.toFixed(1) + ' ' + by1.toFixed(1) + ' C ' + bcx1.toFixed(1) + ' ' + by1.toFixed(1) + ', ' + bcx2.toFixed(1) + ' ' + by2.toFixed(1) + ', ' + bx2.toFixed(1) + ' ' + by2.toFixed(1) + '" fill="none" stroke="' + col + '" stroke-width="' + (isLeafHot ? '3' : '2.1') + '" stroke-linecap="round" opacity="' + (isLeafHot ? '1' : '0.78') + '"/>'
+          );
+          parts.push('<circle cx="' + bx2.toFixed(1) + '" cy="' + by2.toFixed(1) + '" r="3" fill="' + col + '"/>');
+        }
+      }
+    }
+    svg.innerHTML = parts.join('');
+  }
+
+  function xmRefreshSvgTheme() {
+    if (document.getElementById('xmSvg')) {
+      xmRenderSvgPaths();
+    }
+  }
+
+  function xmRenderDetailCard() {
+    var card = document.getElementById('xmDetailCard');
+    if (!card) return;
+    var info = xmFindNode(xmState.selectedId);
+    var node = info.node;
+    var colorCls = 'xm-c-' + (node.color || 'emerald');
+    card.className = 'xm-detail-card ' + colorCls;
+
+    var crumbText = '📌 冲刺总纲';
+    if (info.level === 1) crumbText = '📌 冲刺总纲 › 一级主干 ' + (info.index + 1) + '/6';
+    if (info.level === 2 && info.parent) crumbText = '📌 ' + info.parent.title + ' › 子主题 ' + (info.index + 1) + '/' + info.parent.children.length;
+
+    var navHtml = '';
+    if (info.level === 1) {
+      navHtml = '<button type="button" class="btn btn-sm ' + (node.expanded ? '' : 'btn-primary') + '" onclick="xmToggleBranch(\'' + node.id + '\')">' +
+        (node.expanded ? '📁 收起分支' : '📂 展开分支 (' + node.children.length + ')') + '</button>';
+    } else if (info.level === 2 && info.parent) {
+      var sibs = info.parent.children;
+      var prevId = sibs[(info.index - 1 + sibs.length) % sibs.length].id;
+      var nextId = sibs[(info.index + 1) % sibs.length].id;
+      navHtml =
+        '<button type="button" class="btn btn-sm" onclick="xmSelectNode(\'' + info.parent.id + '\')">↑ 回主干</button>' +
+        '<button type="button" class="btn btn-sm" onclick="xmSelectNode(\'' + prevId + '\')">← 上一项</button>' +
+        '<button type="button" class="btn btn-sm btn-primary" onclick="xmSelectNode(\'' + nextId + '\')">下一项 →</button>';
+    }
+
+    var childPillsHtml = '';
+    if (node.children && node.children.length) {
+      var pArr = [];
+      for (var i = 0; i < node.children.length; i++) {
+        var ch = node.children[i];
+        pArr.push('<button type="button" class="xm-child-pill xm-c-' + (ch.color || node.color) + '" onclick="xmSelectNode(\'' + ch.id + '\',{expandParent:true})">' + xmEsc(ch.title) + ' →</button>');
+      }
+      childPillsHtml = '<div class="xm-child-pills"><span style="font-size:12px;font-weight:700;color:var(--text-muted);width:100%;margin-bottom:2px;">' +
+        (info.level === 0 ? '快速直达 6 大主干：' : '本分支下级子主题（点击直达详情）：') +
+        '</span>' + pArr.join('') + '</div>';
+    }
+
+    card.innerHTML =
+      '<div class="xm-detail-head">' +
+        '<div style="min-width:0;flex:1;">' +
+          '<div class="xm-detail-crumb">' + xmEsc(crumbText) + '</div>' +
+          '<h3 class="xm-detail-title">' + xmEsc(node.detailTitle || node.title) + '</h3>' +
+        '</div>' +
+        (navHtml ? '<div class="xm-detail-nav no-print">' + navHtml + '</div>' : '') +
+      '</div>' +
+      '<div class="xm-detail-body">' + (node.detailHtml || '') + '</div>' +
+      childPillsHtml;
+  }
+
+  function xmComputeAndDraw(opts) {
+    opts = opts || {};
+    var nodesWrap = document.getElementById('xmNodes');
+    var vp = document.getElementById('xmViewport');
+    if (!nodesWrap || !vp) return;
+
+    var oldAnchor = opts.anchorId && xmState.layoutMap[opts.anchorId]
+      ? { x: xmState.layoutMap[opts.anchorId].x, y: xmState.layoutMap[opts.anchorId].y }
+      : null;
+
+    /* Pass 1: Build visible node DOM elements to measure exact natural sizes */
+    var htmlParts = [];
+    htmlParts.push(
+      '<div class="xm-node xm-node-root' + (xmState.selectedId === XM_TREE.id ? ' selected' : '') + '" data-xm-id="' + XM_TREE.id + '" tabindex="0" role="button">' +
+        '<div class="xm-n-title">' + xmEsc(XM_TREE.title) + '</div>' +
+        '<div class="xm-n-sub">' + xmEsc(XM_TREE.sub) + '</div>' +
+      '</div>'
+    );
+
+    for (var i = 0; i < XM_TREE.children.length; i++) {
+      var b = XM_TREE.children[i];
+      var isOpen = !!b.expanded;
+      var cnt = b.children ? b.children.length : 0;
+      htmlParts.push(
+        '<div class="xm-node xm-node-l1 xm-c-' + b.color + (xmState.selectedId === b.id ? ' selected' : '') + '" data-xm-id="' + b.id + '" tabindex="0" role="button">' +
+          '<div class="xm-n-title">' + xmEsc(b.title) + '</div>' +
+          '<div class="xm-n-sub">' + xmEsc(b.sub) + '</div>' +
+          (cnt > 0
+            ? '<button type="button" class="xm-toggle' + (isOpen ? ' is-open' : '') + '" data-xm-toggle="' + b.id + '" title="' + (isOpen ? '收起子主题' : '展开 ' + cnt + ' 个子主题') + '" aria-label="' + (isOpen ? '收起' : '展开') + xmEsc(b.title) + '">' + (isOpen ? '−' : '+' + cnt) + '</button>'
+            : '') +
+        '</div>'
+      );
+      if (isOpen && b.children) {
+        for (var j = 0; j < b.children.length; j++) {
+          var c = b.children[j];
+          htmlParts.push(
+            '<div class="xm-node xm-node-l2 xm-c-' + c.color + (xmState.selectedId === c.id ? ' selected' : '') + '" data-xm-id="' + c.id + '" tabindex="0" role="button">' +
+              '<div class="xm-n-title">' + xmEsc(c.title) + '</div>' +
+              (c.sub ? '<div class="xm-n-sub">' + xmEsc(c.sub) + '</div>' : '') +
+            '</div>'
+          );
+        }
+      }
+    }
+    nodesWrap.innerHTML = htmlParts.join('');
+
+    /* Measure real dimensions */
+    var elMap = {};
+    var sizeMap = {};
+    var domNodes = nodesWrap.querySelectorAll('.xm-node');
+    for (var k = 0; k < domNodes.length; k++) {
+      var el = domNodes[k];
+      var id = el.getAttribute('data-xm-id');
+      elMap[id] = el;
+      var w = el.offsetWidth;
+      var h = el.offsetHeight;
+      if (!w || !h) {
+        if (id === 'root') { w = 214; h = 84; }
+        else if (id.indexOf('-') === -1) { w = 204; h = 58; }
+        else { w = 214; h = 50; }
+      }
+      sizeMap[id] = { w: w, h: h };
+    }
+
+    /* Pass 2: Bottom-up subtree height & top-down guaranteed overlap-free (x, y) */
+    var PAD_X = 32;
+    var PAD_Y = 26;
+    var COL_GAP_01 = 62;
+    var COL_GAP_12 = 58;
+    var L1_GAP_Y = 16;
+    var L2_GAP_Y = 11;
+
+    var branchMetrics = [];
+    var totalBranchesH = 0;
+    for (var bi = 0; bi < XM_TREE.children.length; bi++) {
+      var br = XM_TREE.children[bi];
+      var brSize = sizeMap[br.id];
+      var childrenH = 0;
+      if (br.expanded && br.children && br.children.length) {
+        for (var ci = 0; ci < br.children.length; ci++) {
+          childrenH += sizeMap[br.children[ci].id].h;
+          if (ci > 0) childrenH += L2_GAP_Y;
+        }
+      }
+      var subH = Math.max(brSize.h, childrenH);
+      branchMetrics.push({ branch: br, subH: subH, childrenH: childrenH });
+      totalBranchesH += subH;
+      if (bi > 0) totalBranchesH += L1_GAP_Y;
+    }
+
+    var rootSize = sizeMap[XM_TREE.id];
+    var totalH = Math.max(rootSize.h, totalBranchesH);
+    var lm = {};
+
+    lm[XM_TREE.id] = {
+      x: PAD_X,
+      y: PAD_Y + (totalH - rootSize.h) / 2,
+      w: rootSize.w,
+      h: rootSize.h
+    };
+
+    var curY = PAD_Y + (totalH - totalBranchesH) / 2;
+    var minX = lm[XM_TREE.id].x;
+    var minY = lm[XM_TREE.id].y;
+    var maxX = lm[XM_TREE.id].x + lm[XM_TREE.id].w;
+    var maxY = lm[XM_TREE.id].y + lm[XM_TREE.id].h;
+
+    for (var m = 0; m < branchMetrics.length; m++) {
+      var bm = branchMetrics[m];
+      var bNode = bm.branch;
+      var bs = sizeMap[bNode.id];
+      var bx = lm[XM_TREE.id].x + lm[XM_TREE.id].w + COL_GAP_01;
+      var by = curY + (bm.subH - bs.h) / 2;
+      lm[bNode.id] = { x: bx, y: by, w: bs.w, h: bs.h };
+
+      if (by < minY) minY = by;
+      if (bx + bs.w + 18 > maxX) maxX = bx + bs.w + 18;
+      if (by + bs.h > maxY) maxY = by + bs.h;
+
+      if (bNode.expanded && bNode.children && bNode.children.length) {
+        var cy = curY + (bm.subH - bm.childrenH) / 2;
+        for (var j2 = 0; j2 < bNode.children.length; j2++) {
+          var chNode = bNode.children[j2];
+          var cs = sizeMap[chNode.id];
+          var cx = bx + bs.w + COL_GAP_12;
+          lm[chNode.id] = { x: cx, y: cy, w: cs.w, h: cs.h };
+          if (cy < minY) minY = cy;
+          if (cx + cs.w > maxX) maxX = cx + cs.w;
+          if (cy + cs.h > maxY) maxY = cy + cs.h;
+          cy += cs.h + L2_GAP_Y;
+        }
+      }
+      curY += bm.subH + L1_GAP_Y;
+    }
+
+    /* Pass 3: Position DOM nodes & draw SVG cubic Bezier paths */
+    xmState.layoutMap = lm;
+    xmState.bounds = { minX: minX, minY: minY, maxX: maxX, maxY: maxY };
+
+    for (var nid in lm) {
+      if (Object.prototype.hasOwnProperty.call(lm, nid) && elMap[nid]) {
+        elMap[nid].style.left = lm[nid].x.toFixed(1) + 'px';
+        elMap[nid].style.top = lm[nid].y.toFixed(1) + 'px';
+      }
+    }
+
+    xmRenderSvgPaths();
+
+    if (opts.fit) {
+      window.xmFitView();
+    } else if (oldAnchor && opts.anchorId && lm[opts.anchorId]) {
+      var newA = lm[opts.anchorId];
+      xmState.panX -= (newA.x - oldAnchor.x) * xmState.scale;
+      xmState.panY -= (newA.y - oldAnchor.y) * xmState.scale;
+      /* If newly expanded children extend past right viewport edge, gently nudge left to reveal them */
+      if (opts.revealChildren) {
+        var vpW = vp.clientWidth || 360;
+        var rightEdgeScreen = xmState.panX + (xmState.bounds.maxX + 20) * xmState.scale;
+        if (rightEdgeScreen > vpW - 12) {
+          var shift = rightEdgeScreen - (vpW - 12);
+          var parentScreenX = xmState.panX + newA.x * xmState.scale;
+          var maxAllowedShift = Math.max(0, parentScreenX - 18);
+          xmState.panX -= Math.min(shift, maxAllowedShift);
+        }
+      }
+      xmApplyTransform();
+    } else {
+      xmApplyTransform();
+    }
+  }
+
+  window.xmFitView = function() {
+    var vp = document.getElementById('xmViewport');
+    if (!vp) return;
+    var vpW = vp.clientWidth;
+    var vpH = vp.clientHeight;
+    if (!vpW || !vpH) return;
+    var b = xmState.bounds;
+    var contentW = Math.max(120, (b.maxX - b.minX) + 44);
+    var contentH = Math.max(120, (b.maxY - b.minY) + 40);
+    var s = Math.min(vpW / contentW, vpH / contentH, 1.06);
+    s = Math.max(0.36, Math.min(1.12, s));
+    xmState.scale = s;
+    var midX = (b.minX + b.maxX) / 2;
+    var midY = (b.minY + b.maxY) / 2;
+    xmState.panX = vpW / 2 - midX * s;
+    xmState.panY = vpH / 2 - midY * s;
+    xmState.hasAutoFitted = true;
+    xmState.lastVpWidth = vpW;
+    xmApplyTransform();
+  };
+
+  window.xmZoomStep = function(delta) {
+    var vp = document.getElementById('xmViewport');
+    if (!vp) return;
+    var cx = (vp.clientWidth || 360) / 2;
+    var cy = (vp.clientHeight || 410) / 2;
+    xmZoomAt(xmState.scale + delta, cx, cy);
+  };
+
+  function xmZoomAt(targetScale, originX, originY) {
+    var newScale = Math.max(0.35, Math.min(1.85, targetScale));
+    var ratio = newScale / xmState.scale;
+    xmState.panX = originX - (originX - xmState.panX) * ratio;
+    xmState.panY = originY - (originY - xmState.panY) * ratio;
+    xmState.scale = newScale;
+    xmApplyTransform();
+  }
+
+  window.xmToggleBranch = function(branchId) {
+    var info = xmFindNode(branchId);
+    if (!info || info.level !== 1) return;
+    info.node.expanded = !info.node.expanded;
+    xmState.selectedId = branchId;
+    xmComputeAndDraw({ anchorId: branchId, revealChildren: info.node.expanded });
+    xmRenderDetailCard();
+  };
+
+  window.xmSelectNode = function(nodeId, opts) {
+    opts = opts || {};
+    var info = xmFindNode(nodeId);
+    if (!info) return;
+    var needRelayout = false;
+    if (opts.expandParent && info.level === 2 && info.parent && !info.parent.expanded) {
+      info.parent.expanded = true;
+      needRelayout = true;
+    }
+    xmState.selectedId = info.node.id;
+    if (needRelayout) {
+      xmComputeAndDraw({ anchorId: info.parent.id, revealChildren: true });
+    } else {
+      var all = document.querySelectorAll('#xmNodes .xm-node');
+      for (var i = 0; i < all.length; i++) {
+        all[i].classList.toggle('selected', all[i].getAttribute('data-xm-id') === xmState.selectedId);
+      }
+      xmRenderSvgPaths();
+    }
+    xmRenderDetailCard();
+  };
+
+  window.xmExpandAll = function(open) {
+    for (var i = 0; i < XM_TREE.children.length; i++) {
+      XM_TREE.children[i].expanded = !!open;
+    }
+    if (!open && xmFindNode(xmState.selectedId).level === 2) {
+      xmState.selectedId = 'root';
+    }
+    xmComputeAndDraw({ fit: true });
+    xmRenderDetailCard();
+    showToast(open ? '已展开全部 6 大分支（22 个子主题）' : '已收起至中心节点 + 6 大彩色主干');
+  };
+
+  function xmBindInteractions() {
+    if (xmState.interactionsBound) return;
+    var vp = document.getElementById('xmViewport');
+    if (!vp) return;
+    xmState.interactionsBound = true;
+
+    var pointers = {};
+    var dragState = null;
+    var pinchState = null;
+    var suppressClickUntil = 0;
+
+    function pointerKeys() {
+      return Object.keys(pointers);
+    }
+
+    vp.addEventListener('pointerdown', function(e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var keys = pointerKeys();
+      if (keys.length === 1) {
+        dragState = {
+          id: e.pointerId,
+          startX: e.clientX,
+          startY: e.clientY,
+          panX: xmState.panX,
+          panY: xmState.panY,
+          moved: false
+        };
+        pinchState = null;
+      } else if (keys.length === 2) {
+        var p1 = pointers[keys[0]];
+        var p2 = pointers[keys[1]];
+        var rect = vp.getBoundingClientRect();
+        var dist = Math.hypot(p2.x - p1.x, p2.y - p1.y) || 1;
+        pinchState = {
+          startDist: dist,
+          startScale: xmState.scale,
+          midX: (p1.x + p2.x) / 2 - rect.left,
+          midY: (p1.y + p2.y) / 2 - rect.top
+        };
+        dragState = null;
+      }
+    });
+
+    vp.addEventListener('pointermove', function(e) {
+      if (!pointers[e.pointerId]) return;
+      pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var keys = pointerKeys();
+
+      if (keys.length === 2 && pinchState) {
+        var p1 = pointers[keys[0]];
+        var p2 = pointers[keys[1]];
+        var rect = vp.getBoundingClientRect();
+        var dist = Math.hypot(p2.x - p1.x, p2.y - p1.y) || 1;
+        var midX = (p1.x + p2.x) / 2 - rect.left;
+        var midY = (p1.y + p2.y) / 2 - rect.top;
+        xmZoomAt(pinchState.startScale * (dist / pinchState.startDist), midX, midY);
+        suppressClickUntil = Date.now() + 260;
+        return;
+      }
+
+      if (dragState && dragState.id === e.pointerId) {
+        var dx = e.clientX - dragState.startX;
+        var dy = e.clientY - dragState.startY;
+        if (!dragState.moved && Math.hypot(dx, dy) > 6) {
+          dragState.moved = true;
+          vp.classList.add('is-dragging');
+          try { vp.setPointerCapture(e.pointerId); } catch (err) {}
+        }
+        if (dragState.moved) {
+          xmState.panX = dragState.panX + dx;
+          xmState.panY = dragState.panY + dy;
+          xmApplyTransform();
+          suppressClickUntil = Date.now() + 220;
+        }
+      }
+    });
+
+    function endPointer(e) {
+      delete pointers[e.pointerId];
+      if (dragState && dragState.id === e.pointerId) {
+        if (dragState.moved) {
+          try { vp.releasePointerCapture(e.pointerId); } catch (err) {}
+        }
+        dragState = null;
+        vp.classList.remove('is-dragging');
+      }
+      if (pointerKeys().length < 2) {
+        pinchState = null;
+      }
+    }
+
+    vp.addEventListener('pointerup', endPointer);
+    vp.addEventListener('pointercancel', endPointer);
+
+    vp.addEventListener('wheel', function(e) {
+      e.preventDefault();
+      var rect = vp.getBoundingClientRect();
+      var ox = e.clientX - rect.left;
+      var oy = e.clientY - rect.top;
+      var factor = e.deltaY < 0 ? 1.12 : 0.89;
+      xmZoomAt(xmState.scale * factor, ox, oy);
+    }, { passive: false });
+
+    vp.addEventListener('click', function(e) {
+      if (Date.now() < suppressClickUntil) return;
+      var toggleBtn = e.target.closest('[data-xm-toggle]');
+      if (toggleBtn) {
+        e.stopPropagation();
+        window.xmToggleBranch(toggleBtn.getAttribute('data-xm-toggle'));
+        return;
+      }
+      var nodeEl = e.target.closest('[data-xm-id]');
+      if (nodeEl) {
+        window.xmSelectNode(nodeEl.getAttribute('data-xm-id'));
+      }
+    });
+
+    vp.addEventListener('dblclick', function(e) {
+      var nodeEl = e.target.closest('[data-xm-id]');
+      if (nodeEl) {
+        var nid = nodeEl.getAttribute('data-xm-id');
+        if (xmFindNode(nid).level === 1) {
+          window.xmToggleBranch(nid);
+        }
+      }
+    });
+
+    vp.addEventListener('keydown', function(e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      var nodeEl = e.target.closest('[data-xm-id]');
+      if (nodeEl) {
+        e.preventDefault();
+        window.xmSelectNode(nodeEl.getAttribute('data-xm-id'));
+      }
+    });
+  }
+
+  function xmOnTabVisible() {
+    xmBindInteractions();
+    var vp = document.getElementById('xmViewport');
+    if (!vp || !vp.clientWidth) return;
+    var needFit = !xmState.hasAutoFitted || Math.abs(vp.clientWidth - xmState.lastVpWidth) > 40;
+    xmComputeAndDraw({ fit: needFit });
+    xmRenderDetailCard();
+  }
+
+  var xmResizeTimer = null;
+  window.addEventListener('resize', function() {
+    var manualTab = document.getElementById('tab-manual');
+    if (!manualTab || !manualTab.classList.contains('active') || isClassicMindmap) return;
+    clearTimeout(xmResizeTimer);
+    xmResizeTimer = setTimeout(function() {
+      var vp = document.getElementById('xmViewport');
+      if (vp && vp.clientWidth && Math.abs(vp.clientWidth - xmState.lastVpWidth) > 36) {
+        xmComputeAndDraw({ fit: true });
+      }
+    }, 180);
+  });
+
+  window.addEventListener('beforeprint', function() {
     var nodes = document.querySelectorAll('#mindmapContainer details');
-    for (var i = 0; i < nodes.length; i++) {
-      nodes[i].open = !!open;
+    for (var i = 0; i < nodes.length; i++) nodes[i].open = true;
+  });
+
+  window.expandMindmapAll = function(open) {
+    if (isClassicMindmap) {
+      var nodes = document.querySelectorAll('#mindmapContainer details');
+      for (var i = 0; i < nodes.length; i++) {
+        nodes[i].open = !!open;
+      }
+    } else {
+      window.xmExpandAll(open);
     }
   };
 
   var isClassicMindmap = false;
   window.toggleMindmapClassicView = function() {
     isClassicMindmap = !isClassicMindmap;
-    var box = document.getElementById('mindmapContainer');
-    var btn = document.getElementById('btnClassicMode');
-    if (box) box.classList.toggle('classic-mode', isClassicMindmap);
-    if (btn) btn.textContent = isClassicMindmap ? '🌳 切回树状导图' : '📄 一键切换经典全览';
-    window.expandMindmapAll(isClassicMindmap);
-    showToast(isClassicMindmap ? '已切换为经典全览（已展开全部节点）' : '已切回精简树状总纲（只留 6 大主干）');
+    var shell = document.getElementById('xmMindmapShell');
+    var classic = document.getElementById('mindmapClassicView');
+    if (shell) shell.style.display = isClassicMindmap ? 'none' : '';
+    if (classic) classic.style.display = isClassicMindmap ? 'block' : 'none';
+    if (isClassicMindmap) {
+      var nodes = document.querySelectorAll('#mindmapContainer details');
+      for (var i = 0; i < nodes.length; i++) nodes[i].open = true;
+      showToast('已切换为经典全览（方便阅读或打印 PDF）');
+    } else {
+      requestAnimationFrame(function() { xmOnTabVisible(); });
+      showToast('已切回 XMind 横向交互式思维导图');
+    }
   };
 
   /* ================= 7. Tab 1 看板、打卡与 99 天热力图 ================= */
@@ -5327,6 +6839,7 @@ details.mm-sub-branch[open] > summary::after { transform: rotate(90deg); color: 
   }
 
   refreshAllUI();
+  xmRenderDetailCard();
   adaptResearchLinks();
   checkIosFileHint();
   registerPwaServiceWorker();

@@ -5,7 +5,7 @@
  */
 'use strict';
 
-var CACHE_NAME = 'ielts65-v2';
+var CACHE_NAME = 'ielts65-v3';
 var PRECACHE_URLS = [
   './',
   './index.html',
