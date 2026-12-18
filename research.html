@@ -1,0 +1,2205 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2026.12–2027.03 中国大陆在职考生雅思 4.0→6.5 实战提分总方案（完整调研与资源归档版）</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#1B5E4B" />
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #1e293b;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --accent: #0f766e;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --warn-text: #92400e;
+      --info-bg: #eff6ff;
+      --info-border: #3b82f6;
+      --info-text: #1e3a8a;
+      --code-bg: #f1f5f9;
+      --table-stripe: #f8fafc;
+      --table-head: #f1f5f9;
+      --shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+      --toolbar-bg: rgba(255, 255, 255, 0.88);
+      --highlight-bg: #fde047;
+      --highlight-text: #1e293b;
+      --base-font: 16px;
+      --sidebar-w: 296px;
+      --toolbar-h: 56px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #151e30;
+      --surface-alt: #1b263b;
+      --text: #e2e8f0;
+      --text-muted: #cbd5e1;
+      --text-soft: #94a3b8;
+      --border: #293548;
+      --primary: #60a5fa;
+      --primary-hover: #93c5fd;
+      --primary-soft: rgba(59, 130, 246, 0.14);
+      --accent: #2dd4bf;
+      --warn-bg: rgba(245, 158, 11, 0.12);
+      --warn-border: #f59e0b;
+      --warn-text: #fcd34d;
+      --info-bg: rgba(59, 130, 246, 0.12);
+      --info-border: #60a5fa;
+      --info-text: #bfdbfe;
+      --code-bg: #1e293b;
+      --table-stripe: #192438;
+      --table-head: #1e293b;
+      --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+      --toolbar-bg: rgba(21, 30, 48, 0.90);
+      --highlight-bg: #ca8a04;
+      --highlight-text: #ffffff;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: var(--base-font);
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--toolbar-h) + 18px + env(safe-area-inset-top));
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: calc(40px + env(safe-area-inset-bottom));
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Reading Progress Bar */
+    #progressBar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      z-index: 1200;
+      transition: width 0.1s linear;
+    }
+
+    /* Top Sticky Toolbar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      height: calc(var(--toolbar-h) + env(safe-area-inset-top));
+      padding-top: env(safe-area-inset-top);
+      background: var(--toolbar-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-left: max(14px, env(safe-area-inset-left));
+      padding-right: max(14px, env(safe-area-inset-right));
+      gap: 10px;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .toolbar-brand {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .toolbar-brand {
+        display: inline-block;
+      }
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      max-width: 340px;
+      min-width: 78px;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box input {
+      width: 100%;
+      height: 34px;
+      padding: 0 68px 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .search-nav {
+      position: absolute;
+      right: 6px;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.72rem;
+      color: var(--text-soft);
+    }
+
+    .search-nav button {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 2px 5px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+    }
+
+    .search-nav button:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .tb-btn {
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .tb-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .tb-btn-icon {
+      width: 34px;
+      padding: 0;
+    }
+
+    .hide-sm {
+      display: none;
+    }
+
+    .show-xs {
+      display: inline;
+    }
+
+    .back-home-btn {
+      text-decoration: none;
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(15, 118, 110, 0.08);
+      padding: 0 8px;
+    }
+
+    .back-home-btn:hover {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    @media (min-width: 640px) {
+      .hide-sm {
+        display: inline;
+      }
+      .show-xs {
+        display: none;
+      }
+      .back-home-btn {
+        padding: 0 11px;
+      }
+    }
+
+    /* Layout Container */
+    .layout {
+      display: flex;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 20px 14px 0;
+      gap: 24px;
+      align-items: flex-start;
+    }
+
+    /* Sidebar (PC Fixed / Mobile Drawer) */
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      position: sticky;
+      top: calc(var(--toolbar-h) + 16px + env(safe-area-inset-top));
+      max-height: calc(100vh - var(--toolbar-h) - 32px);
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 12px;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, opacity 0.2s ease;
+    }
+
+    body.sidebar-collapsed .sidebar {
+      display: none;
+    }
+
+    .sidebar-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-soft);
+      padding: 4px 8px 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .toc-link {
+      display: block;
+      text-decoration: none;
+      color: var(--text-muted);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      line-height: 1.45;
+      margin-bottom: 2px;
+      border-left: 3px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .toc-h2 {
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 6px;
+    }
+
+    .toc-h3 {
+      padding-left: 20px;
+      font-size: 0.81rem;
+    }
+
+    .toc-link:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .toc-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-left-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      z-index: 1090;
+    }
+
+    @media (max-width: 1023px) {
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        max-height: 100vh;
+        width: min(84vw, 320px);
+        z-index: 1100;
+        border-radius: 0 16px 16px 0;
+        padding-top: calc(16px + env(safe-area-inset-top));
+        padding-bottom: calc(20px + env(safe-area-inset-bottom));
+        transform: translateX(-105%);
+      }
+      body.drawer-open .sidebar {
+        display: block;
+        transform: translateX(0);
+      }
+      body.drawer-open .sidebar-backdrop {
+        display: block;
+      }
+    }
+
+    /* Main Reading Area */
+    .main-col {
+      flex: 1;
+      min-width: 0;
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    /* Top Archive Notice Banner */
+    .archive-banner {
+      background: linear-gradient(135deg, var(--primary-soft), var(--surface));
+      border: 1px solid var(--info-border);
+      border-left: 5px solid var(--primary);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+      color: var(--text);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .archive-banner strong {
+      color: var(--primary);
+    }
+
+    .archive-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background: var(--primary);
+      color: #ffffff !important;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+
+    .archive-cta:hover {
+      background: var(--primary-hover);
+    }
+
+    /* Document Cards */
+    .hero-card, .doc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px 28px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    @media (max-width: 639px) {
+      .layout {
+        padding: 12px 10px 0;
+      }
+      .hero-card, .doc-card {
+        padding: 18px 15px;
+        border-radius: 12px;
+        margin-bottom: 14px;
+      }
+    }
+
+    .doc-title {
+      margin: 0 0 16px;
+      font-size: 1.65rem;
+      line-height: 1.35;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .sec-h2 {
+      margin: 0 0 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--primary-soft);
+      font-size: 1.35rem;
+      line-height: 1.4;
+      color: var(--primary);
+    }
+
+    .sec-h3 {
+      margin: 26px 0 12px;
+      font-size: 1.12rem;
+      line-height: 1.45;
+      color: var(--text);
+      padding-left: 10px;
+      border-left: 4px solid var(--accent);
+    }
+
+    .sec-h4 {
+      margin: 18px 0 8px;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    ul, ol {
+      margin: 6px 0 14px;
+      padding-left: 1.45em;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    code {
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      word-break: break-word;
+    }
+
+    /* Callouts / Blockquotes */
+    .callout {
+      margin: 14px 0;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border-left: 4px solid var(--info-border);
+      background: var(--info-bg);
+      color: var(--text);
+      font-size: 0.94rem;
+    }
+
+    .callout-warn {
+      border-left-color: var(--warn-border);
+      background: var(--warn-bg);
+    }
+
+    /* External Links (Touch Friendly) */
+    a.ext-link {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px dashed var(--primary);
+      padding: 2px 3px;
+      border-radius: 4px;
+      display: inline-block;
+      line-height: 1.45;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    a.ext-link:hover {
+      background: var(--primary-soft);
+      border-bottom-style: solid;
+    }
+
+    .ext-icon {
+      font-size: 0.78em;
+      margin-left: 2px;
+      opacity: 0.85;
+    }
+
+    /* Tables with Touch Horizontal Scroll + Sticky Header */
+    .table-section {
+      margin: 16px 0 20px;
+    }
+
+    .table-scroll-hint {
+      display: none;
+      font-size: 0.75rem;
+      color: var(--text-soft);
+      margin-bottom: 4px;
+      text-align: right;
+    }
+
+    @media (max-width: 767px) {
+      .table-scroll-hint {
+        display: block;
+      }
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      min-width: 560px;
+    }
+
+    thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: var(--table-head);
+      color: var(--text);
+      font-weight: 700;
+      padding: 10px 12px;
+      border-bottom: 2px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+
+    tbody tr:nth-child(even) {
+      background: var(--table-stripe);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Flowchart Card (Decision Tree) */
+    .flowchart-card {
+      margin: 18px 0;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface-alt);
+      overflow: hidden;
+    }
+
+    .fc-header {
+      background: var(--table-head);
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .fc-badge {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .fc-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .fc-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .fc-node {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .fc-node-start {
+      border-left: 5px solid var(--primary);
+    }
+
+    .fc-node-gate {
+      border-left: 5px solid #f59e0b;
+      background: var(--warn-bg);
+    }
+
+    .fc-node-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+      font-size: 0.95rem;
+    }
+
+    .fc-node-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .fc-arrow {
+      text-align: center;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .fc-branches {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .fc-branch {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .fc-branch-pass {
+      border-left: 5px solid #10b981;
+    }
+
+    .fc-branch-mid {
+      border-left: 5px solid #f59e0b;
+    }
+
+    .fc-branch-stop {
+      border-left: 5px solid #ef4444;
+    }
+
+    .fc-cond {
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+    }
+
+    .fc-action {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .fc-action ul {
+      margin: 6px 0 0;
+      padding-left: 1.2em;
+    }
+
+    /* Search Highlight */
+    mark.search-hl {
+      background: var(--highlight-bg);
+      color: var(--highlight-text);
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    mark.search-hl.current {
+      outline: 2px solid var(--primary);
+    }
+
+    /* Back to Top */
+    #backTopBtn {
+      position: fixed;
+      right: max(16px, env(safe-area-inset-right));
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--primary);
+      font-size: 1.1rem;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 900;
+    }
+
+    #backTopBtn.show {
+      display: flex;
+    }
+
+    /* Print Styles (Ctrl+P -> PDF for iPhone offline reading) */
+    @media print {
+      :root {
+        --bg: #ffffff;
+        --surface: #ffffff;
+        --text: #111827;
+        --border: #d1d5db;
+      }
+      body {
+        padding: 0;
+        background: #ffffff !important;
+        color: #111827 !important;
+        font-size: 11pt;
+        line-height: 1.55;
+      }
+      #progressBar, .toolbar, .sidebar, .sidebar-backdrop, #backTopBtn, .table-scroll-hint, .archive-cta {
+        display: none !important;
+      }
+      .layout {
+        display: block;
+        max-width: 100%;
+        padding: 0;
+      }
+      .main-col {
+        max-width: 100%;
+      }
+      .hero-card, .doc-card {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        margin-bottom: 16pt !important;
+      }
+      .table-wrap {
+        overflow: visible !important;
+        border: 1px solid #d1d5db;
+      }
+      table {
+        min-width: 0 !important;
+        font-size: 9pt;
+      }
+      thead th {
+        position: static !important;
+      }
+      h1, h2, h3, h4 {
+        break-after: avoid;
+      }
+      tr, .flowchart-card, .callout {
+        break-inside: avoid;
+      }
+      a.ext-link {
+        color: #1d4ed8 !important;
+        text-decoration: underline;
+        border-bottom: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="progressBar" aria-hidden="true"></div>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <header class="toolbar">
+    <div class="toolbar-left">
+      <a class="tb-btn back-home-btn" href="./index.html" title="返回雅思6.5打卡主页">
+        ← <span class="hide-sm">返回打卡主页</span><span class="show-xs">主页</span>
+      </a>
+      <button class="tb-btn" id="tocToggleBtn" type="button" title="展开/收起目录" aria-label="展开或收起目录">
+        ☰ <span class="hide-sm">目录</span>
+      </button>
+      <span class="toolbar-brand">雅思 4.0→6.5 完整调研与资源方案</span>
+    </div>
+
+    <div class="search-box">
+      <input type="search" id="searchInput" placeholder="站内搜索关键词..." aria-label="站内搜索关键词" />
+      <div class="search-nav" id="searchNav" style="display:none;">
+        <span id="searchCount">0/0</span>
+        <button type="button" id="searchPrev" title="上一个">▲</button>
+        <button type="button" id="searchNext" title="下一个">▼</button>
+      </div>
+    </div>
+
+    <div class="toolbar-actions">
+      <button class="tb-btn tb-btn-icon" id="fontDecBtn" type="button" title="缩小字号">A-</button>
+      <button class="tb-btn tb-btn-icon" id="fontIncBtn" type="button" title="放大字号">A+</button>
+      <button class="tb-btn tb-btn-icon" id="themeToggleBtn" type="button" title="切换浅色/深色护眼模式">🌓</button>
+      <button class="tb-btn" id="printBtn" type="button" title="打印或导出 PDF 离线阅读">🖨️ <span class="hide-sm">导出PDF</span></button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="文档目录">
+      <div class="sidebar-title">
+        <span>📑 方案目录导航</span>
+        <span id="readPct" style="font-weight:600;color:var(--primary);">0%</span>
+      </div>
+      <nav id="tocNav">
+        <a class="toc-link toc-h2" href="#sec-1" data-target="sec-1">一、 客观可行性深度评估（不画大饼、不劝退、给决策树）</a>
+<a class="toc-link toc-h3" href="#sub-1" data-target="sub-1">1. 先说最直白的结论：2月考 vs 3月下旬考</a>
+<a class="toc-link toc-h3" href="#sub-2" data-target="sub-2">2. 精确日历与有效学时账本（2026-12-18 起算，不含考试当天）</a>
+<a class="toc-link toc-h3" href="#sub-3" data-target="sub-3">3. 第 0 步：“3天黄金摸底诊断”（立刻分辨你是哪一种 4.0）</a>
+<a class="toc-link toc-h3" href="#sub-4" data-target="sub-4">4. 分数拼图策略与“2月 vs 3月报名决策树”</a>
+<a class="toc-link toc-h2" href="#sec-2" data-target="sec-2">二、 抗断更学习操作系统（专治“加班/出差几天无法学习”）</a>
+<a class="toc-link toc-h3" href="#sub-5" data-target="sub-5">1. 三档弹性日课机制（每天睡前 10 秒自动切档）</a>
+<a class="toc-link toc-h3" href="#sub-6" data-target="sub-6">2. 断更 3–7 天无痛重启 SOP（防放弃协议）</a>
+<a class="toc-link toc-h3" href="#sub-7" data-target="sub-7">3. 2027 春节 9 天特殊作战预案（2月5日除夕 – 2月13日初八）</a>
+<a class="toc-link toc-h2" href="#sec-3" data-target="sec-3">三、 14.7 周分阶段路线图与可执行周/日模板（2026-12-18 → 2027-03-31）</a>
+<a class="toc-link toc-h3" href="#sub-8" data-target="sub-8">1. 四阶段总览里程碑</a>
+<a class="toc-link toc-h3" href="#sub-9" data-target="sub-9">2. 分阶段逐周执行明细</a>
+<a class="toc-link toc-h3" href="#sub-10" data-target="sub-10">3. 可直接打印贴墙的“工作日 &amp; 周末”精确时间表模板</a>
+<a class="toc-link toc-h3" href="#sub-11" data-target="sub-11">4. 【附】若因硬性 DDL 必须在 2027 年 2 月底考试（10.3 周压缩对照版）</a>
+<a class="toc-link toc-h2" href="#sec-4" data-target="sec-4">四、 资料采购清单与课程/服务 ROI 决策指南（省钱避坑）</a>
+<a class="toc-link toc-h3" href="#sub-12" data-target="sub-12">1. 精简到“真正能用完”的纸质书清单（总预算 150–250 元）</a>
+<a class="toc-link toc-h3" href="#sub-13" data-target="sub-13">2. 四档预算 ROI 对比表（钱要花在“反馈”上，别花在“听课”上）</a>
+<a class="toc-link toc-h3" href="#sub-14" data-target="sub-14">3. 绝对不要碰的“时间黑洞黑名单”（5 类低效资料）</a>
+<a class="toc-link toc-h2" href="#sec-5" data-target="sec-5">五、 一站式全网免费/主流资源直达导航表（100% 实测有效链接）</a>
+<a class="toc-link toc-h3" href="#sub-15" data-target="sub-15">（一）官方免费资源（权威度最高，全机考必用）</a>
+<a class="toc-link toc-h3" href="#sub-16" data-target="sub-16">（二）B 站名师一键直达导航（10 条实测有效链接，省去手动搜索）</a>
+<a class="toc-link toc-h3" href="#sub-17" data-target="sub-17">（三）英文顶级备考网站（写作范文与地道语感源头）</a>
+<a class="toc-link toc-h3" href="#sub-18" data-target="sub-18">（四）刷题 / 精听 / 背词 / AI 批改 / 外教实战工具</a>
+<a class="toc-link toc-h2" href="#sec-6" data-target="sec-6">六、 2026.9 后大陆全机考实操与最后 10% 提分细节</a>
+<a class="toc-link toc-h3" href="#sub-19" data-target="sub-19">1. 听力机考：没有 10 分钟誊写时间！（只给 2 分钟检查）</a>
+<a class="toc-link toc-h3" href="#sub-20" data-target="sub-20">2. 阅读机考：吃透“左右分屏 + 右键高亮 + 复制粘贴”红利</a>
+<a class="toc-link toc-h3" href="#sub-21" data-target="sub-21">3. 写作机考：关闭自动纠错练盲打 + 吃透字数统计红利</a>
+<a class="toc-link toc-h3" href="#sub-22" data-target="sub-22">4. 口语视频通话（Video-call Speaking）：把紧张感降到最低</a>
+<a class="toc-link toc-h3" href="#sub-23" data-target="sub-23">5. 考前 48 小时检查清单 &amp; 考后 3–5 天应急预案</a>
+      </nav>
+    </aside>
+
+    <main class="main-col" id="mainContent">
+      <div class="archive-banner">
+        <div>
+          <strong>📘 完整调研与全网资源归档版</strong>：完整收录客观评估、抗断更系统、14.7周路线图及全网实测有效外链。建议搭配同目录互动打卡手册进行日常执行。
+        </div>
+        <a class="archive-cta" href="./index.html">← 返回打卡主页（日常互动打卡台）</a>
+      </div>
+
+      <article class="hero-card">
+        <h1 class="doc-title">2026.12–2027.03 中国大陆在职考生雅思 4.0→6.5 实战提分总方案</h1>
+<blockquote class="callout callout-info"><strong>方案基准日期</strong>：2026年12月18日（周五）<br><strong>适用画像</strong>：中国大陆全职上班族；首次接触雅思，《剑桥雅思18》Test 1 听/读 AI 估分约 4.0（写/口未测）；目标 2027年2月或3月冲击总分 6.5；工作日日均可用 1–2 小时，且存在加班/出差导致的阶段性断更风险。<br><strong>核心原则</strong>：<strong>数据实证不画饼、重精不重多、100% 适配大陆全机考、自带“抗断更/防崩溃”恢复机制。</strong></blockquote>
+      </article>
+
+      <section class="doc-card">
+<h2 id="sec-1" class="sec-h2">一、 客观可行性深度评估（不画大饼、不劝退、给决策树）</h2>
+<h3 id="sub-1" class="sec-h3">1. 先说最直白的结论：2月考 vs 3月下旬考</h3>
+<p>结合剑桥官方学时数据、中国大陆四科均分现实，以及扣除了 <strong>15%–25% 断更损耗</strong> 的在职精确学时测算，先给你一张不含水分的“现实评估表”：</p>
+<div class="table-section">
+<div class="table-scroll-hint"><span>↔ 左右滑动查看完整表格</span></div>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th style="text-align:left">评估维度</th>
+<th style="text-align:left">2027年2月参考（2/15–2/28，约 8.43–10.29 周）</th>
+<th style="text-align:left">2027年3月下旬参考（3/15–3/31，约 12.43–14.71 周）</th>
+</tr></thead><tbody>
+<tr>
+<td style="text-align:left"><strong>可用有效净学时</strong> <em>(已扣 15%–25% 断更损耗)</em></td>
+<td style="text-align:left">• <strong>纯日均 1–2h</strong>：<code>44.2h ~ 122.4h</code><br>• <strong>周末/春节加码标准档</strong>：<code>98.4h ~ 117.6h</code><br>• <strong>冲刺极限档</strong> <em>(工作日2h+休息日4h)</em>：最高 <code>139.4h ~ 166.6h</code></td>
+<td style="text-align:left">• <strong>纯日均 1–2h</strong>：<code>65.2h ~ 175.1h</code><br>• <strong>周末/春节加码标准档</strong>：<code>141.6h ~ 165.6h</code><br>• <strong>冲刺极限档</strong> <em>(工作日2h+休息日4h)</em>：最高 <code>200.6h ~ 234.6h</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>情况 A：虚低型 4.0</strong><br><em>(四级已过，真实底子 4.5–5.0，仅因不懂题型失分)</em></td>
+<td style="text-align:left">• <strong>总分 6.5（无小分要求）</strong>：低概率压线（必须春节 9 天闭关冲刺，几乎零容错）<br>• <strong>总分 6.5（小分 ≥6.0）</strong>：<strong>极难</strong></td>
+<td style="text-align:left">• <strong>总分 6.5（无小分要求）</strong>：<strong>明确可行</strong>（听读拉高至 7.0+，写口保 5.5）<br>• <strong>总分 6.5（小分 ≥6.0）</strong>：<strong>中等可行</strong>，建议预留 <strong>OSR 单科重考</strong> 兜底</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>情况 B：真实 4.0 基础</strong><br><em>(四级未过、词汇 &lt;3500、长难句与语法硬伤)</em></td>
+<td style="text-align:left">• <strong>总分 6.5</strong>：<strong>客观不可行</strong>（有效学时缺口 100–200h+）<br>• <strong>合理现实目标</strong>：<strong>5.0–5.5</strong></td>
+<td style="text-align:left">• <strong>总分 6.5</strong>：<strong>极低概率</strong>（除非每周稳定 ≥20h 且零长期断更）<br>• <strong>合理现实目标</strong>：<strong>保 5.5 冲 6.0</strong>，或将 6.5 延后至 2027 年 5–6 月</td>
+</tr>
+</tbody></table></div></div>
+<p><strong>为什么给出这个判断？三个客观硬数据：</strong></p>
+<ol>
+<li><strong>剑桥官方学时门槛（GLH）</strong>：根据 <a class="ext-link" href="https://www.cambridgeenglish.org/exams-and-tests/cefr/" target="_blank" rel="noopener noreferrer">Cambridge English CEFR 标准<span class="ext-icon" aria-hidden="true">↗</span></a> 与 <a class="ext-link" href="https://www.ielts.org/about-ielts/ielts-in-cefr-scale" target="_blank" rel="noopener noreferrer">IELTS–CEFR 官方映射<span class="ext-icon" aria-hidden="true">↗</span></a>，雅思 <strong>4.0</strong> 位于 B1 下限，<strong>6.5</strong> 位于 B2 上限。官方测算从 B1 升至 B2 需要 <strong>150–200 小时有指导学时（Guided Learning Hours）</strong>；对纯自学、碎片化、缺乏实时纠错的在职考生而言，从真实 4.0 到 6.5 实际往往需要 <strong>200–350+ 小时</strong>。
+</li>
+<li><strong>中国大陆四科均分现实</strong>：根据官方近两年白皮书，中国大陆 A 类考生总分均分稳定在 <strong>5.9（约 5.91）</strong>，四科均值梯度为：<strong>阅读（6.2–6.4）&gt; 听力（6.1–6.4）&gt; 写作（5.7–5.8）&gt; 口语（5.5）</strong>。也就是说，哪怕大量基础 5.5+ 的考生也卡在写作和口语 5.5–5.8；你用 2–3 个月把 <strong>听、读</strong> 拉到 <strong>6.5–7.0</strong> 远比强行让 <strong>写、口</strong> 同步冲到 6.0 现实得多。
+</li>
+<li><strong>2026–2027 中国大陆考务最新红利与硬约束</strong>：
+<ul>
+<li><strong>100% 全面机考</strong>：自 <strong>2026年7月1日</strong> 起 UKVI 纸笔考停考，自 <strong>2026年9月1日</strong> 起普通雅思（A/G 类）纸笔考在中国大陆正式停考，全面转向机考（注：仅特殊无障碍需求 <em>Access Arrangements</em> 考生保留例外纸笔/无障碍支持；常规考生通过 NEEA 报名 <strong>100% 仅有机考</strong>）。
+</li>
+<li><strong>费用下调与短平快出分</strong>：自 2026年1月1日起，普通雅思及 UKVI 报名费统一下调至 <strong>1990 元</strong>，转考/退考手续费下调至 <strong>380 元</strong>；机考<strong>考前 7 天</strong>截止报名、<strong>3–5 天出分</strong>（部分考场 1–3 天），口语多安排在笔试当天或相邻 1 天（可实现“一日考”），极度利好请假难的上班族。
+</li>
+<li><strong>60 天单科重考（OSR）兜底</strong>：大陆全机考天然满足 <a class="ext-link" href="https://www.chinaielts.org/book-ielts/one-skill-retake" target="_blank" rel="noopener noreferrer">雅思单科重考（OSR）<span class="ext-icon" aria-hidden="true">↗</span></a> 资格——原全科机考日起 <strong>60 天内</strong>可花 <strong>1400 元</strong>单独重考听/说/读/写任一科（每场限 1 次、1 科）。<em>提醒：报名前务必确认你的目标院校或移民项目是否无条件认可 OSR 拼分成绩单。</em>
+</li>
+</ul>
+</li>
+</ol>
+<h3 id="sub-2" class="sec-h3">2. 精确日历与有效学时账本（2026-12-18 起算，不含考试当天）</h3>
+<p>2027 年法定放假与调休安排（国务院办公厅通知）：</p>
+<ul>
+<li><strong>元旦</strong>：<code>2027年1月1日（周五）– 1月3日（周日）</code> 共 <strong>3 天</strong>（无调休）。
+</li>
+<li><strong>春节</strong>：<code>2027年2月5日（周五，除夕）– 2月13日（周六，初八）</code> 共 <strong>9 天</strong>（其中 <strong>2月6日周六为大年初一</strong>）。
+</li>
+<li><strong>调休上班日</strong>：<code>2027年1月31日（周日）</code>、<code>2027年2月14日（周日）</code> 需正常上班（下表已精准计入工作日、从常规周末扣除）。
+</li>
+</ul>
+<h4 class="sec-h4">表 1-1：关键日期可用天数拆分</h4>
+<div class="table-section">
+<div class="table-scroll-hint"><span>↔ 左右滑动查看完整表格</span></div>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th style="text-align:left">目标参考日期</th>
+<th style="text-align:center">总可用天数</th>
+<th style="text-align:center">折合周数</th>
+<th style="text-align:center">实际工作日 <em>(含2天调休)</em></th>
+<th style="text-align:center">常规周末</th>
+<th style="text-align:center">元旦+春节法定假</th>
+<th style="text-align:center">休息日合计</th>
+</tr></thead><tbody>
+<tr>
+<td style="text-align:left"><strong>2027-02-15</strong>（节后首周一）</td>
+<td style="text-align:center">59 天</td>
+<td style="text-align:center">8.43 周</td>
+<td style="text-align:center">36 天</td>
+<td style="text-align:center">11 天</td>
+<td style="text-align:center">12 天</td>
+<td style="text-align:center">23 天</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>2027-02-28</strong>（2月底周日）</td>
+<td style="text-align:center">72 天</td>
+<td style="text-align:center">10.29 周</td>
+<td style="text-align:center">46 天</td>
+<td style="text-align:center">14 天</td>
+<td style="text-align:center">12 天</td>
+<td style="text-align:center">26 天</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>2027-03-15</strong>（3月中旬周一）</td>
+<td style="text-align:center">87 天</td>
+<td style="text-align:center">12.43 周</td>
+<td style="text-align:center">56 天</td>
+<td style="text-align:center">19 天</td>
+<td style="text-align:center">12 天</td>
+<td style="text-align:center">31 天</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>2027-03-20</strong>（推荐周末机考①）</td>
+<td style="text-align:center">92 天</td>
+<td style="text-align:center">13.14 周</td>
+<td style="text-align:center">61 天</td>
+<td style="text-align:center">19 天</td>
+<td style="text-align:center">12 天</td>
+<td style="text-align:center">31 天</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>2027-03-27</strong>（推荐周末机考②）</td>
+<td style="text-align:center">99 天</td>
+<td style="text-align:center">14.14 周</td>
+<td style="text-align:center">66 天</td>
+<td style="text-align:center">21 天</td>
+<td style="text-align:center">12 天</td>
+<td style="text-align:center">33 天</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>2027-03-31</strong>（3月底周三）</td>
+<td style="text-align:center">103 天</td>
+<td style="text-align:center">14.71 周</td>
+<td style="text-align:center">68 天</td>
+<td style="text-align:center">23 天</td>
+<td style="text-align:center">12 天</td>
+<td style="text-align:center">35 天</td>
+</tr>
+</tbody></table></div></div>
+<h4 class="sec-h4">表 1-2：真实有效净学时对比（扣除了每两周断更 2–3 天对应的 15%–25% 损耗）</h4>
+<div class="table-section">
+<div class="table-scroll-hint"><span>↔ 左右滑动查看完整表格</span></div>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th style="text-align:left">目标参考日期</th>
+<th style="text-align:center">模型 A：纯日均 1.0h<br><em>(损耗25% ~ 15%)</em></th>
+<th style="text-align:center">模型 A：纯日均 1.5h<br><em>(损耗25% ~ 15%)</em></th>
+<th style="text-align:center">模型 A：纯日均 2.0h<br><em>(损耗25% ~ 15%)</em></th>
+<th style="text-align:center">模型 B：保守档<br><em>(工1h/休2h, -25%)</em></th>
+<th style="text-align:center">模型 B：标准档<br><em>(工1.5h/休3h, -20%)</em></th>
+<th style="text-align:center">模型 B：冲刺档<br><em>(工2h/休4h, -15%)</em></th>
+</tr></thead><tbody>
+<tr>
+<td style="text-align:left"><strong>2027-02-15</strong></td>
+<td style="text-align:center">44.2h ~ 50.1h</td>
+<td style="text-align:center">66.4h ~ 75.2h</td>
+<td style="text-align:center">88.5h ~ 100.3h</td>
+<td style="text-align:center">61.5h</td>
+<td style="text-align:center">98.4h</td>
+<td style="text-align:center">139.4h</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>2027-02-28</strong></td>
+<td style="text-align:center">54.0h ~ 61.2h</td>
+<td style="text-align:center">81.0h ~ 91.8h</td>
+<td style="text-align:center">108.0h ~ 122.4h</td>
+<td style="text-align:center">73.5h</td>
+<td style="text-align:center">117.6h</td>
+<td style="text-align:center">166.6h</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>2027-03-15</strong></td>
+<td style="text-align:center">65.2h ~ 74.0h</td>
+<td style="text-align:center">97.9h ~ 110.9h</td>
+<td style="text-align:center">130.5h ~ 147.9h</td>
+<td style="text-align:center">88.5h</td>
+<td style="text-align:center">141.6h</td>
+<td style="text-align:center"><strong>200.6h</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>2027-03-20</strong></td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">147.6h</td>
+<td style="text-align:center"><strong>209.1h</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>2027-03-27</strong></td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center"><strong>158.4h</strong></td>
+<td style="text-align:center"><strong>224.4h</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>2027-03-31</strong></td>
+<td style="text-align:center">77.2h ~ 87.5h</td>
+<td style="text-align:center">115.9h ~ 131.3h</td>
+<td style="text-align:center">154.5h ~ 175.1h</td>
+<td style="text-align:center">103.5h</td>
+<td style="text-align:center"><strong>165.6h</strong></td>
+<td style="text-align:center"><strong>234.6h</strong></td>
+</tr>
+</tbody></table></div></div>
+<blockquote class="callout callout-info"><strong>一句话看懂学时账本</strong>：如果只靠每天挤 1–1.5 小时、周末和春节不加码，哪怕熬到 3 月底净学时也只有 <strong>77–131 小时</strong>，根本不够冲 6.5。<strong>想要 3 月下旬稳妥冲分，必须走“模型 B 标准档及以上”——工作日保底 1.5h，周末与元旦/春节拉高至 3–4h，把净学时推上 158–235 小时！</strong></blockquote>
+<h3 id="sub-3" class="sec-h3">3. 第 0 步：“3天黄金摸底诊断”（立刻分辨你是哪一种 4.0）</h3>
+<p><strong>在买书、报课、甚至决定几月考试之前，先用 12月18日–12月20日 这 3 天做完精准体检。</strong> 你目前只测了《剑18》Test 1 听/读，写作和口语还是黑箱，必须马上补齐：</p>
+<ol>
+<li><strong>Day 1（12/18 周五晚，60 分钟）—— 复盘《剑18》Test 1 听/读错因</strong>
+<ul>
+<li>打开你刚做完的《剑18》Test 1，把错题逐个标上 <strong>A / B / C</strong> 三类标签：
+<ul>
+<li><strong>A 类（规则/习惯错）</strong>：没看清字数限制（如 <em>ONE WORD ONLY</em> 写了两个词）、不知道 <em>NOT GIVEN</em> 和 <em>FALSE</em> 区别、没来得及写完、漏拼复数 <code>-s</code>。
+</li>
+<li><strong>B 类（同义替换/辨音错）</strong>：原文和题目单词都认识，但没发现它们是同义替换；或者音频听懂大意但连读没抓出答案词。
+</li>
+<li><strong>C 类（词汇/语法硬伤）</strong>：题干或定位句里超过 30% 的实词不认识，根本读不懂句意；音频完全像天书。
+</li>
+</ul></li>
+</ul></li>
+<li><strong>Day 2（12/19 周六，90 分钟）—— 补测写作 + 词汇底子</strong>
+<ul>
+<li><strong>写作摸底（60 分钟）</strong>：电脑打开空白记事本（<strong>关闭拼写自动纠错</strong>），限时 20 分钟写《剑18》Test 1 小作文（Task 1）+ 40 分钟写大作文（Task 2），写不完也到点停笔。写完立刻复制到 <a class="ext-link" href="https://newbeewriting.com" target="_blank" rel="noopener noreferrer">NewBeeWriting<span class="ext-icon" aria-hidden="true">↗</span></a> 或 <a class="ext-link" href="https://www.essay.art/" target="_blank" rel="noopener noreferrer">Essay.Art<span class="ext-icon" aria-hidden="true">↗</span></a> 获取四项 AI 估分和语法错题数。
+</li>
+<li><strong>词汇速测（15 分钟）</strong>：用 <a class="ext-link" href="https://www.maimemo.com/" target="_blank" rel="noopener noreferrer">墨墨背单词<span class="ext-icon" aria-hidden="true">↗</span></a> 或 <a class="ext-link" href="https://bbdc.cn/" target="_blank" rel="noopener noreferrer">不背单词<span class="ext-icon" aria-hidden="true">↗</span></a> 测一次词汇量，顺便回想大学英语四级（CET-4）成绩。
+</li>
+</ul></li>
+<li><strong>Day 3（12/20 周日，45 分钟）—— 补测口语真实输出水平</strong>
+<ul>
+<li>打开 <a class="ext-link" href="https://www.ieltsbro.com/" target="_blank" rel="noopener noreferrer">雅思哥<span class="ext-icon" aria-hidden="true">↗</span></a> App，随机挑 <strong>3 个 Part 1 问题 + 1 个 Part 2 话题卡</strong>。
+</li>
+<li>用手机录音，<strong>不查词典、不提前写逐字稿</strong>：Part 1 每题答 2–3 句，Part 2 准备 1 分钟后连续说 1.5–2 分钟。回听自己的录音，对照下方自评表定级。
+</li>
+</ul>
+</li>
+</ol>
+<h4 class="sec-h4">3 天诊断判定表（对号入座）</h4>
+<div class="table-section">
+<div class="table-scroll-hint"><span>↔ 左右滑动查看完整表格</span></div>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th style="text-align:left">诊断指标</th>
+<th style="text-align:left">🟢 情况 A：虚低型 4.0（真实底子 4.5–5.0）</th>
+<th style="text-align:left">🟡 情况 B：真实 4.0（语言基础有硬伤）</th>
+</tr></thead><tbody>
+<tr>
+<td style="text-align:left"><strong>剑18 T1 错因占比</strong></td>
+<td style="text-align:left"><strong>A 类 + B 类占比 &gt; 60%</strong>（看解析觉得“啊原来这词我认识”）</td>
+<td style="text-align:left"><strong>C 类占比 &gt; 50%</strong>（看解析依然满屏生词、长句理不清主谓宾）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>英语背景 / 词汇量</strong></td>
+<td style="text-align:left">大学四级已过（≥425），词汇量约 <strong>4000–4500+</strong></td>
+<td style="text-align:left">四级未过或高中及格线，词汇量 <strong>&lt; 3500</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>写作摸底表现</strong></td>
+<td style="text-align:left">限时能凑出 200+ 词，AI 估分 <strong>4.5–5.0</strong>，主要缺结构和同义词</td>
+<td style="text-align:left">写不满 180 词、中式直译严重、每句均有主谓一致/时态错，AI 估分 <strong>≤ 4.0</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>口语录音表现</strong></td>
+<td style="text-align:left">磕磕巴巴但能挤出基本完整句子，Part 2 能硬撑 1 分钟以上</td>
+<td style="text-align:left">张不开嘴、停顿超过 5 秒、只能蹦零散单词</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>对应战略定位</strong></td>
+<td style="text-align:left"><strong>主攻 2027 年 3 月下旬冲总分 6.5</strong>（听读冲 7.0，写口保 5.5）</td>
+<td style="text-align:left"><strong>先保 3 月下旬 5.5 争 6.0</strong>，或将 6.5 延后至 5–6 月（绝不硬撞 2 月场）</td>
+</tr>
+</tbody></table></div></div>
+<h3 id="sub-4" class="sec-h3">4. 分数拼图策略与“2月 vs 3月报名决策树”</h3>
+<h4 class="sec-h4">（1）雅思四舍五入进位规则与最优分数拼图</h4>
+<p>雅思总分是四科均分按 0.5 分进位：<strong>尾数 <code>.25</code> 进位为 <code>.5</code>，<code>.75</code> 进位为下一个整分</strong>（详见 <a class="ext-link" href="https://www.chinaielts.org/prepare/understand-ielts-score" target="_blank" rel="noopener noreferrer">雅思官方评分标准解读<span class="ext-icon" aria-hidden="true">↗</span></a>）。</p>
+<div class="table-section">
+<div class="table-scroll-hint"><span>↔ 左右滑动查看完整表格</span></div>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th style="text-align:left">你的目标要求</th>
+<th style="text-align:center">四科总和门槛</th>
+<th style="text-align:left">推荐单科拼图（L听 / R读 / W写 / S口）</th>
+<th style="text-align:left">对应听力/阅读 40 题需做对题数 <em>(A类主流标准)</em></th>
+<th style="text-align:left">战略点评</th>
+</tr></thead><tbody>
+<tr>
+<td style="text-align:left"><strong>总分 6.5（无小分限制）</strong></td>
+<td style="text-align:center"><strong>≥ 25.0</strong><br><em>(均分 6.25)</em></td>
+<td style="text-align:left"><strong>L7.0 + R7.0 + W5.5 + S5.5</strong><br>或 L6.5 + R7.5 + W5.5 + S5.5</td>
+<td style="text-align:left">听 7.0：<strong>30–31 题</strong>；读 7.0：<strong>30–32 题</strong><br><em>(当前 4.0 约对 10–12 题，需多对 ~20 题)</em></td>
+<td style="text-align:left"><strong>性价比最高路径！</strong> 65% 精力砸听读，写口只求不跑题、少犯低级语法错稳住 5.5。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>总分 6.5（小分均 ≥6.0）</strong></td>
+<td style="text-align:center"><strong>≥ 25.0</strong><br><em>(均分 6.25)</em></td>
+<td style="text-align:left"><strong>L6.5 + R6.5 + W6.0 + S6.0</strong><br>或 L7.0 + R6.0 + W6.0 + S6.0</td>
+<td style="text-align:left">听 6.5：<strong>26–29 题</strong>；读 6.5：<strong>27–29 题</strong><br><em>(写口双 6.0 高于大陆全国均分)</em></td>
+<td style="text-align:left"><strong>难度陡增。</strong> 建议首考力保 3 科达标，万一写作或口语卡在 5.5，60 天内用 <strong>1400 元 OSR 单科重考</strong>精准补齐。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>阶段/保底 6.0</strong></td>
+<td style="text-align:center"><strong>≥ 23.0</strong><br><em>(均分 5.75)</em></td>
+<td style="text-align:left"><strong>L6.5 + R6.5 + W5.0 + S5.0</strong><br>或 L6.0 + R6.0 + W5.5 + S5.5</td>
+<td style="text-align:left">听 6.0：<strong>23–25 题</strong>；读 6.0：<strong>23–26 题</strong></td>
+<td style="text-align:left">真实 4.0 考生在 3 月底达成此目标已是极大突破，后续可再二战或 OSR 冲 6.5。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>底线 5.5</strong></td>
+<td style="text-align:center"><strong>≥ 21.0</strong><br><em>(均分 5.25)</em></td>
+<td style="text-align:left"><strong>L5.5 + R6.0 + W5.0 + S5.0</strong></td>
+<td style="text-align:left">听 5.5：<strong>18–22 题</strong>；读 5.5：<strong>19–22 题</strong></td>
+<td style="text-align:left">真实 4.0 若强行 2 月上考场的客观落点。</td>
+</tr>
+</tbody></table></div></div>
+<h4 class="sec-h4">（2）统一分步报名决策树（零沉没成本，绝不白交 380 元退考费）</h4>
+
+<div class="flowchart-card" role="region" aria-label="统一分步报名决策树">
+  <div class="fc-header">
+    <span class="fc-badge">可视化决策树</span>
+    <span class="fc-title">统一分步报名决策树（零沉没成本，绝不白交 380 元退考费）</span>
+  </div>
+  <div class="fc-body">
+    <div class="fc-node fc-node-start">
+      <div class="fc-node-title">【第 1–6 周（2026-12-18 → 2027-02-13 春节结束）】</div>
+      <div class="fc-node-desc">└─▶ 铁律：绝对不提前报名锁考位！全程用免费工具复习（零沉没成本）。</div>
+    </div>
+
+    <div class="fc-arrow"><span>▼</span></div>
+
+    <div class="fc-node fc-node-gate">
+      <div class="fc-node-title">【生死模考节点：2027年2月20日（周六）– 2月21日（周日）】</div>
+      <div class="fc-node-desc">用最新《剑20》在电脑端做完整全真机考模考（听+读+写连续2.5h + 口语自测/AI估分）</div>
+    </div>
+
+    <div class="fc-branches">
+      <div class="fc-branch fc-branch-pass">
+        <div class="fc-cond">├──▶ 模考总分 ≥ 5.5（且听读均已稳定 ≥ 6.0）</div>
+        <div class="fc-action">
+          <strong>└─▶ 【立刻报名 3 月下旬周末机考】</strong>（如 3月20日/27日/28日，提前3–4周报名）
+          <ul>
+            <li>✅ 好处1：避开盲报 2 月场的 1990元炮灰费 / 380元转退考费</li>
+            <li>✅ 好处2：提前 3–4 周报名可立即解锁免费官方 IELTS Ready: Premium（40套模考）用于最后冲刺！</li>
+            <li>✅ 好处3：若 3 月出分（3–5天）差 1 科 0.5 分，4–5 月内启动 1400元 OSR 单科重考！</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="fc-branch fc-branch-mid">
+        <div class="fc-cond">├──▶ 模考总分 5.0 左右（听读在 5.0–5.5）</div>
+        <div class="fc-action">
+          <ul>
+            <li>├─ 若无硬性 3 月 DDL ─▶ 顺延至 2027年4月下旬/5月报考，不白交报名费</li>
+            <li>└─ 若有硬性 3 月 DDL ─▶ 报 3 月最后一周（3/27–3/31），调整目标为“保 5.5 冲 6.0”，考后用 OSR 补单科</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="fc-branch fc-branch-stop">
+        <div class="fc-cond">└──▶ 模考总分 ≤ 4.5</div>
+        <div class="fc-action">
+          └─▶ 立即止损延考！3月绝不上考场，先补完 4 周基础词法再定 5–6 月考期。
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<blockquote class="callout callout-info"><strong>若你存在硬性 DDL 必须在 2 月底考试</strong>：仅建议在“3天摸底确认为虚低型 4.0 + 无小分要求 + 春节 9 天执行 A 方案闭关”的前提下，于 <strong>2月14日–15日</strong> 做完模考后，再卡考前 7 天截止线报名 <strong>2月27日/28日</strong> 机考（切忌考前数周盲报），并提前留好 4 月底前 <strong>1400 元 OSR 单科重考</strong> 的退路。</blockquote>
+</section>
+<section class="doc-card">
+<h2 id="sec-2" class="sec-h2">二、 抗断更学习操作系统（专治“加班/出差几天无法学习”）</h2>
+<p>上班族考雅思失败，90% 不是因为笨，而是因为<strong>“完美主义全有或全无心态”</strong>——一旦连续加班 3 天没打卡，看着堆成山的复习任务瞬间愧疚崩溃，索性彻底放弃。下面这套操作系统，就是为了<strong>把“断更”合法化、把“重启”自动化</strong>。</p>
+<h3 id="sub-5" class="sec-h3">1. 三档弹性日课机制（每天睡前 10 秒自动切档）</h3>
+<p>每天下班前看一眼自己的体力和工作量，从以下三档里选一档执行，<strong>无论选哪一档都算“今日打卡成功”，禁止自责</strong>：</p>
+<div class="table-section">
+<div class="table-scroll-hint"><span>↔ 左右滑动查看完整表格</span></div>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th style="text-align:left">档位</th>
+<th style="text-align:left">适用场景</th>
+<th style="text-align:center">每日总耗时</th>
+<th style="text-align:left">核心执行动作（精简到闭眼能做）</th>
+<th style="text-align:left">战略作用</th>
+</tr></thead><tbody>
+<tr>
+<td style="text-align:left">🟢 <strong>标准日</strong></td>
+<td style="text-align:left">正常下班（19:30 前到家）</td>
+<td style="text-align:center"><strong>1.5 – 2.0h</strong></td>
+<td style="text-align:left">通勤背词（20m）+ 午休错题/范文（15–20m）+ 晚间主攻单科（50–65m）+ 睡前磨耳朵/口语（10–15m）</td>
+<td style="text-align:left"><strong>主力提分引擎</strong>，每周力争完成 3–4 天。</td>
+</tr>
+<tr>
+<td style="text-align:left">🟡 <strong>加班保底日</strong></td>
+<td style="text-align:left">加班到 21:00–22:30 / 极度疲惫</td>
+<td style="text-align:center"><strong>20 – 30min</strong></td>
+<td style="text-align:left">① <strong>早晚通勤（15m）</strong>：背词 App <strong>把新词设为 0，只复习旧词</strong>；<br>② <strong>洗漱/睡前（10–15m）</strong>：闭眼听 1 段以前精听过的剑雅旧音频，或跟读 5 句口语。</td>
+<td style="text-align:left"><strong>不断链保命符！</strong> 不学新知识，只保语感、保记忆曲线不塌方、保心理不愧疚。</td>
+</tr>
+<tr>
+<td style="text-align:left">🔴 <strong>完全停摆日</strong></td>
+<td style="text-align:left">通宵加班 / 连续出差 / 发烧生病 / 家庭急事</td>
+<td style="text-align:center"><strong>0 min</strong></td>
+<td style="text-align:left"><strong>彻底合上书、关闭所有学习 App 提醒，安心睡觉或处理正事。</strong></td>
+<td style="text-align:left"><strong>合法休战区。</strong> 接受 15%–25% 断更损耗本就在我们的学时模型里，歇够了用下方 SOP 重启。</td>
+</tr>
+</tbody></table></div></div>
+<h3 id="sub-6" class="sec-h3">2. 断更 3–7 天无痛重启 SOP（防放弃协议）</h3>
+<blockquote class="callout callout-warn">⚠️ <strong>重启第一铁律：回来第一天，绝对、绝对不要“补欠账”！</strong><br>欠了 5 天就想一天背 400 个词、刷 3 套题，结果必然是坐 10 分钟就头疼逃避，进入二次断更。</blockquote>
+<h4 class="sec-h4">场景一：断更 2–3 天后恢复（轻度断链）</h4>
+<ul>
+<li><strong>重启 24 小时动作</strong>：
+<ol>
+<li><strong>背词清积压</strong>：把背词 App 当日新词量临时调为 <strong>0</strong>，分早/午/晚 3 次刷完积压复习词（通常 1–2 天清零，清零后再恢复每日 30 词）。
+</li>
+<li><strong>真题不补旧，直接接新</strong>：跳过断更那几天原本排定的练习，直接按本周的常规日课走（比如周四回来，就直接做周四的阅读，别回头补周二的听力）。
+</li>
+</ol>
+</li>
+</ul>
+<h4 class="sec-h4">场景二：断更 4–7 天甚至更久后恢复（重度断链，最容易放弃的高危期）</h4>
+<ul>
+<li><strong>48 小时无痛重启三步法</strong>：
+<ol>
+<li><strong>第 1 晚（30 分钟，只做“降维热身”，严禁做新套题）</strong>：
+<ul>
+<li>打开背词 App，如果待复习词超过 200 个，<strong>直接将每日复习上限调低至 50–60 词、新词调为 0</strong>，用 3–4 天慢慢消化（不要死磕清零）。
+</li>
+<li>拿出你<strong>以前已经做过、精读过的一篇剑雅旧文章或 Part 1 旧音频</strong>，重听/重读一遍（15 分钟）。熟悉感会立刻消除大脑对英语的排斥！
+</li>
+</ul></li>
+<li><strong>第 2 晚（60 分钟，动态裁剪进度表）</strong>：
+<ul>
+<li><strong>不要硬追旧日程！</strong> 在你的计划表上直接画掉断更天数对应的任务，把<strong>最优先的 2 件事保留</strong>（听力精听、阅读定位+同义替换），砍掉低优先级任务（如泛听、额外语法题）。
+</li>
+<li>做一个“极低门槛”的新任务：例如只做 1 篇阅读 Passage 1（20 分钟）+ 精析（25 分钟），重建掌控感。
+</li>
+</ul></li>
+<li><strong>第 3 天起</strong>：切回 🟢 标准日节奏，并在本周末多补 1 小时整块复习即可。
+</li>
+</ol>
+</li>
+</ul>
+<h3 id="sub-7" class="sec-h3">3. 2027 春节 9 天特殊作战预案（2月5日除夕 – 2月13日初八）</h3>
+<p>春节 9 天长假（含 <strong>1月31日周日</strong>、<strong>2月14日周日</strong> 两次调休上班）是整场备考的<strong>分水岭</strong>。提前跟家人沟通好你的备考需求，按自身走亲访友强度在 <strong>A / B 两套剧本</strong>间二选一（也可按天混搭）：</p>
+<h4 class="sec-h4">🔥 A 方案：冲刺逆袭档（强烈推荐，冲 3 月 6.5 的核心筹码）</h4>
+<ul>
+<li><strong>核心策略</strong>：<strong>抢占“全家没起床的早晨”</strong>（07:30–09:30，绝对安静没人打扰）+ 午休或睡前 1.5–2h；<strong>每日锁定 3–4 小时，9 天净赚 27–36 小时</strong>（直接抵平时 <strong>2–3 周</strong> 工作日晚间学时！）。
+</li>
+<li><strong>人性化节律安排（不与过年冲突）</strong>：
+<ul>
+<li><strong>2月5日（除夕）&amp; 2月6日（初一）</strong>：轻量化 <strong>1.5–2h/天</strong>（早上做 1 套听力或阅读 + 背词 + 过 3 个口语话题，下午晚上安心陪家人吃年夜饭、拜年）。
+</li>
+<li><strong>2月7日（初二）– 2月13日（初八）</strong>：连续 7 天每日 <strong>3.5–4h</strong> 闭关攻克：
+<ul>
+<li>上午（2h）：完成 <strong>3 套完整《剑18/19》听+读限时练习 + 深度错因复盘</strong>（隔天 1 套，其余日子精析错题+录入 Anki）。
+</li>
+<li>下午/晚间（1.5–2h）：集中突破输出短板——写完 <strong>3 篇大作文 + 3 篇小作文</strong>（全部用 AI 批改并重写 1 遍），并把 1 月刚稳定下来的<strong>当季口语 Part 2 高频 15–20 个话题串成 5–6 个万能母题故事</strong>！
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h4 class="sec-h4">🛡️ B 方案：探亲保底档（走亲访友/带娃无法闭关时启用）</h4>
+<ul>
+<li><strong>核心策略</strong>：<strong>“绝不掉回 4.0”底线防守</strong>，每天只需 <strong>30–45 分钟</strong>，全在手机上完成（不需要带电脑和厚书）。
+</li>
+<li><strong>每日手机三件套</strong>：
+<ol>
+<li>早上睁眼躺床上（15 分钟）：背词 App 刷完旧词复习 + Anki 刷 20 张同义替换卡；
+</li>
+<li>坐车/蹲厕所碎片（15 分钟）：打开《每日英语听力》盲听 1 个剑雅 Part 1/2 音频（或 <em>6 Minute English</em>）；
+</li>
+<li>睡前（15 分钟）：打开《雅思哥》App 挑 2 个当季 Part 1 话题，小声自言自语录音 1 遍。
+</li>
+</ol></li>
+<li><strong>节后切换</strong>：<strong>2月14日（周日调休上班）</strong>当晚直接切入“轻度断链重启”，不懊恼，集中精力备战 <strong>2月20–21日生死模考</strong>。
+</li>
+</ul>
+</section>
+<section class="doc-card">
+<h2 id="sec-3" class="sec-h2">三、 14.7 周分阶段路线图与可执行周/日模板（2026-12-18 → 2027-03-31）</h2>
+<blockquote class="callout callout-warn"><strong>真题总量控制铁律（极关键！）</strong>：在职 158–235 净学时根本刷不完 20+ 套真题。本方案严控总量在 <strong>12–16 套精吃透</strong>（前期不刷整卷，中期精刷 <strong>8–10 套《剑16–19》</strong>，考前全真模考 <strong>4–6 套《剑20–21》+ IELTS Ready: Premium</strong>），每一套都必须完成“限时做题 + 精听/精读 + 同义替换入库”，<strong>重精不重多</strong>。</blockquote>
+<h3 id="sub-8" class="sec-h3">1. 四阶段总览里程碑</h3>
+<div class="table-section">
+<div class="table-scroll-hint"><span>↔ 左右滑动查看完整表格</span></div>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th style="text-align:left">阶段</th>
+<th style="text-align:left">精确日期与周次</th>
+<th style="text-align:left">核心战役目标</th>
+<th style="text-align:left">阶段验收标准</th>
+</tr></thead><tbody>
+<tr>
+<td style="text-align:left"><strong>Phase 0：摸底建营</strong></td>
+<td style="text-align:left">第 1 周<br><code>12/18(五)–12/24(四)</code>（7天）</td>
+<td style="text-align:left">3天黄金摸底 + 装好工具 + 搭好电脑机考与 Anki 错题系统</td>
+<td style="text-align:left">明确自己属“虚低”还是“真实4.0”；完成写作/口语首测；工具一次配齐。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Phase 1：地基止血</strong></td>
+<td style="text-align:left">第 2–4 周<br><code>12/25(五)–01/14(四)</code>（21天，含元旦3天）</td>
+<td style="text-align:left">补高频基础词 + 5大核心语法 + 听 Part 1–2 精听 + 读定位/538考点词 + 开口跟读</td>
+<td style="text-align:left">听力 Part 1–2 正确率 ≥70%（对 14+/20）；阅读 Passage 1–2 能用定位法 40 分钟内做完；敢连续说英语 1 分钟。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Phase 2：精刷与输出</strong></td>
+<td style="text-align:left">第 5–10 周+<br><code>01/15(五)–02/28(日)</code>（45天，含春节9天与<strong>2/20–21生死模考</strong>）</td>
+<td style="text-align:left">精刷 8–10 套剑17–19 + Simon 四段式写作+AI纠错 + 1月中下旬换题稳定后串完当季口语题库</td>
+<td style="text-align:left"><strong>2/20–21 全真模考总分达到 5.5–6.0（听读均 ≥6.0）</strong>；正式提前 3–4 周报名 3 月下旬机考并解锁 IELTS Ready Premium。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Phase 3：全真冲刺</strong></td>
+<td style="text-align:left">第 11–14.7 周<br><code>03/01(一)–03/30(二)</code>（30天；若报3/20或3/27周末考则19/26天）</td>
+<td style="text-align:left">电脑端全真连考 4–6 套（剑20–21 + 官方 Premium）+ 资深人工精批 2–3 篇 + 外教模考 2–3 次</td>
+<td style="text-align:left">模考听读稳定 6.5–7.0+，写口稳定 5.5–6.0；盲打速度 ≥25–30 词/分，完全适应机考 2.5h 耐力。</td>
+</tr>
+</tbody></table></div></div>
+<h3 id="sub-9" class="sec-h3">2. 分阶段逐周执行明细</h3>
+<h4 class="sec-h4">🚩 Phase 0（第 1 周：<code>2026-12-18 周五 – 12-24 周四</code>，共 7 天）—— 摸底 + 建环境</h4>
+<ul>
+<li><strong>Day 1（12/18 周五）</strong>：复盘《剑18》Test 1 听/读错因，按 A/B/C 分类统计。
+</li>
+<li><strong>Day 2（12/19 周六）</strong>：电脑记事本补测 1 篇小作文 + 1 篇大作文（AI 估分）；测词汇量。
+</li>
+<li><strong>Day 3（12/20 周日）</strong>：雅思哥 App 录音补测口语 Part 1+2；对照第一部分判定表定性（虚低 vs 真实 4.0）并确定主攻 3 月下旬。
+</li>
+<li><strong>Day 4（12/21 周一）</strong>：<strong>一次性配齐全部工具</strong>（严禁中途换软件折腾）：手机装 1 个背词 App（墨墨或不背单词，二选一）+《每日英语听力》+《雅思哥》；电脑装 <a class="ext-link" href="https://www.ieltsbro.com/" target="_blank" rel="noopener noreferrer">雅思哥 PC 机考软件<span class="ext-icon" aria-hidden="true">↗</span></a> + 收藏 <a class="ext-link" href="https://ielts.koolearn.com" target="_blank" rel="noopener noreferrer">新东方雅思Pro<span class="ext-icon" aria-hidden="true">↗</span></a> + 注册 <a class="ext-link" href="https://ankiweb.net/" target="_blank" rel="noopener noreferrer">AnkiWeb<span class="ext-icon" aria-hidden="true">↗</span></a>；下单精简版纸质书（见第四章）。
+</li>
+<li><strong>Day 5（12/22 周二）</strong>：登录 <a class="ext-link" href="https://www.chinaielts.org/about-ielts/computer" target="_blank" rel="noopener noreferrer">雅思官网机考指南<span class="ext-icon" aria-hidden="true">↗</span></a> 和 <a class="ext-link" href="https://www.chinaielts.org/prepare/ielts-practice-tests" target="_blank" rel="noopener noreferrer">官方在线模拟试题<span class="ext-icon" aria-hidden="true">↗</span></a>，花 30 分钟<strong>亲自试用一遍机考界面</strong>（体验阅读高亮、听力边听边打字、写作字数统计）。
+</li>
+<li><strong>Day 6–7（12/23–24 周三至周四）</strong>：B 站倍速看完 <strong>刘洪波《雅思阅读真经》首节核心课</strong>（建立“定位+同义替换”底层认知）和 <strong>听力/写作评分标准扫盲</strong>，正式进入 Phase 1。
+</li>
+</ul>
+<h4 class="sec-h4">🧱 Phase 1（第 2–4 周：<code>2026-12-25 周五 – 2027-01-14 周四</code>，共 21 天）—— 地基止血期</h4>
+<ul>
+<li><strong>核心任务（本阶段绝不盲刷整套真题，避免打击信心）</strong>：
+<ul>
+<li><strong>词汇（每天 20 分钟）</strong>：通勤刷“四级高频核心词”（真实 4.0）或“雅思高频基础词”（虚低 4.0），每天新词 <strong>30–40 个</strong> + 旧词复习；纸质/电子同步背 <strong>刘洪波《538 考点词》</strong>（每天 30 个，3 周过完第 1 轮！）。
+</li>
+<li><strong>语法止血（前 2 周完成，共 6–8 小时）</strong>：<strong>严禁啃完整本语法书！</strong> 直接用 B 站 <a class="ext-link" href="https://search.bilibili.com/all?keyword=%E9%9B%85%E6%80%9D%E9%95%BF%E9%9A%BE%E5%8F%A5+%E5%9F%BA%E7%A1%80%E8%AF%AD%E6%B3%95" target="_blank" rel="noopener noreferrer">雅思长难句/基础语法速成<span class="ext-icon" aria-hidden="true">↗</span></a> 或只翻《剑桥英语在用》的 <strong>5 大救命板块</strong>：① 基本时态与主谓一致、② 被动语态、③ 定语从句、④ 名词性从句、⑤ 非谓语动词。
+</li>
+<li><strong>听力（每周 3 次晚间）</strong>：用《每日英语听力》导入 <strong>《剑16/17》Part 1 和 Part 2</strong>，先做题，然后<strong>只针对做错和没听清的答案句做“单句循环精听+电脑盲打听写”</strong>（重点练数字、日期、人名地名拼写、单复数与连读）；配合 B 站看何琼/郭佳荣“填空定位与地图题”切片。
+</li>
+<li><strong>阅读（每周 2–3 次晚间）</strong>：一周读完薄薄的《雅思阅读真经总纲》；专练 <strong>《剑16/17》的 Passage 1 和 Passage 2</strong>（先攻克填空、判断题 T/F/NG、单项选择这三大拿分题型），每篇把找到的“题干词 ↔ 原文同义替换”录入 <strong>Anki</strong>。
+</li>
+<li><strong>口语（每天睡前 10 分钟）</strong>：先不管题库（1月上旬正在换题），每天跟读 <strong>杨帅《雅思口语 900 句》</strong> 10 句并录音，把舌头练顺、消除开口恐惧。
+</li>
+<li><strong>元旦 3 天小冲刺（<code>2027-01-01 周五 – 01-03 周日</code>，每日 3.5h）</strong>：集中收尾 5 大语法 + 通刷完《538 考点词》前半本 + 完成《剑16》Test 1–2 的 Part 1–2 与 Passage 1–2 精析。
+</li>
+</ul>
+</li>
+</ul>
+<h4 class="sec-h4">⚙️ Phase 2（第 5–10 周+：<code>2027-01-15 周五 – 02-28 周日</code>，共 45 天）—— 真题精刷与输出搭建期</h4>
+<blockquote class="callout callout-info"><strong>本阶段三大关键节点</strong>：① 1 月中下旬（第 5–6 周）口语 <strong>1–4 月新题库全面稳定</strong>；② <code>01/31(周日)</code>、<code>02/14(周日)</code> 调休上班；③ <code>02/05–02/13</code> 春节 9 天；④ <strong><code>02/20–02/21</code> 生死模考与报名定夺日</strong>。</blockquote>
+<ul>
+<li><strong>听读主力精刷（共 8–10 套，主刷《剑17–19》，补完《剑16》剩余部分）</strong>：
+<ul>
+<li>每周在 <strong>电脑端</strong>（新东方雅思Pro / 雅思哥 PC 软件）限时完成 <strong>1.5 套</strong> 听+读真题（听力约 32 分钟直接敲答案，阅读严格 60 分钟三篇连做）。
+</li>
+<li><strong>1:2 精析铁律</strong>：做题 1.5 小时，复盘至少 2.5–3 小时——听力攻克 <strong>Part 3 选择/配对题同义替换</strong> 与 <strong>Part 4 学术填空节奏</strong>；阅读攻克 <strong>Heading 段落匹配</strong> 与 <strong>Passage 3 提速策略</strong>（4.0 起步目标 6.5–7.0，策略是 <strong>Passage 1+2 稳拿 22–24 题，Passage 3 保拿 7–9 题</strong>）。
+</li>
+</ul></li>
+<li><strong>写作搭建（1月15日正式启动，每周 2 篇：1 大 1 小）</strong>：
+<ul>
+<li><strong>4.0 冲 5.5–6.0 极简打法</strong>：彻底放弃花哨高分难句！采用 <strong>IELTS Liz / IELTS Advantage 免费范文 + Simon 极简四段式框架</strong>（大作文：改写引入+立场 → 主体段1[观点+解释+举例] → 主体段2 → 1句总结；小作文：改写题目 → Overview 总体趋势[必写！否则压 5.5] → 细节对比段1 → 细节对比段2）。
+</li>
+<li><strong>零拖延反馈</strong>：用电脑<strong>关闭自动纠错</strong>限时写完，立刻丢进 <a class="ext-link" href="https://newbeewriting.com" target="_blank" rel="noopener noreferrer">NewBeeWriting<span class="ext-icon" aria-hidden="true">↗</span></a> 或 <a class="ext-link" href="https://www.essay.art/" target="_blank" rel="noopener noreferrer">Essay.Art<span class="ext-icon" aria-hidden="true">↗</span></a> 批改，<strong>把 AI 标出的主谓一致、冠词、单复数、时态错误手动修改并通读 1 遍</strong>。
+</li>
+</ul></li>
+<li><strong>口语串联（1月20日换题稳定后启动）</strong>：
+<ul>
+<li>打开 <a class="ext-link" href="https://www.ieltsbro.com/" target="_blank" rel="noopener noreferrer">雅思哥<span class="ext-icon" aria-hidden="true">↗</span></a> App 的 <strong>2027 年 1–4 月完整当季题库</strong>：
+</li>
+<li><strong>Part 1</strong>：每天午休/睡前过 2 个高频话题，每个问题练“直接回答 + 1句原因/举例”（30 秒内说完）。
+</li>
+<li><strong>Part 2（核心省力绝招——“母题串联法”）</strong>：50 个话题卡绝不写 50 篇稿！按 <strong>人物、地点、物品、事件/经历</strong> 4 大类，只准备 <strong>8–10 个真实且熟悉的“万能母题故事”</strong>（例如准备一个“带我去爬山/学做饭的朋友”故事，可同时套用“尊敬的人/有趣的户外活动/学到的新技能/难忘的一天”等 6–8 张题卡！），全部用<strong>关键词提纲</strong>对着录音练，不死背逐字稿。
+</li>
+</ul></li>
+<li><strong>🔥 <code>2027-02-20（周六）– 02-21（周日）</code> 生死模考与报名决策</strong>：
+<ul>
+<li>周六上午 09:00 严格按真实考场时间，用 <strong>《剑20》Test 1</strong> 在电脑端做全真连考（听+读+写连续 2.5 小时），下午找 AI 或 1 次外教测口语。
+</li>
+<li><strong>对照第一部分决策树执行</strong>：模考 ≥5.5 且听读 ≥6.0 → <strong>立刻登录 <a class="ext-link" href="https://ielts.neea.cn/" target="_blank" rel="noopener noreferrer">NEEA 雅思报名官网<span class="ext-icon" aria-hidden="true">↗</span></a> 报名 3 月下旬周末机考（推荐 3月20日/27日/28日），并在报名后第一时间激活官方免费的 <a class="ext-link" href="https://www.chinaielts.org/prepare/ielts-ready-premium" target="_blank" rel="noopener noreferrer">IELTS Ready: Premium<span class="ext-icon" aria-hidden="true">↗</span></a>！</strong>
+</li>
+</ul>
+</li>
+</ul>
+<h4 class="sec-h4">🚀 Phase 3（第 11–14.7 周：<code>2027-03-01 周一 – 03-30 周二</code>，共 30 天）—— 全真机考冲刺与精准补洞</h4>
+<p><em>(注：若报考 3月20日或 3月27日周末机考，请按比例微调模考密度，最后 7 天节奏不变。)</em></p>
+<ul>
+<li><strong>全真机考连考（共 4–6 套，来自《剑20》《剑21》及官方 IELTS Ready: Premium）</strong>：
+<ul>
+<li>每个周六上午 09:00 雷打不动做 1 场 <strong>2.5 小时不间断机考全真模拟</strong>（不喝水、不上厕所、不查词典），把大脑的上午兴奋度与抗疲劳耐力调到考场频段。
+</li>
+</ul></li>
+<li><strong>高杠杆付费诊断（把 500–1200 元花在刀刃上）</strong>：
+<ul>
+<li><strong>写作人工精批（考前 3 周 &amp; 考前 10 天）</strong>：挑 2–3 篇你写的限时大小作文，找资深老师/前考官做人工精批（重点查 <strong>TR 是否跑题、Overview 是否到位、CC 段落衔接是否断裂</strong>），彻底扫清 AI 看不出的逻辑扣分点。
+</li>
+<li><strong>口语真人全真模考（考前 3 周，每周 1 次，共 2–3 次）</strong>：在 <a class="ext-link" href="https://preply.com" target="_blank" rel="noopener noreferrer">Preply<span class="ext-icon" aria-hidden="true">↗</span></a> 或 <a class="ext-link" href="https://www.cambly.com" target="_blank" rel="noopener noreferrer">Cambly<span class="ext-icon" aria-hidden="true">↗</span></a>（或靠谱菲教）按正式考试 11–14 分钟流程全真模拟 Part 1–3，专门训练“卡壳救场话术”和“视频通话眼神交流”。
+</li>
+</ul></li>
+<li><strong>精准补洞（工作日晚上）</strong>：不再漫无目的刷题！统计过去 5 套模考的错题分布，哪一类题丢分最多（如听力 Part 3 多选、阅读 Matching 匹配、写作小作文静态图数据对比），就连续 3 晚只专项刷这一类题。
+</li>
+<li><strong>考前最后 7 天（减压保状态）</strong>：
+<ul>
+<li>停止做偏难怪新题；每天只刷 <strong>Anki 错题同义替换卡 + 听 1 套已做过的《剑20/21》听力保持耳感 + 过一遍 8–10 个口语万能母题 + 背熟写作大小作文 4 类开头/结尾骨架句</strong>。
+</li>
+<li>考前 2 天早睡（23:00 前），打印准考证、核对身份证有效期。
+</li>
+</ul>
+</li>
+</ul>
+<h3 id="sub-10" class="sec-h3">3. 可直接打印贴墙的“工作日 &amp; 周末”精确时间表模板</h3>
+<h4 class="sec-h4">📅 工作日模板（🟢 标准日：总计 1.5–2.0 小时 = 95–120 分钟）</h4>
+<div class="table-section">
+<div class="table-scroll-hint"><span>↔ 左右滑动查看完整表格</span></div>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th style="text-align:left">时段</th>
+<th style="text-align:center">时长</th>
+<th style="text-align:left">具体执行内容</th>
+<th style="text-align:left">适配工具</th>
+</tr></thead><tbody>
+<tr>
+<td style="text-align:left"><strong>早通勤 / 起床后</strong></td>
+<td style="text-align:center"><strong>20 分钟</strong></td>
+<td style="text-align:left">背词 App 新词 30 个 + 复习旧词（地铁/公交戴降噪耳机听原声例句）</td>
+<td style="text-align:left">墨墨 / 不背单词</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>午休碎片</strong></td>
+<td style="text-align:center"><strong>15–20 分钟</strong></td>
+<td style="text-align:left">① 周一/三/五：Anki 刷同义替换错题卡（30张）<br>② 周二/四：看 1 篇 IELTS Liz 写作范文结构 或 过 2 个雅思哥口语 Part 1</td>
+<td style="text-align:left">Anki / IELTS Liz / 雅思哥</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>晚间整块黄金期</strong><br><em>(20:00–21:15)</em></td>
+<td style="text-align:center"><strong>50–65 分钟</strong></td>
+<td style="text-align:left"><strong>单科深度攻坚（每天只攻 1 科，减少切换耗能）</strong>：<br>• <strong>周一 / 周三</strong>：听力真题 1 套（30m）+ 错句精听听写（30m）<br>• <strong>周二 / 周四</strong>：阅读真题 2 篇限时（40m）+ 错因与同义替换入 Anki（25m）<br>• <strong>周五</strong>：写作 1 篇（小作文20m 或 大作文40m）+ AI 批改纠错重写（25m）</td>
+<td style="text-align:left">新东方雅思Pro / 雅思哥 PC / 每日英语听力 / AI批改</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>晚通勤 / 睡前</strong></td>
+<td style="text-align:center"><strong>10–15 分钟</strong></td>
+<td style="text-align:left">听力磨耳朵（旧真题或 6 Minute English）或 口语跟读/Part 2 母题录音 1 遍</td>
+<td style="text-align:left">每日英语听力 / 手机录音</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>当日合计</strong></td>
+<td style="text-align:center"><strong>95–120 分钟</strong></td>
+<td style="text-align:left"><em>(注：加班切 🟡 保底日，只保留早通勤复习旧词 15m + 睡前磨耳朵/口语 10m)</em></td>
+<td style="text-align:left">—</td>
+</tr>
+</tbody></table></div></div>
+<h4 class="sec-h4">📅 周末模板（每日 3.0–4.0 小时，拿足提分净学时）</h4>
+<div class="table-section">
+<div class="table-scroll-hint"><span>↔ 左右滑动查看完整表格</span></div>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th style="text-align:left">日期与时段</th>
+<th style="text-align:center">时长</th>
+<th style="text-align:left">具体执行内容</th>
+</tr></thead><tbody>
+<tr>
+<td style="text-align:left"><strong>周六 上午</strong><br><em>(09:00–11:00)</em></td>
+<td style="text-align:center"><strong>120 分钟</strong></td>
+<td style="text-align:left"><strong>电脑端套题实战</strong>：<br>• Phase 1–2：完整 1 套《剑17–19》听+读限时练习（100m）+ 对答案算分标错题（20m）<br>• Phase 3：直接按考场时间 <strong>2.5 小时连考听+读+写</strong>（09:00–11:30）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>周六 下午/晚间</strong></td>
+<td style="text-align:center"><strong>60–90 分钟</strong></td>
+<td style="text-align:left"><strong>深度复盘闭环</strong>：精听听力所有错题句 + 阅读逐题定位同义替换录入 Anki</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>周日 上午</strong><br><em>(09:30–11:30)</em></td>
+<td style="text-align:center"><strong>120 分钟</strong></td>
+<td style="text-align:left"><strong>输出集中突破</strong>：<br>• 写作（65m）：完整写 1 篇大作文 + AI 批改并订正全部语法硬伤<br>• 口语（55m）：梳理 2–3 个当季 Part 2 话题录音自测（Phase 3 替换为 1 次外教真人模考）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>周日 下午</strong><br><em>(14:30–15:30)</em></td>
+<td style="text-align:center"><strong>60 分钟</strong></td>
+<td style="text-align:left"><strong>周复盘与清库存</strong>：清理本周 Anki 全部积压卡片 + 复盘写作高频语法错清单 + 排好下周绿/黄日计划<br><em>(周日 16:00 起<strong>强制完全休息、娱乐、运动</strong>，防止长期过劳断更！)</em></td>
+</tr>
+</tbody></table></div></div>
+<h3 id="sub-11" class="sec-h3">4. 【附】若因硬性 DDL 必须在 2027 年 2 月底考试（10.3 周压缩对照版）</h3>
+<blockquote class="callout callout-warn">⚠️ <strong>客观前提</strong>：仅当“3天摸底确认为虚低型 4.0（真实底子 4.5–5.0）+ 无小分限制 + 春节 9 天必须执行 A 方案闭关”时才建议强冲 2 月底；否则请务必按上方 3 月下旬主方案执行。</blockquote>
+<ul>
+<li><strong>W1（12/18–12/24）</strong>：完成 3 天摸底 + 配齐工具 + 速通《阅读真经总纲》。
+</li>
+<li><strong>W2–W3（12/25–01/07，含元旦3天）</strong>：压缩地基期至 <strong>2 周</strong>，用元旦 3 天啃完 5 大语法 + 1 周刷完《538 考点词》+ 剑16 Part 1–2 精听。
+</li>
+<li><strong>W4–W7（01/08–02/04）</strong>：每周末+工作日共精刷 <strong>6 套《剑17–19》</strong>，1 月 20 日同步切入当季口语母题 + 每周 2 篇写作 AI 批改。
+</li>
+<li><strong>W8–W9（02/05–02/13 春节 9 天闭关 + 02/14 模考定夺）</strong>：春节每天 4h 闭关做完 <strong>3 套《剑20–21》全真机考连考</strong> + 2 篇人工写作精批 + 2 次外教模考；<strong>2 月 14–15 日确认模考 ≥5.5 后卡考前 7 天线报 2 月 27/28 日机考</strong>。
+</li>
+<li><strong>W10（02/16–02/26）</strong>：最后 10 天专攻高频错题与口语串题；若出分仅 1 科差 0.5 分，立即规划 <strong>4 月底前 1400 元 OSR 单科重考</strong>。
+</li>
+</ul>
+</section>
+<section class="doc-card">
+<h2 id="sec-4" class="sec-h2">四、 资料采购清单与课程/服务 ROI 决策指南（省钱避坑）</h2>
+<h3 id="sub-12" class="sec-h3">1. 精简到“真正能用完”的纸质书清单（总预算 150–250 元）</h3>
+<blockquote class="callout callout-warn"><strong>选书铁律</strong>：2026年9月起大陆已是全面机考，纸质书的作用<strong>仅限于下班后离线精读拆解长难句、背考点词（护眼不盯屏）</strong>；所有套题限时模考和写作练习必须在电脑端完成！买多 = 看不完 = 制造焦虑。</blockquote>
+<div class="table-section">
+<div class="table-scroll-hint"><span>↔ 左右滑动查看完整表格</span></div>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th style="text-align:center">序号</th>
+<th style="text-align:left">推荐书目（认准正版）</th>
+<th style="text-align:center">约估价</th>
+<th style="text-align:left">怎么用才不浪费（4.0 上班族实操用法）</th>
+</tr></thead><tbody>
+<tr>
+<td style="text-align:center">1</td>
+<td style="text-align:left"><strong>《剑桥雅思官方真题集 17、18、19》</strong><br><em>(最新已出至 <strong>剑21</strong>，2026年7月发布；务必认准<strong>群言出版社</strong>正版)</em></td>
+<td style="text-align:center">约 130–180 元<br><em>(选买 2–3 本即可；剑16/20/21可直接在新东方雅思Pro免费机考练习，或单买最新<strong>剑21</strong>)</em></td>
+<td style="text-align:left">考生已测剑18 T1；纸质书仅用于<strong>做完机考后离线精读分析长难句、划同义替换</strong>。<strong>切勿购买剑4–剑14</strong>（题型老旧且绝对刷不完）。</td>
+</tr>
+<tr>
+<td style="text-align:center">2</td>
+<td style="text-align:left"><strong>刘洪波《雅思阅读真经总纲》+《538 考点词》</strong></td>
+<td style="text-align:center">约 35–42 元<br><em>(总纲薄而精，套装约 70–100 元)</em></td>
+<td style="text-align:left"><strong>4.0 救命首选！</strong> 1 周读完总纲掌握“定位+替换”；3 周背完《538 考点词》直击阅读核心提分点。</td>
+</tr>
+<tr>
+<td style="text-align:center">3</td>
+<td style="text-align:left"><strong>选配（仅语法/写作极弱时买）</strong>：<br>• 顾家北《手把手教你雅思写作》<em>(或只看免费 B 站切片+词伙)</em><br>• 《剑桥英语在用》中级版 <em>(外研社)</em></td>
+<td style="text-align:center">约 25–45 元/本</td>
+<td style="text-align:left"><strong>绝对不要从第 1 页啃到最后一页！</strong>《语法在用》只查 5 大核心板块（20–30单元）；顾家北只看<strong>词伙与语法纠错</strong>，框架用 Simon 极简四段式即可。</td>
+</tr>
+</tbody></table></div></div>
+<blockquote class="callout callout-info"><strong>关于王陆《雅思王听力真题语料库》（22–45元）的客观提醒</strong>：4.0 起步的上班族<strong>不建议硬刷整本《语料库》</strong>（词量极大、倍速听写极易劝退）。优先直接拿《剑16–18》Part 1–2 做单句精听听写；若已经买了该书，<strong>只刷第 3 章（特别名词）+ 第 4 章（形/副词）+ 第 5 章（吞音连读）</strong>，其余全部跳过！</blockquote>
+<h3 id="sub-13" class="sec-h3">2. 四档预算 ROI 对比表（钱要花在“反馈”上，别花在“听课”上）</h3>
+<div class="table-section">
+<div class="table-scroll-hint"><span>↔ 左右滑动查看完整表格</span></div>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th style="text-align:left">预算档位</th>
+<th style="text-align:left">典型配置</th>
+<th style="text-align:center">2–3.5 个月真实 ROI</th>
+<th style="text-align:left">给上班族的直白建议</th>
+</tr></thead><tbody>
+<tr>
+<td style="text-align:left"><strong>0 元（纯自学档）</strong></td>
+<td style="text-align:left">官方免费资源 + B站名师课 + 新东方雅思Pro + 雅思哥 + 每日英语听力 + AI每日免费批改</td>
+<td style="text-align:center">⭐⭐⭐⭐<br><em>(听读极高，写口易盲目)</em></td>
+<td style="text-align:left"><strong>听和读完全可以 0 元冲到 6.5–7.0</strong>；但写作和口语如果全程 0 反馈，极易在考场上因跑题或发音/逻辑卡壳停在 5.0。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>500 元内（黄金性价比档）</strong></td>
+<td style="text-align:left">精简纸质书（~180元）+ AI写作批改月卡（29–79元）+ 考前 2–3 篇资深老师人工精批（200–300元）</td>
+<td style="text-align:center">⭐⭐⭐⭐⭐<br><strong>（最高，强烈推荐）</strong></td>
+<td style="text-align:left"><strong>最适合 90% 的在职考生。</strong> 每一分钱都买的是“精准纠错反馈”，不占用听大课的时间。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>1000–3000 元（单项杠杆档）</strong></td>
+<td style="text-align:left">500 元基础配置 + Preply / Cambly / 靠谱菲教口语模考 8–15 节（500–1500元）+ 考前写作/口语诊断</td>
+<td style="text-align:center">⭐⭐⭐⭐<br><em>(针对短板精准发力)</em></td>
+<td style="text-align:left">适合“张不开嘴”或有“小分 ≥6.0”硬指标的上班族；<strong>切忌把这笔钱拿去买大杂烩全科录播课</strong>。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>5000 元+（班课 / 全科 1对1）</strong></td>
+<td style="text-align:left">机构小班（4,000–10,000元）或 1对1 套餐（10,000–35,000元）</td>
+<td style="text-align:center">⭐<br><strong>（上班族高危踩坑区）</strong></td>
+<td style="text-align:left">一次加班断更就跟不上班课进度，最后演变成“花一万块买焦虑”；非预算极充裕且有强督学需求者<strong>不建议报</strong>。</td>
+</tr>
+</tbody></table></div></div>
+<h4 class="sec-h4">真正值得花钱的 3 个高杠杆点 &amp; 上班族必避 3 大课程陷阱</h4>
+<ul>
+<li><strong>✅ 3 个高杠杆付费点</strong>：
+<ol>
+<li><strong>写作“前期 AI 极速纠错 + 考前人工精批”</strong>：前期用 <a class="ext-link" href="https://newbeewriting.com" target="_blank" rel="noopener noreferrer">NewBeeWriting<span class="ext-icon" aria-hidden="true">↗</span></a> / <a class="ext-link" href="https://www.essay.art/" target="_blank" rel="noopener noreferrer">Essay.Art<span class="ext-icon" aria-hidden="true">↗</span></a>（0.5–3元/篇或月卡 29–79 元）20 秒消灭主谓一致/拼写/单复数硬伤；考前 3 周花 100–250 元/篇找资深老师做 2–3 篇人工精批查“跑题与逻辑”。<em>（避坑：别买淘宝 15–30 元廉价助教盲改，多为学生兼职或直接套 AI。）</em>
+</li>
+<li><strong>口语考前 1 个月真人全真模考</strong>：用 <a class="ext-link" href="https://preply.com" target="_blank" rel="noopener noreferrer">Preply<span class="ext-icon" aria-hidden="true">↗</span></a>（约 15–30 美元/50分钟）或 <a class="ext-link" href="https://www.cambly.com" target="_blank" rel="noopener noreferrer">Cambly<span class="ext-icon" aria-hidden="true">↗</span></a>（约 9–18.75 美元/30分钟）或性价比菲教（25–80 元/25分钟）专练全真模考与卡壳救场。<em>（避坑：试听时直接让外教按雅思 Part 2 追问，淘汰只会闲聊“Just be natural”的普通外教。）</em>
+</li>
+<li><strong>零冤枉钱机考环境</strong>：雅思哥 PC 机考软件与报名后解锁的官方 <strong>IELTS Ready: Premium（40套模考）</strong> 均完全免费，<strong>绝不需要花钱买高价“机考模考会员”</strong>。
+</li>
+</ol></li>
+<li><strong>🚨 3 大上班族课程陷阱</strong>：
+<ol>
+<li><strong>“不过包退 / 保 6.5”文字游戏</strong>：合同几乎必附“全勤、100% 准时交作业、内部模考达标”条款，上班族只要加班缺勤一次就自动丧失退费资格。
+</li>
+<li><strong>动辄 50–100 小时的全科录播课</strong>：你每天下班只有 1.5 小时，光听完录播课就要 2 个月，根本没时间做题和复盘（<strong>听课 ≠ 提分</strong>）。
+</li>
+<li><strong>名师挂头牌、助教当主力</strong>：花大价钱买“名师班”，实际批改和带练全是刚毕业助教，远不如免费看名师 B 站干货 + 单买 1对1 诊断。
+</li>
+</ol>
+</li>
+</ul>
+<h3 id="sub-14" class="sec-h3">3. 绝对不要碰的“时间黑洞黑名单”（5 类低效资料）</h3>
+<ul>
+<li>❌ <strong>《剑桥雅思 4–14》全套纸质书</strong>：出题思路过时，且上班族 3 个月根本刷不完，纯占书架制造挫败感。
+</li>
+<li>❌ <strong>8000+ 词大部头词书（如《红宝书》从 A 背到 Z）</strong>：4.0 基础从 <em>abandon</em> 背起，95% 的人倒在 B/C 字母开头。
+</li>
+<li>❌ <strong>上百小时的全科录播网课 / 高价大班课</strong>：挤压宝贵的自主刷题、背词和复盘时间。
+</li>
+<li>❌ <strong>《经济学人》外刊精读 / 整本《雅思王语料库》硬刷</strong>：外刊难度对标 7.5–8.5，对 4.0 冲 6.5 属于严重“超纲内耗”。
+</li>
+<li>❌ <strong>来路不明的“万能作文满分模板” &amp; 淘宝 15 元廉价人工批改</strong>：极易被考官判定机械套模板压在 5.0–5.5，或学到错误中式表达。
+</li>
+</ul>
+</section>
+<section class="doc-card">
+<h2 id="sec-5" class="sec-h2">五、 一站式全网免费/主流资源直达导航表（100% 实测有效链接）</h2>
+<blockquote class="callout callout-info">所有链接均经实测核验有效；海外站点已明确标注网络环境要求与国内零门槛替代方案。</blockquote>
+<h3 id="sub-15" class="sec-h3">（一）官方免费资源（权威度最高，全机考必用）</h3>
+<div class="table-section">
+<div class="table-scroll-hint"><span>↔ 左右滑动查看完整表格</span></div>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th style="text-align:left">资源名称</th>
+<th style="text-align:left">适用阶段与模块</th>
+<th style="text-align:left">免费/付费</th>
+<th style="text-align:left">上班族具体用法</th>
+<th style="text-align:left">实测有效直达链接</th>
+</tr></thead><tbody>
+<tr>
+<td style="text-align:left"><strong>雅思中国官网·备考指南专区</strong></td>
+<td style="text-align:left">全科认知、考前须知（Phase 0–3）</td>
+<td style="text-align:left">完全免费</td>
+<td style="text-align:left">查官方备考规划与考试流程，国内直连最快。</td>
+<td style="text-align:left"><a class="ext-link" href="https://www.chinaielts.org/prepare" target="_blank" rel="noopener noreferrer">雅思备考总专区<span class="ext-icon" aria-hidden="true">↗</span></a></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>官方机考指南与模拟系统</strong></td>
+<td style="text-align:left">全科机考界面熟悉（Phase 0 &amp; 3）</td>
+<td style="text-align:left">完全免费</td>
+<td style="text-align:left">12月下旬第一周必进，亲自试用分屏高亮、填词和倒计时。</td>
+<td style="text-align:left"><a class="ext-link" href="https://www.chinaielts.org/about-ielts/computer" target="_blank" rel="noopener noreferrer">官方机考指南<span class="ext-icon" aria-hidden="true">↗</span></a> <br> <a class="ext-link" href="https://www.chinaielts.org/prepare/ielts-practice-tests" target="_blank" rel="noopener noreferrer">官方在线模拟试题<span class="ext-icon" aria-hidden="true">↗</span></a></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>官方 IELTS Ready: Premium</strong></td>
+<td style="text-align:left">听/读/写/口 40 套官方全真模考（Phase 3）</td>
+<td style="text-align:left">免费版可用；<strong>报名后 Premium 免费解锁</strong></td>
+<td style="text-align:left">2 月下旬模考达标并报名 3 月机考后立即激活，冲刺期主力模考。</td>
+<td style="text-align:left"><a class="ext-link" href="https://www.chinaielts.org/prepare/ielts-ready-premium" target="_blank" rel="noopener noreferrer">IELTS Ready 专页<span class="ext-icon" aria-hidden="true">↗</span></a></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>NEEA 雅思报名官网</strong></td>
+<td style="text-align:left">查考位、正式报名（2月下旬起）</td>
+<td style="text-align:left">免费访问 <em>(报名费1990元)</em></td>
+<td style="text-align:left">2 月 20–21 日模考达标后再登录锁定 3 月下旬周末机考场次。</td>
+<td style="text-align:left"><a class="ext-link" href="https://ielts.neea.cn/" target="_blank" rel="noopener noreferrer">NEEA 雅思报名官网<span class="ext-icon" aria-hidden="true">↗</span></a></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>官方评分标准 &amp; 单科重考（OSR）</strong></td>
+<td style="text-align:left">分数对照与 OSR 政策核查（Phase 0 &amp; 考后）</td>
+<td style="text-align:left">完全免费</td>
+<td style="text-align:left">核对写作/口语 5.5 vs 6.0 扣分点，以及 OSR 60 天规则与认可机构清单。</td>
+<td style="text-align:left"><a class="ext-link" href="https://www.chinaielts.org/prepare/understand-ielts-score" target="_blank" rel="noopener noreferrer">官方评分标准解读<span class="ext-icon" aria-hidden="true">↗</span></a> <br> <a class="ext-link" href="https://www.chinaielts.org/book-ielts/one-skill-retake" target="_blank" rel="noopener noreferrer">单科重考（OSR）专页<span class="ext-icon" aria-hidden="true">↗</span></a></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>全球官方样题与权威体系</strong></td>
+<td style="text-align:left">英文原版样题与 CEFR 核查（选看）</td>
+<td style="text-align:left">完全免费</td>
+<td style="text-align:left">补充下载官方 PDF 样题与官方英文解析。<em>(注：海外官网，国内直连偶有加载较慢，浏览器访问优先)</em></td>
+<td style="text-align:left"><a class="ext-link" href="https://www.ielts.org/for-test-takers/sample-test-questions" target="_blank" rel="noopener noreferrer">IELTS 官方样题<span class="ext-icon" aria-hidden="true">↗</span></a> <br> <a class="ext-link" href="https://ielts.idp.com/prepare" target="_blank" rel="noopener noreferrer">IDP 官方备考中心<span class="ext-icon" aria-hidden="true">↗</span></a> <br> <a class="ext-link" href="https://takeielts.britishcouncil.org/take-ielts/prepare" target="_blank" rel="noopener noreferrer">BC 全球备考页<span class="ext-icon" aria-hidden="true">↗</span></a> <br> <a class="ext-link" href="https://www.cambridgeenglish.org/exams-and-tests/ielts" target="_blank" rel="noopener noreferrer">Cambridge 官方雅思页<span class="ext-icon" aria-hidden="true">↗</span></a></td>
+</tr>
+</tbody></table></div></div>
+<h3 id="sub-16" class="sec-h3">（二）B 站名师一键直达导航（10 条实测有效链接，省去手动搜索）</h3>
+<div class="table-section">
+<div class="table-scroll-hint"><span>↔ 左右滑动查看完整表格</span></div>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th style="text-align:left">模块</th>
+<th style="text-align:left">名师 / 官方账号</th>
+<th style="text-align:left">适用阶段与上班族用法（建议 1.25x–1.5x 倍速）</th>
+<th style="text-align:left">实测有效一键直达链接</th>
+</tr></thead><tbody>
+<tr>
+<td style="text-align:left"><strong>阅读 &amp; 考点词</strong></td>
+<td style="text-align:left"><strong>学为贵刘洪波</strong></td>
+<td style="text-align:left"><strong>Phase 0–1</strong>：先看阅读真经定位法与 T/F/NG 切片，配合《538考点词》彻底戒掉“逐字翻译”。</td>
+<td style="text-align:left">• <a class="ext-link" href="https://space.bilibili.com/490933610" target="_blank" rel="noopener noreferrer">学为贵刘洪波 B站主页<span class="ext-icon" aria-hidden="true">↗</span></a><br>• <a class="ext-link" href="https://search.bilibili.com/all?keyword=%E5%88%98%E6%B4%AA%E6%B3%A2+538%E8%80%83%E7%82%B9%E8%AF%8D" target="_blank" rel="noopener noreferrer">一键搜：刘洪波 538考点词<span class="ext-icon" aria-hidden="true">↗</span></a></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>听力技巧</strong></td>
+<td style="text-align:left"><strong>何琼 / 郭佳荣</strong></td>
+<td style="text-align:left"><strong>Phase 1–2</strong>：跳过闲聊，直奔“填空定位词预判”“地图题方位词”“Part 3 单选替换”切片，当晚刷真题验证。</td>
+<td style="text-align:left">• <a class="ext-link" href="https://search.bilibili.com/all?keyword=%E4%BD%95%E7%90%BC+%E9%9B%85%E6%80%9D%E5%90%AC%E5%8A%9B" target="_blank" rel="noopener noreferrer">一键搜：何琼 雅思听力<span class="ext-icon" aria-hidden="true">↗</span></a><br>• <a class="ext-link" href="https://search.bilibili.com/all?keyword=%E9%83%AD%E4%BD%B3%E8%8D%A3+%E9%9B%85%E6%80%9D%E5%90%AC%E5%8A%9B" target="_blank" rel="noopener noreferrer">一键搜：郭佳荣 雅思听力<span class="ext-icon" aria-hidden="true">↗</span></a></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>口语跟读 &amp; 示范</strong></td>
+<td style="text-align:left"><strong>雅思哥IELTSBRO / 杨帅</strong></td>
+<td style="text-align:left"><strong>全阶段</strong>：前 3 周每天睡前跟读杨帅 900 句练流畅度；1 月下旬起看雅思哥当季新题 Part 1–3 示范。</td>
+<td style="text-align:left">• <a class="ext-link" href="https://space.bilibili.com/351670004" target="_blank" rel="noopener noreferrer">雅思哥IELTSBRO B站主页<span class="ext-icon" aria-hidden="true">↗</span></a><br>• <a class="ext-link" href="https://search.bilibili.com/all?keyword=%E6%9D%A8%E5%B8%85+%E9%9B%85%E6%80%9D%E5%8F%A3%E8%AF%AD900%E5%8F%A5" target="_blank" rel="noopener noreferrer">一键搜：杨帅 雅思口语900句<span class="ext-icon" aria-hidden="true">↗</span></a></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>写作词伙 &amp; 语法</strong></td>
+<td style="text-align:left"><strong>顾家北 / 杜仕明 / 语法速成</strong></td>
+<td style="text-align:left"><strong>Phase 1–2</strong>：前 2 周用语法速成切片补齐 5 大从句时态；中期看顾家北词伙与杜仕明标点/中式表达纠错。</td>
+<td style="text-align:left">• <a class="ext-link" href="https://space.bilibili.com/521525432" target="_blank" rel="noopener noreferrer">顾家北饥饿英语 B站主页<span class="ext-icon" aria-hidden="true">↗</span></a><br>• <a class="ext-link" href="https://space.bilibili.com/1656775038" target="_blank" rel="noopener noreferrer">雅思写作杜仕明 B站主页<span class="ext-icon" aria-hidden="true">↗</span></a><br>• <a class="ext-link" href="https://search.bilibili.com/all?keyword=%E9%9B%85%E6%80%9D%E9%95%BF%E9%9A%BE%E5%8F%A5+%E5%9F%BA%E7%A1%80%E8%AF%AD%E6%B3%95" target="_blank" rel="noopener noreferrer">一键搜：雅思长难句 基础语法<span class="ext-icon" aria-hidden="true">↗</span></a></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>口语/综合扫盲</strong></td>
+<td style="text-align:left"><strong>高途土豆雅思（刘薇团队）</strong></td>
+<td style="text-align:left"><strong>Phase 0–1</strong>：零基础扫盲与口语发散思路启蒙，适合基础较弱时快速建立信心。</td>
+<td style="text-align:left">• <a class="ext-link" href="https://space.bilibili.com/3546607779842297" target="_blank" rel="noopener noreferrer">高途土豆雅思 B站主页<span class="ext-icon" aria-hidden="true">↗</span></a></td>
+</tr>
+</tbody></table></div></div>
+<h3 id="sub-17" class="sec-h3">（三）英文顶级备考网站（写作范文与地道语感源头）</h3>
+<div class="table-section">
+<div class="table-scroll-hint"><span>↔ 左右滑动查看完整表格</span></div>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th style="text-align:left">网站名称</th>
+<th style="text-align:left">适用阶段与模块</th>
+<th style="text-align:left">免费/付费</th>
+<th style="text-align:left">网络访问条件 &amp; 国内替代方案</th>
+<th style="text-align:left">上班族用法与直达链接</th>
+</tr></thead><tbody>
+<tr>
+<td style="text-align:left"><strong>IELTS Liz</strong></td>
+<td style="text-align:left">全科技巧 + 极简清晰范文（Phase 1–2）</td>
+<td style="text-align:left">绝大部分免费</td>
+<td style="text-align:left">国内可直连 <em>(海外服务器偶有波动)</em></td>
+<td style="text-align:left">4.0 基础看她最易懂！每天午休看 1 篇 Writing Task 1/2 免费范文结构：<a class="ext-link" href="https://ieltsliz.com/" target="_blank" rel="noopener noreferrer">IELTS Liz 官网<span class="ext-icon" aria-hidden="true">↗</span></a></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>IELTS Advantage</strong></td>
+<td style="text-align:left">写作审题、四段式展开与范文（Phase 2）</td>
+<td style="text-align:left">海量文章免费 <em>(VIP课付费)</em></td>
+<td style="text-align:left">国内可直连</td>
+<td style="text-align:left">专治写作跑题（TR）和段落没话写，直接看其免费 Task 2 指南：<a class="ext-link" href="https://www.ieltsadvantage.com/" target="_blank" rel="noopener noreferrer">IELTS Advantage 官网<span class="ext-icon" aria-hidden="true">↗</span></a></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>IELTS Simon</strong></td>
+<td style="text-align:left">极简四段式写作理念（Phase 2）</td>
+<td style="text-align:left"><strong>已转付费会员制</strong></td>
+<td style="text-align:left">国内可直连</td>
+<td style="text-align:left">官网现为会员站 <a class="ext-link" href="https://ielts-simon.study/" target="_blank" rel="noopener noreferrer">IELTS Simon<span class="ext-icon" aria-hidden="true">↗</span></a>；预算有限者不必付费，用上方 Liz/Advantage 免费范文实践其四段式极简原则即可。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>E2 IELTS</strong></td>
+<td style="text-align:left">阅读 T/F/NG、写作视频课（Phase 2）</td>
+<td style="text-align:left">YouTube 免费；官网部分付费</td>
+<td style="text-align:left"><strong>YouTube 需海外网络环境</strong>；官网国内可直连（较慢）<br>👉 <em>国内替代：改看 B 站名师切片或 E2 官网文章</em></td>
+<td style="text-align:left"><a class="ext-link" href="https://www.youtube.com/@E2IELTS" target="_blank" rel="noopener noreferrer">E2 IELTS YouTube<span class="ext-icon" aria-hidden="true">↗</span></a> <br> <a class="ext-link" href="https://www.e2language.com/" target="_blank" rel="noopener noreferrer">E2 Language 官网<span class="ext-icon" aria-hidden="true">↗</span></a></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>BBC Learning English</strong></td>
+<td style="text-align:left">基础词汇与通勤磨耳朵（Phase 1）</td>
+<td style="text-align:left">完全免费</td>
+<td style="text-align:left"><strong>大陆常规网络直连网页通常受限</strong><br>👉 <em>国内无痛替代：在《每日英语听力》App 内免费订阅 <strong>6 Minute English</strong> 同步音频</em></td>
+<td style="text-align:left">每次仅 6 分钟的通勤磨耳朵神器：<a class="ext-link" href="https://www.bbc.co.uk/learningenglish" target="_blank" rel="noopener noreferrer">BBC Learning English<span class="ext-icon" aria-hidden="true">↗</span></a></td>
+</tr>
+</tbody></table></div></div>
+<h3 id="sub-18" class="sec-h3">（四）刷题 / 精听 / 背词 / AI 批改 / 外教实战工具</h3>
+<div class="table-section">
+<div class="table-scroll-hint"><span>↔ 左右滑动查看完整表格</span></div>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th style="text-align:left">工具名称</th>
+<th style="text-align:left">核心功能与阶段</th>
+<th style="text-align:left">免费/付费</th>
+<th style="text-align:left">通勤/在职实战用法</th>
+<th style="text-align:left">实测有效官网链接</th>
+</tr></thead><tbody>
+<tr>
+<td style="text-align:left"><strong>雅思哥（App + PC 机考）</strong></td>
+<td style="text-align:left"><strong>当季口语题库（核心）</strong>、1:1 免费机考软件（全阶段）</td>
+<td style="text-align:left">核心功能免费</td>
+<td style="text-align:left">手机通勤刷 2027 年 1–4 月当季口语题库；周末用 PC 客户端做全真机考。</td>
+<td style="text-align:left"><a class="ext-link" href="https://www.ieltsbro.com/" target="_blank" rel="noopener noreferrer">雅思哥官网<span class="ext-icon" aria-hidden="true">↗</span></a></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>新东方雅思Pro</strong></td>
+<td style="text-align:left"><strong>正版剑5–剑21 真题在线刷</strong>、精听解析（全阶段）</td>
+<td style="text-align:left">正版刷题免费 <em>(部分会员付费)</em></td>
+<td style="text-align:left">晚间主力电脑刷题平台，省去自己找音频、对答案的时间。</td>
+<td style="text-align:left"><a class="ext-link" href="https://ielts.koolearn.com" target="_blank" rel="noopener noreferrer">新东方雅思Pro<span class="ext-icon" aria-hidden="true">↗</span></a></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>考满分 / 小站雅思</strong></td>
+<td style="text-align:left">剑雅在线分屏刷题、错题统计（备选）</td>
+<td style="text-align:left">基础刷题免费</td>
+<td style="text-align:left">若新东方雅思Pro 偶发卡顿，可无缝切换的电脑端免费备选平台。</td>
+<td style="text-align:left"><a class="ext-link" href="https://www.kmf.com/" target="_blank" rel="noopener noreferrer">考满分官网<span class="ext-icon" aria-hidden="true">↗</span></a> <br> <a class="ext-link" href="https://www.zhan.com/" target="_blank" rel="noopener noreferrer">小站雅思官网<span class="ext-icon" aria-hidden="true">↗</span></a></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>每日英语听力（欧路）</strong></td>
+<td style="text-align:left"><strong>剑雅真题单句精听</strong>、AB 复读、调速、6 Minute English（全阶段）</td>
+<td style="text-align:left">基础精听免费 <em>(部分外刊VIP)</em></td>
+<td style="text-align:left">通勤磨耳朵 + 晚间 0.9x–1.1x 单句循环精听主力，手机+网页全端可用。</td>
+<td style="text-align:left"><a class="ext-link" href="https://www.eudic.net/v4/en/app/ting" target="_blank" rel="noopener noreferrer">客户端官方下载页<span class="ext-icon" aria-hidden="true">↗</span></a> <br> <a class="ext-link" href="https://ting.eudic.net/" target="_blank" rel="noopener noreferrer">网页版在线精听大厅<span class="ext-icon" aria-hidden="true">↗</span></a></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>墨墨 / 不背 / 扇贝单词</strong></td>
+<td style="text-align:left">抗遗忘碎片背词（全阶段，<strong>三选一即可</strong>）</td>
+<td style="text-align:left">墨墨约600词免费后扩容付费；不背/扇贝基础免费</td>
+<td style="text-align:left">切忌同时装 3 个！选 1 个固定在早通勤刷完，加班日调“0新词只复习”。</td>
+<td style="text-align:left"><a class="ext-link" href="https://www.maimemo.com/" target="_blank" rel="noopener noreferrer">墨墨背单词<span class="ext-icon" aria-hidden="true">↗</span></a> <br> <a class="ext-link" href="https://bbdc.cn/" target="_blank" rel="noopener noreferrer">不背单词<span class="ext-icon" aria-hidden="true">↗</span></a> <br> <a class="ext-link" href="https://www.shanbay.com" target="_blank" rel="noopener noreferrer">扇贝单词<span class="ext-icon" aria-hidden="true">↗</span></a></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Anki（桌面 + 网页同步）</strong></td>
+<td style="text-align:left">自建“同义替换 / 易错拼写”专属闪卡（Phase 1–3）</td>
+<td style="text-align:left">Win/Android/Web 免费 <em>(iOS买断付费)</em></td>
+<td style="text-align:left"><strong>听读冲 7.0 秘密武器！</strong> 把每篇阅读错题的同义替换做成卡片，午休只刷自己的错题。</td>
+<td style="text-align:left"><a class="ext-link" href="https://apps.ankiweb.net/" target="_blank" rel="noopener noreferrer">Anki 桌面端<span class="ext-icon" aria-hidden="true">↗</span></a> <br> <a class="ext-link" href="https://ankiweb.net/" target="_blank" rel="noopener noreferrer">AnkiWeb 同步端<span class="ext-icon" aria-hidden="true">↗</span></a></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>NewBeeWriting / Essay.Art</strong></td>
+<td style="text-align:left">20 秒 AI 写作纠错与四项估分（Phase 2–3）</td>
+<td style="text-align:left">每日有免费额度；月卡 29–79元</td>
+<td style="text-align:left">写完作文当晚立刻查拼写、单复数、时态与主谓一致，绝不隔夜。</td>
+<td style="text-align:left"><a class="ext-link" href="https://newbeewriting.com" target="_blank" rel="noopener noreferrer">NewBeeWriting<span class="ext-icon" aria-hidden="true">↗</span></a> <br> <a class="ext-link" href="https://www.essay.art/" target="_blank" rel="noopener noreferrer">Essay.Art<span class="ext-icon" aria-hidden="true">↗</span></a></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Preply / Cambly</strong></td>
+<td style="text-align:left">1对1 外教全真口语模考（Phase 3）</td>
+<td style="text-align:left">纯付费 <em>(Preply 约 15–30 美元/50m；Cambly 约 9–18.75 美元/30m)</em></td>
+<td style="text-align:left">考前 3–4 周约 2–3 次模考治紧张卡壳。<em>(注：海外平台，国内多可直连但偶有波动，建议连稳定 Wi-Fi；Preply 支持支付宝/外币卡/PayPal)</em></td>
+<td style="text-align:left"><a class="ext-link" href="https://preply.com" target="_blank" rel="noopener noreferrer">Preply 官网<span class="ext-icon" aria-hidden="true">↗</span></a> <br> <a class="ext-link" href="https://www.cambly.com" target="_blank" rel="noopener noreferrer">Cambly 官网<span class="ext-icon" aria-hidden="true">↗</span></a></td>
+</tr>
+</tbody></table></div></div>
+</section>
+<section class="doc-card">
+<h2 id="sec-6" class="sec-h2">六、 2026.9 后大陆全机考实操与最后 10% 提分细节</h2>
+<p>自 2026年9月1日起，中国大陆常规雅思考试已 100% 改为机考。很多考生实力够 6.5，却因为<strong>沿用纸笔习惯</strong>在考场白白丢掉 0.5–1.0 分。请务必在 Phase 2–3 把以下机考动作练成肌肉记忆：</p>
+<h3 id="sub-19" class="sec-h3">1. 听力机考：没有 10 分钟誊写时间！（只给 2 分钟检查）</h3>
+<ul>
+<li><strong>最大陷阱</strong>：纸笔时代听完后有 10 分钟慢慢把草稿纸答案抄到答题卡；<strong>机考听完只给 2 分钟检查答案！</strong>
+</li>
+<li><strong>必练动作</strong>：
+<ul>
+<li><strong>绝不在草稿纸上写答案再往电脑抄</strong>（2 分钟根本抄不完 40 题！），必须从第一天起练习<strong>“边听边直接在电脑输入框敲词”</strong>。
+</li>
+<li><strong>用 <code>Tab</code> 键切框</strong>：填完一空直接按键盘 <code>Tab</code> 跳到下一空，比拿鼠标一个个点快 3 倍，防跟丢节奏。
+</li>
+<li><strong>2 分钟黄金检查清单</strong>（按顺序查）：① <strong>字数限制</strong>（<em>ONE WORD AND/OR A NUMBER</em> 有没有多写词）；② <strong>单复数 <code>-s/-es</code> 与大小写</strong>（人名、地名、星期、月份首字母大写；实在拿不准时，雅思听力全大写也是官方允许的）；③ <strong>拼写硬伤</strong>（如 <code>February</code>、<code>accommodation</code>、<code>environment</code>、<code>government</code>）。
+</li>
+</ul>
+</li>
+</ul>
+<h3 id="sub-20" class="sec-h3">2. 阅读机考：吃透“左右分屏 + 右键高亮 + 复制粘贴”红利</h3>
+<ul>
+<li><strong>机考天然优势</strong>：左边固定文章、右边固定题目，彻底告别纸笔时代翻来翻去找不到段落的痛苦！
+</li>
+<li><strong>必练动作</strong>：
+<ul>
+<li><strong>右键 <code>Highlight</code> 高亮定位法</strong>：先读右边题目，在题干关键词上标高亮；去左边扫读定位到同义替换句，立刻也标上高亮，<strong>做完一题绝不迷路</strong>。
+</li>
+<li><strong>填空题防拼写零失误</strong>：在机考界面做原文词填空题时，优先使用快捷键 <code>Ctrl+C</code> / <code>Ctrl+V</code> 直接从左侧原文复制答案词到右侧答题框（若个别模拟软件禁粘贴则核对字母逐个敲入），<strong>杜绝手敲抄错字母的冤枉分</strong>，粘贴后务必检查前后是否多带了标点或超出字数限制。
+</li>
+<li><strong>拖拽匹配题</strong>：考前务必在 <a class="ext-link" href="https://www.chinaielts.org/prepare/ielts-practice-tests" target="_blank" rel="noopener noreferrer">官方在线模拟试题<span class="ext-icon" aria-hidden="true">↗</span></a> 练熟 <em>Heading</em> 标题拖入段落框的操作，避免误拖覆盖。
+</li>
+</ul>
+</li>
+</ul>
+<h3 id="sub-21" class="sec-h3">3. 写作机考：关闭自动纠错练盲打 + 吃透字数统计红利</h3>
+<ul>
+<li><strong>速度底线</strong>：机考写 150 词小作文 + 250 词大作文共 400+ 词，建议平时练到 <strong>25–30 词/分钟</strong>（打完 420 词仅需 14–17 分钟，剩余 40 多分钟全用来审题、构思和改错，比手写轻松得多！）。
+</li>
+<li><strong>必练动作</strong>：
+<ul>
+<li><strong>平时练习必须关闭自动纠错</strong>：机考系统<strong>没有</strong> Word 的红色波浪线拼写提示和自动首字母大写！从 Phase 2 起，务必在<strong>纯记事本</strong>或机考软件里练习写作，强迫自己暴露拼写弱点。
+</li>
+<li><strong>先敲“四段式骨架”，再往里填肉</strong>：利用电脑可任意插入修改的优势，先用 3 分钟把大作文 4 段首句和主题句敲出来，确保绝对不跑题，再往段落中间补解释和例子。
+</li>
+<li><strong>紧盯右下角 <code>Word Count</code>（实时字数统计）</strong>：小作文稳写 <strong>170–190 词</strong>，大作文稳写 <strong>270–300 词</strong>（千万别卡着 150/250 词擦边，也别贪多写 400 词增加语法出错率）。
+</li>
+<li><strong>最后 5 分钟“4.0 专杀语法自查清单”</strong>：① 所有第三人称单数动词加 <code>-s</code> 了吗？② 过去时间/动态图年份用对过去时了吗？③ 句子里是不是把两个完整句子只用逗号连在一起（逗号粘连大忌）？④ 可数名词单数前面加 <code>a/an/the</code> 或变复数了吗？
+</li>
+</ul>
+</li>
+</ul>
+<h3 id="sub-22" class="sec-h3">4. 口语视频通话（Video-call Speaking）：把紧张感降到最低</h3>
+<ul>
+<li>中国大陆机考考点目前普遍采用 <strong>高清晰度真人考官实时视频通话考试</strong>（在独立隔音单间内戴头戴式降噪耳机与考官连线）：
+<ul>
+<li><strong>试音别客气</strong>：考前工作人员调试音量时，如果声音偏小或有回音<strong>立刻举手要求调大</strong>；如果听不清考官某个词，完全可以用礼貌合规话术请求重述：<em>&quot;Sorry, could you please say that again?&quot;</em> 或 <em>&quot;Do you mean...?&quot;</em>（Part 1 和 Part 3 礼貌确认不扣分，远好过听错跑题）。
+</li>
+<li><strong>眼神与语态</strong>：说话时自然看向屏幕里的考官眼睛（或摄像头附近），保持适度微笑和点头，<strong>切忌全程低头盯桌面</strong>。
+</li>
+<li><strong>Part 2 桌面草稿纸 1 分钟极速记法</strong>：发下题卡后别写完整句子！在草稿纸上只写 <strong>4 个核心词（Who/What + 3 个具体细节词 + 1 个感受词）</strong>，讲的时候瞄一眼关键词接着往下说，自然流畅度瞬间拉满。
+</li>
+</ul>
+</li>
+</ul>
+<h3 id="sub-23" class="sec-h3">5. 考前 48 小时检查清单 &amp; 考后 3–5 天应急预案</h3>
+<ul>
+<li><strong>考前 48 小时</strong>：核对准考证考场地址与入场截止时间（通常提前 30–45 分钟到场录指纹照相）→ 检查<strong>报名所用身份证件原件</strong>（在有效期内）→ 带一件容易穿脱的外套（机考机房空调有时极冷，冻僵手指会严重影响打字速度）。
+</li>
+<li><strong>考后 3–5 天出分行动线</strong>：
+<ul>
+<li>🎯 <strong>总分 ≥ 6.5 且小分达标</strong>：圆满上岸！
+</li>
+<li>🔄 <strong>总分 6.0 或仅差 1 科 0.5 分（如 L6.5 R6.5 W5.5 S6.0）</strong>：先核实目标院校/机构接受 <a class="ext-link" href="https://www.chinaielts.org/book-ielts/one-skill-retake" target="_blank" rel="noopener noreferrer">单科重考（OSR）<span class="ext-icon" aria-hidden="true">↗</span></a>，立即在 <strong>60 天内</strong> 花 1400 元报名单科重考，把全部 3–4 周下班时间 100% 砸进这一科（例如只练写作或只刷听力冲 7.0），一举拼出 6.5！
+</li>
+<li>📈 <strong>多科未达标（如总分 5.5）</strong>：立刻保存成绩单分析四科短板，你已经用最低成本拿到了最真实的考场坐标，休整 3 天后带着这份错因清单再战 6–8 周即可突破。
+</li>
+</ul>
+</li>
+</ul>
+<blockquote class="callout callout-info"><strong>写在最后</strong>：在职备考雅思是一场与疲劳和碎片时间对抗的持久战。你不需要每天都像全职学生一样完美打卡 4 小时——<strong>只要在正常日子守住 🟢 1.5 小时、加班日子守住 🟡 20 分钟、断更后绝不补账而是无痛重启</strong>，在 2027 年春暖花开的 3 月下旬，你一定能看到一个远比现在强大的自己。祝你一战上岸！</blockquote>
+</section>
+    </main>
+  </div>
+
+  <button id="backTopBtn" type="button" title="回到顶部" aria-label="回到顶部">↑</button>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const body = document.body;
+      const tocToggleBtn = document.getElementById('tocToggleBtn');
+      const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const fontDecBtn = document.getElementById('fontDecBtn');
+      const fontIncBtn = document.getElementById('fontIncBtn');
+      const printBtn = document.getElementById('printBtn');
+      const backTopBtn = document.getElementById('backTopBtn');
+      const progressBar = document.getElementById('progressBar');
+      const readPct = document.getElementById('readPct');
+      const tocLinks = Array.from(document.querySelectorAll('.toc-link'));
+      const mainContent = document.getElementById('mainContent');
+
+      // 1. Theme Persistence
+      const savedTheme = localStorage.getItem('ielts_doc_theme');
+      if (savedTheme === 'dark' || savedTheme === 'light') {
+        root.setAttribute('data-theme', savedTheme);
+      }
+      themeToggleBtn.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem('ielts_doc_theme', next);
+      });
+
+      // 2. Font Size Control
+      let fontSize = parseInt(localStorage.getItem('ielts_doc_fontsize') || '16', 10);
+      fontSize = Math.min(22, Math.max(13, fontSize));
+      root.style.setProperty('--base-font', fontSize + 'px');
+
+      fontDecBtn.addEventListener('click', () => {
+        fontSize = Math.max(13, fontSize - 1);
+        root.style.setProperty('--base-font', fontSize + 'px');
+        localStorage.setItem('ielts_doc_fontsize', String(fontSize));
+      });
+      fontIncBtn.addEventListener('click', () => {
+        fontSize = Math.min(22, fontSize + 1);
+        root.style.setProperty('--base-font', fontSize + 'px');
+        localStorage.setItem('ielts_doc_fontsize', String(fontSize));
+      });
+
+      // 3. Sidebar / Mobile Drawer Toggle
+      function closeDrawer() {
+        body.classList.remove('drawer-open');
+      }
+      tocToggleBtn.addEventListener('click', () => {
+        if (window.innerWidth < 1024) {
+          body.classList.toggle('drawer-open');
+        } else {
+          body.classList.toggle('sidebar-collapsed');
+        }
+      });
+      sidebarBackdrop.addEventListener('click', closeDrawer);
+      tocLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+          if (window.innerWidth < 1024) closeDrawer();
+        });
+      });
+
+      // 4. Print / Export PDF
+      printBtn.addEventListener('click', () => window.print());
+
+      // 5. Scroll Progress & ScrollSpy
+      const headings = tocLinks
+        .map((a) => document.getElementById(a.getAttribute('data-target')))
+        .filter(Boolean);
+
+      function onScroll() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, Math.round((scrollTop / docHeight) * 100))) : 0;
+        progressBar.style.width = pct + '%';
+        if (readPct) readPct.textContent = pct + '%';
+
+        if (scrollTop > 360) {
+          backTopBtn.classList.add('show');
+        } else {
+          backTopBtn.classList.remove('show');
+        }
+
+        let activeId = headings.length ? headings[0].id : '';
+        const offset = 110;
+        for (let i = 0; i < headings.length; i++) {
+          const rect = headings[i].getBoundingClientRect();
+          if (rect.top <= offset) {
+            activeId = headings[i].id;
+          } else {
+            break;
+          }
+        }
+        tocLinks.forEach((a) => {
+          a.classList.toggle('active', a.getAttribute('data-target') === activeId);
+        });
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      backTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // 6. Lightweight In-Page Search & Highlight
+      const searchInput = document.getElementById('searchInput');
+      const searchNav = document.getElementById('searchNav');
+      const searchCount = document.getElementById('searchCount');
+      const searchPrev = document.getElementById('searchPrev');
+      const searchNext = document.getElementById('searchNext');
+      let marks = [];
+      let currentIdx = -1;
+
+      function clearHighlights() {
+        const existing = mainContent.querySelectorAll('mark.search-hl');
+        existing.forEach((m) => {
+          const parent = m.parentNode;
+          parent.replaceChild(document.createTextNode(m.textContent), m);
+          parent.normalize();
+        });
+        marks = [];
+        currentIdx = -1;
+      }
+
+      function highlightText(query) {
+        clearHighlights();
+        if (!query || query.length < 1) {
+          searchNav.style.display = 'none';
+          return;
+        }
+        const lowerQ = query.toLowerCase();
+        const walker = document.createTreeWalker(mainContent, NodeFilter.SHOW_TEXT, {
+          acceptNode: function (node) {
+            if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+            const tag = node.parentNode && node.parentNode.tagName;
+            if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'MARK') return NodeFilter.FILTER_REJECT;
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        const textNodes = [];
+        let n;
+        while ((n = walker.nextNode())) textNodes.push(n);
+
+        textNodes.forEach((node) => {
+          const val = node.nodeValue;
+          const lowerVal = val.toLowerCase();
+          let start = 0;
+          let idx = lowerVal.indexOf(lowerQ, start);
+          if (idx === -1) return;
+
+          const frag = document.createDocumentFragment();
+          while (idx !== -1) {
+            if (idx > start) frag.appendChild(document.createTextNode(val.slice(start, idx)));
+            const mark = document.createElement('mark');
+            mark.className = 'search-hl';
+            mark.textContent = val.slice(idx, idx + query.length);
+            frag.appendChild(mark);
+            marks.push(mark);
+            start = idx + query.length;
+            idx = lowerVal.indexOf(lowerQ, start);
+          }
+          if (start < val.length) frag.appendChild(document.createTextNode(val.slice(start)));
+          node.parentNode.replaceChild(frag, node);
+        });
+
+        searchNav.style.display = 'flex';
+        if (marks.length > 0) {
+          jumpToMark(0);
+        } else {
+          searchCount.textContent = '0/0';
+        }
+      }
+
+      function jumpToMark(idx) {
+        if (!marks.length) return;
+        if (currentIdx >= 0 && marks[currentIdx]) marks[currentIdx].classList.remove('current');
+        currentIdx = (idx + marks.length) % marks.length;
+        const target = marks[currentIdx];
+        target.classList.add('current');
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        searchCount.textContent = (currentIdx + 1) + '/' + marks.length;
+      }
+
+      let searchTimer = null;
+      searchInput.addEventListener('input', () => {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => highlightText(searchInput.value.trim()), 180);
+      });
+      searchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (marks.length) jumpToMark(currentIdx + (e.shiftKey ? -1 : 1));
+        }
+      });
+      searchPrev.addEventListener('click', () => jumpToMark(currentIdx - 1));
+      searchNext.addEventListener('click', () => jumpToMark(currentIdx + 1));
+    })();
+  </script>
+</body>
+</html>

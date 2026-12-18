@@ -1,0 +1,4291 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="雅思6.5冲刺">
+<meta name="theme-color" content="#1B5E4B">
+<title>雅思6.5专属冲刺作战手册与互动打卡（2026.12–2027.03）</title>
+<style>
+:root {
+  --bg: #F6F7F4;
+  --surface: #FFFFFF;
+  --surface-2: #F0F3EE;
+  --surface-3: #E7ECE5;
+  --border: #DFE5DC;
+  --text: #1B2420;
+  --text-2: #4A5952;
+  --text-muted: #6C7A73;
+  --primary: #1B5E4B;
+  --primary-hover: #14493A;
+  --primary-soft: #E5F3EE;
+  --primary-border: #B8DFD2;
+  --green: #15803D;
+  --green-bg: #DCFCE7;
+  --green-border: #86EFAC;
+  --yellow: #B45309;
+  --yellow-bg: #FEF3C7;
+  --yellow-border: #FCD34D;
+  --red: #B91C1C;
+  --red-bg: #FEE2E2;
+  --red-border: #FCA5A5;
+  --blue: #1D4ED8;
+  --blue-bg: #DBEAFE;
+  --blue-border: #93C5FD;
+  --cny: #B8292F;
+  --cny-bg: #FDF0F0;
+  --cny-border: #F5B8BA;
+  --shadow-sm: 0 1px 3px rgba(20, 35, 28, 0.05), 0 1px 2px rgba(20, 35, 28, 0.03);
+  --shadow-md: 0 6px 20px rgba(20, 35, 28, 0.07);
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 22px;
+  --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+[data-theme="dark"] {
+  --bg: #101513;
+  --surface: #181F1C;
+  --surface-2: #202925;
+  --surface-3: #28332E;
+  --border: #2E3B35;
+  --text: #ECF2EE;
+  --text-2: #C0CCC5;
+  --text-muted: #8B9B93;
+  --primary: #34D399;
+  --primary-hover: #10B981;
+  --primary-soft: rgba(52, 211, 153, 0.14);
+  --primary-border: rgba(52, 211, 153, 0.34);
+  --green: #4ADE80;
+  --green-bg: rgba(34, 197, 94, 0.16);
+  --green-border: rgba(74, 222, 128, 0.35);
+  --yellow: #FBBF24;
+  --yellow-bg: rgba(245, 158, 11, 0.16);
+  --yellow-border: rgba(251, 191, 36, 0.35);
+  --red: #F87171;
+  --red-bg: rgba(239, 68, 68, 0.16);
+  --red-border: rgba(248, 113, 113, 0.35);
+  --blue: #60A5FA;
+  --blue-bg: rgba(59, 130, 246, 0.16);
+  --blue-border: rgba(96, 165, 250, 0.35);
+  --cny: #FB7185;
+  --cny-bg: rgba(225, 29, 72, 0.14);
+  --cny-border: rgba(251, 113, 133, 0.35);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  font-size: 15px;
+  min-height: 100vh;
+  padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button, input, select, textarea { font-family: inherit; color: inherit; }
+
+/* iOS / Storage Banner */
+.ios-banner {
+  display: none;
+  background: var(--yellow-bg);
+  color: var(--yellow);
+  border-bottom: 1px solid var(--yellow-border);
+  padding: 10px 14px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.ios-banner.show { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.ios-banner button {
+  background: transparent;
+  border: 1px solid var(--yellow-border);
+  color: var(--yellow);
+  border-radius: 8px;
+  padding: 4px 10px;
+  min-height: 32px;
+  font-size: 12px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* Header */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--surface);
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.header-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.brand-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--primary), #2D8A6E);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 14px;
+  flex-shrink: 0;
+  letter-spacing: -0.5px;
+  box-shadow: 0 3px 10px rgba(27, 94, 75, 0.25);
+}
+[data-theme="dark"] .brand-badge { color: #0E1F18; }
+.brand-text { min-width: 0; }
+.brand-title {
+  font-size: 16px;
+  font-weight: 800;
+  margin: 0;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.brand-sub {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.icon-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+}
+.icon-btn:hover { background: var(--surface-2); border-color: var(--primary-border); }
+.icon-btn:active { transform: scale(0.97); }
+.icon-btn.accent {
+  background: var(--yellow-bg);
+  border-color: var(--yellow-border);
+  color: var(--yellow);
+}
+.btn-label-pc { display: none; }
+
+/* Header Cloud Sync & Quick Strip */
+.header-status-strip {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 14px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+.sync-capsule {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 30px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 56%;
+  transition: all 0.15s;
+}
+.sync-capsule:hover { border-color: var(--primary); color: var(--primary); }
+.sync-capsule.synced { background: var(--green-bg); border-color: var(--green-border); color: var(--green); }
+.sync-capsule.syncing { background: var(--blue-bg); border-color: var(--blue-border); color: var(--blue); }
+.sync-capsule.offline, .sync-capsule.error { background: var(--yellow-bg); border-color: var(--yellow-border); color: var(--yellow); }
+.strip-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.mini-action-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 30px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--primary-border);
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+.mini-action-pill:hover { background: var(--primary); color: #fff; text-decoration: none; }
+[data-theme="dark"] .mini-action-pill:hover { color: #0B1914; }
+
+/* AI Coach Diagnostic Card Banner */
+.ai-coach-banner {
+  background: linear-gradient(135deg, var(--primary-soft), var(--surface));
+  border: 1.5px solid var(--primary-border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: var(--shadow-sm);
+}
+.ai-coach-info { min-width: 0; }
+.ai-coach-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.ai-coach-sub {
+  margin: 3px 0 0;
+  font-size: 12.5px;
+  color: var(--text-2);
+  line-height: 1.5;
+}
+.ai-coach-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ai-preview-box {
+  width: 100%;
+  min-height: 260px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-2);
+  padding: 11px 12px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 1.6;
+  resize: vertical;
+  color: var(--text);
+}
+.token-link-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 13.5px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: all 0.15s;
+}
+.token-link-btn:hover { background: var(--primary); color: #fff; text-decoration: none; }
+[data-theme="dark"] .token-link-btn:hover { color: #0B1914; }
+
+/* Desktop Top Nav */
+.desktop-nav {
+  display: none;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 14px 10px;
+  gap: 8px;
+}
+.desktop-nav .nav-tab {
+  flex: 1;
+  min-height: 44px;
+  border: 1px solid transparent;
+  background: var(--surface-2);
+  color: var(--text-2);
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: all 0.16s;
+}
+.desktop-nav .nav-tab:hover { background: var(--surface-3); color: var(--text); }
+.desktop-nav .nav-tab.active {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(27, 94, 75, 0.22);
+}
+[data-theme="dark"] .desktop-nav .nav-tab.active { color: #0B1914; }
+
+/* Mobile Bottom Nav */
+.mobile-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  background: var(--surface);
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+}
+.mobile-nav .nav-tab {
+  min-height: 50px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 10px;
+  padding: 4px 2px;
+}
+.mobile-nav .nav-tab svg { width: 21px; height: 21px; }
+.mobile-nav .nav-tab.active {
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+
+/* Main Container */
+.main-wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 14px 12px 24px;
+}
+.tab-panel { display: none; animation: fadeIn 0.2s ease; }
+.tab-panel.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Cards & Grids */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 14px;
+}
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.card-title {
+  font-size: 16px;
+  font-weight: 800;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.card-sub { font-size: 12.5px; color: var(--text-muted); margin: 2px 0 0; }
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 13px 14px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+}
+.kpi-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+.kpi-value {
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+  color: var(--text);
+}
+.kpi-value small { font-size: 13px; font-weight: 600; color: var(--text-muted); margin-left: 2px; }
+.kpi-meta { font-size: 11.5px; color: var(--text-muted); line-height: 1.4; }
+.kpi-select {
+  width: 100%;
+  min-height: 36px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  padding: 4px 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+/* Progress Bars */
+.progress-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--primary), #34A87E);
+  transition: width 0.35s ease;
+}
+.progress-fill.cny { background: linear-gradient(90deg, #C83E3B, #EA580C); }
+
+/* Subject Allocation Bar */
+.subj-bars { display: flex; flex-direction: column; gap: 9px; }
+.subj-row { display: grid; grid-template-columns: 76px 1fr 94px; align-items: center; gap: 8px; font-size: 12.5px; }
+.subj-name { font-weight: 700; white-space: nowrap; }
+.subj-track {
+  position: relative;
+  height: 11px;
+  background: var(--surface-2);
+  border-radius: 999px;
+  overflow: visible;
+}
+.subj-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+.subj-target-mark {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  background: var(--text);
+  border-radius: 2px;
+  opacity: 0.55;
+}
+.subj-stat { text-align: right; font-variant-numeric: tabular-nums; font-size: 12px; color: var(--text-2); }
+
+/* Checkin Section */
+.two-col-pc { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.tier-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.tier-btn {
+  min-height: 62px;
+  border-radius: 13px;
+  border: 2px solid var(--border);
+  background: var(--surface-2);
+  padding: 8px 6px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  text-align: center;
+  transition: all 0.15s;
+}
+.tier-btn strong { font-size: 13.5px; line-height: 1.2; }
+.tier-btn span { font-size: 11px; color: var(--text-muted); }
+.tier-btn.selected-green { border-color: var(--green); background: var(--green-bg); color: var(--green); }
+.tier-btn.selected-yellow { border-color: var(--yellow); background: var(--yellow-bg); color: var(--yellow); }
+.tier-btn.selected-red { border-color: var(--red); background: var(--red-bg); color: var(--red); }
+
+.hours-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.stepper button {
+  min-width: 44px;
+  min-height: 44px;
+  border: none;
+  background: transparent;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.stepper button:hover { background: var(--surface-3); }
+.stepper input {
+  width: 68px;
+  min-height: 44px;
+  border: none;
+  background: var(--surface);
+  text-align: center;
+  font-size: 16px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+.chip {
+  min-height: 38px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.14s;
+}
+.chip:hover { border-color: var(--primary-border); }
+.chip.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+[data-theme="dark"] .chip.active { color: #0B1914; }
+.subj-chip { min-height: 44px; padding: 8px 13px; border-radius: 11px; }
+
+.input-text, .textarea-box {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-2);
+  padding: 10px 12px;
+  font-size: 14px;
+  min-height: 44px;
+}
+.textarea-box { min-height: 92px; resize: vertical; font-family: var(--mono); font-size: 12.5px; }
+.input-text:focus, .textarea-box:focus, .kpi-select:focus {
+  outline: 2px solid var(--primary-border);
+  border-color: var(--primary);
+}
+
+.btn {
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.15s;
+}
+.btn:hover { background: var(--surface-3); }
+.btn:active { transform: scale(0.98); }
+.btn-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+.btn-primary:hover { background: var(--primary-hover); }
+[data-theme="dark"] .btn-primary { color: #0B1914; }
+.btn-danger {
+  background: var(--red-bg);
+  border-color: var(--red-border);
+  color: var(--red);
+}
+.btn-sm { min-height: 36px; padding: 6px 11px; font-size: 12.5px; border-radius: 9px; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+/* 99-Day Heatmap Calendar */
+.cal-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+.legend-item { display: inline-flex; align-items: center; gap: 5px; }
+.legend-dot { width: 12px; height: 12px; border-radius: 4px; display: inline-block; border: 1px solid var(--border); }
+.months-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+.month-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 11px;
+}
+.month-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  margin: 0 0 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.month-title span { font-size: 11.5px; font-weight: 600; color: var(--text-muted); }
+.cal-weekdays, .cal-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+.cal-weekdays div {
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 700;
+  padding-bottom: 4px;
+}
+.cal-cell {
+  min-height: 46px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 3px 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  position: relative;
+  font-size: 11px;
+  transition: transform 0.1s, border-color 0.15s;
+}
+.cal-cell:hover { transform: translateY(-1px); border-color: var(--primary); }
+.cal-cell.empty { background: transparent; border-color: transparent; cursor: default; pointer-events: none; }
+.cal-cell.out-range { opacity: 0.35; cursor: default; pointer-events: none; background: transparent; }
+.cal-cell.st-green { background: var(--green-bg); border-color: var(--green-border); color: var(--green); }
+.cal-cell.st-yellow { background: var(--yellow-bg); border-color: var(--yellow-border); color: var(--yellow); }
+.cal-cell.st-red { background: var(--red-bg); border-color: var(--red-border); color: var(--red); }
+.cal-cell.is-cny:not(.st-green):not(.st-yellow):not(.st-red) { background: var(--cny-bg); border-color: var(--cny-border); }
+.cal-cell.is-mock { box-shadow: inset 0 0 0 2px var(--blue); }
+.cal-cell.is-exam { box-shadow: inset 0 0 0 2px var(--primary); }
+.cal-cell.is-selected { outline: 2.5px solid var(--primary); outline-offset: 1px; z-index: 2; }
+.cal-num { font-weight: 800; font-size: 12px; line-height: 1.1; }
+.cal-tag {
+  font-size: 9.5px;
+  line-height: 1.05;
+  white-space: nowrap;
+  overflow: hidden;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  font-weight: 700;
+}
+.cal-tag.cny { color: var(--cny); }
+.cal-tag.mock { color: var(--blue); }
+.cal-tag.work { color: var(--text-muted); }
+.cal-hrs { font-size: 9.5px; font-weight: 700; opacity: 0.9; }
+
+/* Checklists & Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin: 10px 0;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  min-width: 580px;
+}
+th, td {
+  padding: 10px 11px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: var(--surface-2);
+  font-weight: 800;
+  color: var(--text);
+  white-space: nowrap;
+}
+tr:last-child td { border-bottom: none; }
+tbody tr:nth-child(even) { background: color-mix(in srgb, var(--surface-2) 45%, transparent); }
+
+.check-day-card {
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--surface-2);
+  padding: 12px;
+  margin-bottom: 10px;
+}
+.check-day-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.day-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 800;
+  font-size: 14px;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.pill.cny { background: var(--cny-bg); color: var(--cny); }
+.pill.blue { background: var(--blue-bg); color: var(--blue); }
+.pill.yellow { background: var(--yellow-bg); color: var(--yellow); }
+.pill.red { background: var(--red-bg); color: var(--red); }
+
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 10px;
+  min-height: 44px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  margin-bottom: 7px;
+  cursor: pointer;
+  transition: background 0.14s, opacity 0.14s;
+}
+.check-item:last-child { margin-bottom: 0; }
+.check-item input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: var(--primary);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.check-item.done {
+  background: color-mix(in srgb, var(--green-bg) 45%, var(--surface));
+  border-color: var(--green-border);
+}
+.check-item.done .check-text {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+.check-text { font-size: 13.5px; line-height: 1.55; flex: 1; }
+.check-text a { font-weight: 700; text-decoration: underline; }
+
+/* Score Calculator */
+.calc-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+.score-control {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 12px;
+}
+.score-control-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+  font-weight: 700;
+  font-size: 13.5px;
+}
+.score-val-badge {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+.range-slider {
+  width: 100%;
+  height: 30px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+.calc-result-box {
+  background: linear-gradient(135deg, var(--primary-soft), var(--surface-2));
+  border: 1.5px solid var(--primary-border);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.big-band-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.big-band {
+  font-size: 46px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--primary);
+  letter-spacing: -1px;
+}
+.verdict-box {
+  border-radius: 12px;
+  padding: 12px 13px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.verdict-box.go-fast { background: var(--green-bg); border-color: var(--green-border); color: var(--text); }
+.verdict-box.go-main { background: var(--blue-bg); border-color: var(--blue-border); color: var(--text); }
+.verdict-box.go-hold { background: var(--yellow-bg); border-color: var(--yellow-border); color: var(--text); }
+
+/* Manual Reading (Tab 3) */
+.anchor-bar {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 6px;
+  margin-bottom: 12px;
+}
+.anchor-bar::-webkit-scrollbar { height: 4px; }
+.anchor-pill {
+  white-space: nowrap;
+  min-height: 38px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-2);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+.anchor-pill:hover { border-color: var(--primary); color: var(--primary); }
+
+details.manual-sec {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 13px;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+details.manual-sec > summary {
+  list-style: none;
+  padding: 15px 16px;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--surface);
+  min-height: 52px;
+}
+details.manual-sec > summary::-webkit-details-marker { display: none; }
+details.manual-sec > summary::after {
+  content: "▾";
+  font-size: 16px;
+  color: var(--text-muted);
+  transition: transform 0.2s;
+}
+details.manual-sec:not([open]) > summary::after { transform: rotate(-90deg); }
+.manual-body {
+  padding: 4px 16px 18px;
+  border-top: 1px solid var(--border);
+}
+.manual-body h3 { font-size: 15px; margin: 18px 0 8px; color: var(--primary); }
+.manual-body h4 { font-size: 14px; margin: 14px 0 6px; }
+.manual-body p { margin: 7px 0; }
+.manual-body ul, .manual-body ol { margin: 6px 0 10px; padding-left: 20px; }
+.manual-body li { margin-bottom: 6px; }
+.callout {
+  border-left: 4px solid var(--primary);
+  background: var(--primary-soft);
+  padding: 11px 13px;
+  border-radius: 0 11px 11px 0;
+  margin: 10px 0;
+  font-size: 13.5px;
+}
+.callout.warn { border-left-color: var(--yellow); background: var(--yellow-bg); }
+.callout.danger { border-left-color: var(--red); background: var(--red-bg); }
+
+/* Resources & Purchase (Tab 4) */
+.res-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+.res-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 13px;
+  transition: border-color 0.15s, transform 0.12s;
+}
+.res-card:hover { border-color: var(--primary); transform: translateY(-1px); }
+.res-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.res-name { font-weight: 800; font-size: 14.5px; color: var(--text); margin: 0; }
+.res-desc { font-size: 12.5px; color: var(--text-2); margin: 0; line-height: 1.5; }
+.res-link-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 40px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--primary-border);
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.res-link-btn:hover { background: var(--primary); color: #fff; text-decoration: none; }
+[data-theme="dark"] .res-link-btn:hover { color: #0B1914; }
+
+.buy-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  margin-bottom: 9px;
+}
+.buy-row.bought { background: color-mix(in srgb, var(--green-bg) 45%, var(--surface)); border-color: var(--green-border); }
+.buy-cost-input {
+  width: 82px;
+  min-height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 4px 8px;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: right;
+}
+
+/* Modal & Toast */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(12, 18, 15, 0.56);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+.modal-backdrop.open { display: flex; }
+.modal-sheet {
+  width: 100%;
+  max-width: 560px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: var(--shadow-md);
+}
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%) translateY(18px);
+  background: #1B2420;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 600;
+  z-index: 99;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  max-width: 90vw;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+}
+[data-theme="dark"] .toast { background: #ECF2EE; color: #101513; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* Step cards */
+.step-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 13px;
+  margin-bottom: 9px;
+}
+.step-card strong { color: var(--primary); display: block; margin-bottom: 4px; }
+
+/* PC Breakpoint */
+@media (min-width: 860px) {
+  body { padding-bottom: 36px; }
+  .mobile-nav { display: none; }
+  .desktop-nav { display: flex; }
+  .btn-label-pc { display: inline; }
+  .main-wrap { padding: 20px 18px 40px; }
+  .kpi-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .two-col-pc { grid-template-columns: 1.08fr 0.92fr; align-items: start; }
+  .months-grid { grid-template-columns: repeat(2, 1fr); }
+  .calc-grid { grid-template-columns: 1.15fr 0.85fr; align-items: start; }
+  .res-grid { grid-template-columns: repeat(2, 1fr); }
+  .ai-coach-banner { flex-direction: row; align-items: center; justify-content: space-between; }
+  .ai-coach-actions { flex-shrink: 0; }
+  .toast { bottom: 26px; }
+}
+@media (min-width: 1060px) {
+  .res-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Print Styles */
+@media print {
+  .app-header, .mobile-nav, .desktop-nav, .ios-banner, .modal-backdrop, .toast, .no-print { display: none !important; }
+  body { background: #fff !important; color: #111 !important; padding: 0 !important; font-size: 12pt; }
+  .tab-panel { display: block !important; page-break-after: always; }
+  .tab-panel#tab-sync { display: none !important; }
+  .card, details.manual-sec { box-shadow: none !important; border: 1px solid #ccc !important; break-inside: avoid; }
+  .table-wrap { overflow: visible !important; border: none !important; }
+  table { min-width: 0 !important; font-size: 10pt !important; }
+  a { color: #000 !important; text-decoration: underline !important; }
+}
+</style>
+</head>
+<body>
+
+<div id="iosBanner" class="ios-banner no-print">
+  <div>
+    <strong>📱 iPhone 14 本地打开提示：</strong>苹果“文件/微信”直接预览本地 HTML 时会禁用脚本或无法长期保存打卡。点右侧查看<strong>GitHub Pages 3 分钟免费变独立 App 指南</strong>，Safari 添加到主屏幕即可丝滑打卡 + 自动云同步！
+  </div>
+  <div style="display:flex;gap:6px;flex-shrink:0;">
+    <button type="button" onclick="switchTab('sync');dismissIosBanner();">看指南</button>
+    <button type="button" onclick="dismissIosBanner()">关闭</button>
+  </div>
+</div>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-badge">6.5</div>
+      <div class="brand-text">
+        <h1 class="brand-title">雅思 6.5 专属冲刺作战台</h1>
+        <p class="brand-sub">考研二69分唤醒 · 无小分要求 · 2026.12–2027.03 · 春节9天31.5h闭关</p>
+      </div>
+    </div>
+    <div class="header-actions no-print">
+      <button type="button" class="icon-btn accent" onclick="openRestartModal()" title="断更 3-7 天无痛重启 SOP">
+        <span>🔁</span><span class="btn-label-pc">断更重启</span>
+      </button>
+      <button type="button" class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="切换浅色/深色护眼模式" aria-label="切换深色模式">
+        <span id="themeIcon">🌙</span><span class="btn-label-pc" id="themeLabel">护眼暗色</span>
+      </button>
+      <button type="button" class="icon-btn" onclick="window.print()" title="打印或导出 PDF" aria-label="导出PDF">
+        <span>🖨️</span><span class="btn-label-pc">导出PDF</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="header-status-strip no-print">
+    <button type="button" id="headerSyncCapsule" class="sync-capsule" onclick="switchTab('sync')" title="点击打开云同步中心">☁️ 未连云</button>
+    <div class="strip-right">
+      <button type="button" class="mini-action-pill" onclick="openAiReportModal()" title="预览并复制 AI 复盘诊断卡">🤖 AI复盘卡</button>
+      <a class="mini-action-pill research-link" href="./research.html" target="_blank" rel="noopener" title="打开通用完整调研与资源归档版（44条外链）">📘 调研归档 ↗</a>
+    </div>
+  </div>
+
+  <nav class="desktop-nav no-print" aria-label="主导航">
+    <button type="button" class="nav-tab active" data-tab="dashboard" onclick="switchTab('dashboard')">📊 打卡与进度看板</button>
+    <button type="button" class="nav-tab" data-tab="checklists" onclick="switchTab('checklists')">✅ 清单与算分器</button>
+    <button type="button" class="nav-tab" data-tab="manual" onclick="switchTab('manual')">📖 专属作战手册</button>
+    <button type="button" class="nav-tab" data-tab="resources" onclick="switchTab('resources')">🔗 资源与采购清单</button>
+    <button type="button" class="nav-tab" data-tab="sync" onclick="switchTab('sync')">☁️ 手机电脑同步</button>
+  </nav>
+</header>
+
+<main class="main-wrap">
+
+  <!-- ==================== TAB 1: 打卡与进度看板 ==================== -->
+  <section id="tab-dashboard" class="tab-panel active">
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label"><span>🎯 距离目标考期</span><span id="kpiPhaseBadge" class="pill">Phase 0</span></div>
+        <div class="kpi-value" id="kpiCountdown">--<small>天</small></div>
+        <select id="examTargetSelect" class="kpi-select" onchange="onExamTargetChange(this.value)" aria-label="选择目标考期">
+          <option value="2027-03-27">2027-03-27 (主推② · 172h)</option>
+          <option value="2027-03-20">2027-03-20 (主推① · 160h)</option>
+          <option value="2027-03-06">2027-03-06 (抢跑备选 · 138h)</option>
+          <option value="2027-02-28">2027-02-28 (2月底紧绷 · 129h)</option>
+        </select>
+        <div class="kpi-meta" id="kpiMockMeta">距 2/20 生死模考：-- 天</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label"><span>⏱️ 有效累计学时</span><span id="kpiPctText" class="pill">0%</span></div>
+        <div class="kpi-value" id="kpiTotalHours">0.0<small>/ 172h</small></div>
+        <div class="progress-track"><div class="progress-fill" id="kpiHoursBar" style="width:0%"></div></div>
+        <div class="kpi-meta" id="kpiHoursMeta">唤醒需求 130–170h · 稳步攒学时</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label"><span>🔥 连续不断链</span><span class="pill">🟢+🟡均算</span></div>
+        <div class="kpi-value" id="kpiStreak">0<small>天</small></div>
+        <div class="kpi-meta" id="kpiTierCounts">🟢 0天 · 🟡 0天 · 🔴 0天</div>
+        <div class="kpi-meta" id="kpiBestStreak">历史最长连胜：0 天</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label"><span>🧭 作战总进度</span><span id="kpiCnyPill" class="pill cny">春节 0/31.5h</span></div>
+        <div class="kpi-value" id="kpiW1Pct">0%<small>第1周</small></div>
+        <div class="kpi-meta" id="kpiOverallHint">40%听 · 25%读 · 20%写 · 15%口</div>
+        <div class="kpi-meta">底线：四科总和 ≥ 25.0 即直出 6.5</div>
+      </div>
+    </div>
+
+    <!-- 一键复制 AI 复盘诊断卡（专为 Gemini / Antigravity 打造） -->
+    <div class="ai-coach-banner no-print">
+      <div class="ai-coach-info">
+        <h2 class="ai-coach-title">🤖 一键生成 AI 复盘诊断卡 <span class="pill">Gemini / Antigravity 专属</span></h2>
+        <p class="ai-coach-sub">实时汇总学时配速、近 7 天打卡、四科偏科预警、清单进度与算分器拼图，粘贴给手机 Gemini App 或电脑 Antigravity 即得教练级下周纠偏建议！</p>
+      </div>
+      <div class="ai-coach-actions">
+        <button type="button" class="btn btn-primary" onclick="copyAiReport()">🤖 复制 AI 复盘诊断卡（发给 Gemini / Antigravity）</button>
+        <button type="button" class="btn" onclick="openAiReportModal()">👁️ 预览诊断文本</button>
+      </div>
+    </div>
+
+    <div class="two-col-pc">
+      <!-- 打卡表单卡 -->
+      <div class="card" id="checkinCard">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">📝 每日弹性打卡 <span id="editDateBadge" class="pill">今天</span></h2>
+            <p class="card-sub" id="editDateSub">下班前 10 秒按体力切档，选任意一档均算今日合规！</p>
+          </div>
+          <button type="button" class="btn btn-sm" id="btnBackToday" onclick="selectDate(getDefaultToday())">回到今日</button>
+        </div>
+
+        <div class="tier-grid">
+          <button type="button" class="tier-btn" id="tierGreen" onclick="pickTier('green')">
+            <strong>🟢 标准日</strong>
+            <span>默认 1.5h</span>
+          </button>
+          <button type="button" class="tier-btn" id="tierYellow" onclick="pickTier('yellow')">
+            <strong>🟡 加班保底</strong>
+            <span>0.35h (20m)</span>
+          </button>
+          <button type="button" class="tier-btn" id="tierRed" onclick="pickTier('red')">
+            <strong>🔴 停摆日</strong>
+            <span>0h 安心休息</span>
+          </button>
+        </div>
+
+        <div class="hours-row">
+          <span style="font-size:13px;font-weight:700;">实际学时：</span>
+          <div class="stepper">
+            <button type="button" onclick="stepHours(-0.25)" aria-label="减少0.25小时">−</button>
+            <input type="number" id="checkinHours" step="0.05" min="0" max="14" value="1.5" aria-label="学习小时数">
+            <button type="button" onclick="stepHours(0.25)" aria-label="增加0.25小时">+</button>
+          </div>
+          <span style="font-size:12.5px;color:var(--text-muted);">小时</span>
+        </div>
+
+        <div class="chip-row" aria-label="快捷时长">
+          <button type="button" class="chip" onclick="setQuickHours(0.35,'yellow')">⚡ 0.35h 加班保底</button>
+          <button type="button" class="chip" onclick="setQuickHours(1.5,'green')">💼 1.5h 工作日</button>
+          <button type="button" class="chip" onclick="setQuickHours(2.0,'green')">🏮 2.0h 除夕/初一</button>
+          <button type="button" class="chip" onclick="setQuickHours(3.0,'green')">☀️ 3.0h 周末/元旦</button>
+          <button type="button" class="chip" onclick="setQuickHours(4.0,'green')">🔥 4.0h 春节闭关</button>
+        </div>
+
+        <div style="font-size:13px;font-weight:700;margin-bottom:6px;">今日主攻科目（可多选，自动计入四科占比）：</div>
+        <div class="chip-row" id="subjChips">
+          <button type="button" class="chip subj-chip" data-subj="L" onclick="toggleSubject('L')">🎧 听力 (目标40%)</button>
+          <button type="button" class="chip subj-chip" data-subj="R" onclick="toggleSubject('R')">📖 阅读 (目标25%)</button>
+          <button type="button" class="chip subj-chip" data-subj="W" onclick="toggleSubject('W')">✍️ 写作 (目标20%)</button>
+          <button type="button" class="chip subj-chip" data-subj="S" onclick="toggleSubject('S')">🗣️ 口语 (目标15%)</button>
+        </div>
+
+        <div style="margin-bottom:4px;">
+          <input type="text" id="checkinNote" class="input-text" placeholder="一句话备忘（例：剑16 T1 P1盲打精听对17/20，复习538第1组）">
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" style="flex:1;" onclick="saveCheckin()">💾 保存打卡并更新日历</button>
+          <button type="button" class="btn" onclick="clearSelectedDate()">清除当天</button>
+        </div>
+      </div>
+
+      <!-- 四科精力配比实时监控 -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">⚖️ 四科精力配比监控</h2>
+            <p class="card-sub">竖线为专属目标配比（听40% · 读25% · 写20% · 口15%），多选科目按当日时长均分</p>
+          </div>
+          <button type="button" class="btn btn-sm" onclick="openRestartModal()">🔁 断更重启 SOP</button>
+        </div>
+        <div class="subj-bars" id="subjBars"></div>
+
+        <div class="callout" style="margin-top:14px;margin-bottom:0;">
+          <strong>今日贴士：</strong>
+          <span id="dailyStrategyTip">把 40% 火力压在听力短板，唤醒考研阅读核武器冲 7.0–7.5，加班日切 🟡 20 分钟只求不断链！</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 99天热力日历 -->
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">🗓️ 99 天冲刺热力日历（2026-12-18 → 2027-03-27）</h2>
+          <p class="card-sub">点击任意一天即可补录或修改打卡！已精准标注元旦、春节 9 天、调休上班日与 2/20 生死模考日</p>
+        </div>
+      </div>
+      <div class="cal-legend">
+        <span class="legend-item"><i class="legend-dot" style="background:var(--green-bg);border-color:var(--green-border)"></i> 🟢 标准日</span>
+        <span class="legend-item"><i class="legend-dot" style="background:var(--yellow-bg);border-color:var(--yellow-border)"></i> 🟡 加班保底</span>
+        <span class="legend-item"><i class="legend-dot" style="background:var(--red-bg);border-color:var(--red-border)"></i> 🔴 停摆日</span>
+        <span class="legend-item"><i class="legend-dot" style="background:var(--cny-bg);border-color:var(--cny-border)"></i> 🏮 春节闭关</span>
+        <span class="legend-item"><i class="legend-dot" style="box-shadow:inset 0 0 0 2px var(--blue)"></i> ⚡ 2/20生死模考</span>
+        <span class="legend-item"><i class="legend-dot" style="box-shadow:inset 0 0 0 2px var(--primary)"></i> 🎯 目标考期</span>
+      </div>
+      <div class="months-grid" id="heatmapGrid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: 清单与算分器 ==================== -->
+  <section id="tab-checklists" class="tab-panel">
+    <!-- 算分器与2/20生死模考判定器 -->
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">🧮 雅思 6.5 无小分算分器 &amp; 2/20 生死模考判定器</h2>
+          <p class="card-sub">严格按官方 .25 进 .5 / .75 进 1 规则计算；四科总和 ≥ 25.0 即直出 6.5</p>
+        </div>
+        <div class="chip-row" style="margin:0;">
+          <button type="button" class="chip active" id="calcModeBand" onclick="setCalcMode('band')">按分数拖动</button>
+          <button type="button" class="chip" id="calcModeRaw" onclick="setCalcMode('raw')">按听/读40题对题数</button>
+        </div>
+      </div>
+
+      <div style="font-size:12.5px;color:var(--text-muted);margin-bottom:7px;font-weight:700;">一键套用 6 套专属 6.5 拼图方案：</div>
+      <div class="chip-row">
+        <button type="button" class="chip" onclick="applyPuzzle(7.0,7.5,5.5,5.0)">主攻① R7.5 L7.0 W5.5 S5.0</button>
+        <button type="button" class="chip" onclick="applyPuzzle(6.5,7.5,5.5,5.5)">主攻② R7.5 L6.5 W5.5 S5.5</button>
+        <button type="button" class="chip" onclick="applyPuzzle(7.0,7.0,5.5,5.5)">经典③ R7.0 L7.0 W5.5 S5.5</button>
+        <button type="button" class="chip" onclick="applyPuzzle(6.5,7.5,6.0,5.0)">图表④ R7.5 L6.5 W6.0 S5.0</button>
+        <button type="button" class="chip" onclick="applyPuzzle(6.5,8.0,5.5,5.0)">阅读超神⑤ R8.0 L6.5 W5.5 S5.0</button>
+        <button type="button" class="chip" onclick="applyPuzzle(7.0,7.5,5.5,5.5)">安全冗余⑥ R7.5 L7.0 W5.5 S5.5 (25.5)</button>
+      </div>
+
+      <div class="calc-grid">
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <!-- 听力 -->
+          <div class="score-control">
+            <div class="score-control-head">
+              <span>🎧 听力 (Listening)</span>
+              <span class="score-val-badge" id="dispL">7.0</span>
+            </div>
+            <div id="ctrlLBand">
+              <input type="range" class="range-slider" id="sliderL" min="4" max="9" step="0.5" value="7.0" oninput="onCalcSlider('L',this.value)">
+            </div>
+            <div id="ctrlLRaw" style="display:none;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <input type="range" class="range-slider" id="rawL" min="10" max="40" step="1" value="30" oninput="onCalcRaw('L',this.value)">
+                <span id="rawLText" style="min-width:74px;font-size:12.5px;font-weight:700;text-align:right;">对 30 / 40</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 阅读 -->
+          <div class="score-control">
+            <div class="score-control-head">
+              <span>📖 阅读 (Reading · A类)</span>
+              <span class="score-val-badge" id="dispR">7.5</span>
+            </div>
+            <div id="ctrlRBand">
+              <input type="range" class="range-slider" id="sliderR" min="4" max="9" step="0.5" value="7.5" oninput="onCalcSlider('R',this.value)">
+            </div>
+            <div id="ctrlRRaw" style="display:none;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <input type="range" class="range-slider" id="rawR" min="10" max="40" step="1" value="33" oninput="onCalcRaw('R',this.value)">
+                <span id="rawRText" style="min-width:74px;font-size:12.5px;font-weight:700;text-align:right;">对 33 / 40</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 写作 -->
+          <div class="score-control">
+            <div class="score-control-head">
+              <span>✍️ 写作 (Writing)</span>
+              <span class="score-val-badge" id="dispW">5.5</span>
+            </div>
+            <input type="range" class="range-slider" id="sliderW" min="4" max="9" step="0.5" value="5.5" oninput="onCalcSlider('W',this.value)">
+          </div>
+
+          <!-- 口语 -->
+          <div class="score-control">
+            <div class="score-control-head">
+              <span>🗣️ 口语 (Speaking)</span>
+              <span class="score-val-badge" id="dispS">5.0</span>
+            </div>
+            <input type="range" class="range-slider" id="sliderS" min="4" max="9" step="0.5" value="5.0" oninput="onCalcSlider('S',this.value)">
+          </div>
+        </div>
+
+        <!-- 判定输出面板 -->
+        <div class="calc-result-box">
+          <div class="big-band-row">
+            <div>
+              <div style="font-size:12.5px;color:var(--text-muted);font-weight:700;">官方进位最终总分</div>
+              <div class="big-band" id="calcOverall">6.5</div>
+            </div>
+            <div style="text-align:right;">
+              <div id="calcStatusPill" class="pill">✅ 已达 6.5 线</div>
+              <div style="font-size:13px;font-weight:700;margin-top:5px;" id="calcSumText">四科总和：25.0 / 25.0</div>
+              <div style="font-size:12px;color:var(--text-muted);" id="calcAvgText">均分 6.250（.25 进 .5）</div>
+            </div>
+          </div>
+
+          <div class="verdict-box" id="calcMockDecision"></div>
+          <div class="verdict-box" id="calcOsrAdvice"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第 1 周逐日启动清单 -->
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">🚀 第 1 周逐日启动清单（2026-12-18 周五 – 12-24 周四）</h2>
+          <p class="card-sub">跳过四级基础词与语法书，第 1 周直切《538考点词》与《剑16》真题精听（勾选自动保存）</p>
+        </div>
+        <span class="pill" id="w1ProgressBadge">0 / 21 项 (0%)</span>
+      </div>
+      <div class="progress-track" style="margin-bottom:13px;"><div class="progress-fill" id="w1ProgressBar" style="width:0%"></div></div>
+      <div id="week1ListContainer"></div>
+      <div class="callout" style="margin-top:10px;margin-bottom:0;">
+        <strong>元旦 3 天小冲刺提示（2027-01-01 周五 – 01-03 周日，每日 3.0h）：</strong>集中收尾《剑16》全部 Part 1–2 精听与 Passage 1–2 精读，顺手把《538 考点词》过完一半，并做 2 篇 Task 1 图表小作文完成考研→雅思写作迁移！
+      </div>
+    </div>
+
+    <!-- 春节 9 天闭关日课表 -->
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">🏮 2027 春节 9 天闭关日课表（2/5 除夕 – 2/13 初八）</h2>
+          <p class="card-sub">精确合计 31.5 小时（日均 3.50h）：3 套完整《剑18/19》听读精析 + 6 篇 AI 精改写作 + 8 个口语母题全定稿！</p>
+        </div>
+        <span class="pill cny" id="cnyHoursBadge">已赚 0.0 / 31.5 h</span>
+      </div>
+      <div class="progress-track" style="margin-bottom:13px;"><div class="progress-fill cny" id="cnyProgressBar" style="width:0%"></div></div>
+      <div id="cnyListContainer"></div>
+      <div class="callout" style="margin-top:10px;margin-bottom:0;">
+        <strong>春节战果盘点：</strong><code>2.0 + 2.0 + 4.0×6 + 3.5 = 31.5h</code>。初八收官后，你已经把听、读、写、口全线拉进实战轨道，静待 <strong>2月20–21日《剑20》Test 1 全真模考</strong> 验收定考期！
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: 专属作战手册 ==================== -->
+  <section id="tab-manual" class="tab-panel">
+    <div class="card" style="background:linear-gradient(135deg,var(--primary-soft),var(--surface));border-color:var(--primary-border);">
+      <div class="card-head" style="margin-bottom:8px;">
+        <h2 class="card-title">📖 专属定制版：2026.12–2027.03 雅思 6.5 冲刺作战手册</h2>
+        <div class="chip-row no-print" style="margin:0;">
+          <button type="button" class="btn btn-sm" onclick="toggleAllManual(true)">全部展开</button>
+          <button type="button" class="btn btn-sm" onclick="toggleAllManual(false)">全部折叠</button>
+        </div>
+      </div>
+      <p style="margin:4px 0;font-size:13.5px;"><strong>适用对象：</strong>四级已过（457 分）+ <strong>2023 考研英语（二）69 分</strong> + 3 年未系统学英语 + 首次摸底《剑18》Test 1 听/读约 4.0（写/口待补测）+ 全职上班族</p>
+      <p style="margin:4px 0;font-size:13.5px;"><strong>核心目标与条件：</strong>总分 <strong>6.5（无单科小分限制，四科总和 ≥ 25.0 即可）</strong>；2 月或 3 月出分均可；<strong>2027 年春节 9 天（2/5 除夕–2/13 初八）已锁定每天 3–4 小时闭关窗口</strong>。｜ 基准日期：2026年12月18日（周五）</p>
+      <div class="callout" style="margin:10px 0 0;background:var(--surface);">
+        <strong>一句话作战方针：</strong><strong>跳过四级词与基础语法弯路，把 40% 火力压在听力短板，唤醒考研阅读核武器冲 7.0–7.5，借力考研二图表写作稳 5.5 争 6.0，口语用母题低成本保 5.0–5.5，主攻 2027 年 3 月下旬周末机考一次直出 6.5！</strong>
+      </div>
+    </div>
+
+    <div class="anchor-bar no-print">
+      <a class="anchor-pill" href="#sec-1" onclick="openSection('sec-1')">一、可行性重评与学时账本</a>
+      <a class="anchor-pill" href="#sec-puzzles" onclick="openSection('sec-1')">6套拼图矩阵</a>
+      <a class="anchor-pill" href="#sec-2" onclick="openSection('sec-2')">二、四科定位与避坑</a>
+      <a class="anchor-pill" href="#sec-3" onclick="openSection('sec-3')">三、四阶段与贴墙模板</a>
+      <a class="anchor-pill" href="#sec-4" onclick="openSection('sec-4')">四、全机考肌肉记忆</a>
+    </div>
+
+    <!-- 第一章 -->
+    <details class="manual-sec" id="sec-1" open>
+      <summary>一、专属可行性重评（从“勉强冲刺”跃升为“高可行性一次直出”）</summary>
+      <div class="manual-body">
+        <h3>1. 深度诊断：为什么你的“4.0”属于典型偏强虚低型？</h3>
+        <p>把“2023 考研英语（二）69 分”与“无小分限制 + 春节闭关 9 天”叠加后，你的备考基本盘发生了<strong>质变</strong>：</p>
+        <ol>
+          <li><strong>真实隐性底子远高于 4.0：</strong>考研英语（二）能考到 69 分，说明你巅峰期的长难句解析力、书面核心语法、以及图表类大作文逻辑均处中上水准（等效书面底子约 <strong>5.0–5.5</strong>）。3 年不用英语造成的是“记忆钝化”，不是“地基空白”——<strong>唤醒速度比从零重学快 2–3 倍</strong>。</li>
+          <li><strong>首次摸底 4.0 的两大真正病灶：</strong>
+            <ul>
+              <li><strong>病灶①（真短板）：</strong>考研英语二<strong>完全不考听力</strong>，你的耳朵对英澳口音、连读弱读以及机考边听边盲打几乎处于“冷启动”状态（真实听力约 4.0–4.5）。</li>
+              <li><strong>病灶②（习惯冲突）：</strong>考研阅读习惯“逐句精读翻译”，但雅思阅读要求 60 分钟做完 3 篇约 2700 词并处理 <em>T/F/NG</em> 与匹配题，用考研节奏必然做不完题、凭感觉乱蒙。</li>
+            </ul>
+          </li>
+          <li><strong>三大专属提分红利：</strong>
+            <ul>
+              <li><strong>红利①：直接省下 25–35 小时！</strong>完全不必重背四级词汇书，也不必从头啃基础语法书，第 1 周即可直切雅思高频考点与真题精听。</li>
+              <li><strong>红利②：无单科小分限制！</strong>雅思总分实行 <code>.25</code> 进 <code>.5</code> 规则（详见 <a href="https://www.chinaielts.org/prepare/understand-ielts-score" target="_blank" rel="noopener">官方评分标准解读</a>），只需四科总和 <strong>≥ 25.0（均分 6.25）</strong>即可拿到 6.5。你可以把 <strong>65% 的精力</strong>全部砸向最容易量化提分的听力与阅读，口语只需保底 <strong>5.0–5.5</strong>，彻底绕开大陆考生最耗时耗钱的“口语冲 6.0”泥潭。</li>
+              <li><strong>红利③：春节 9 天闭关直接抹平在职学时缺口！</strong>9 天每天锁定 3–4 小时（实排 <strong>31.5 小时</strong>），相当于平时多赚出整整 <strong>3 周</strong> 的工作日晚间学时。</li>
+            </ul>
+          </li>
+        </ol>
+        <div class="callout warn">
+          <strong>核心风险重新定性：</strong>你的主要风险已经从“英语底子不够”切换为两件高度可控的事——<strong>① 听力能否按节奏从 4.0 提速到 6.5–7.0；② 平时工作加班时能否守住底线不连续彻底断更。</strong>
+        </div>
+
+        <h3>2. 专属精确学时账本与“2月底 vs 3月下旬”对比</h3>
+        <p>依据 2027 年国务院法定放假及调休安排（均不含考试当天）：</p>
+        <ul>
+          <li><strong>元旦：</strong><code>2027-01-01（周五）– 01-03（周日）</code> 共 <strong>3 天</strong>（无调休）。</li>
+          <li><strong>春节：</strong><code>2027-02-05（周五，除夕）– 02-13（周六，初八）</code> 共 <strong>9 天</strong>（其中 <code>02-06</code> 周六为大年初一）。</li>
+          <li><strong>调休上班日：</strong><code>2027-01-31（周日）</code>、<code>2027-02-14（周日）</code> 按正常工作日计入，已从常规周末精确扣除。</li>
+        </ul>
+        <p>按你的专属投入节奏——<strong>平时工作日 1.5h / 常规周末与元旦 3.0h / 春节 9 天日均 3.5h（9 天共 31.5h）</strong>，扣除上班族常规 <strong>15%–20% 加班断更损耗</strong>，精确有效净学时如下：</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>目标参考日期</th>
+                <th>总天数（周数）</th>
+                <th>天数拆分（工/周末/元旦/春节）</th>
+                <th>理论毛学时</th>
+                <th>有效净学时①（全程扣20%–15%）</th>
+                <th>有效净学时②（春节零损耗31.5h）</th>
+                <th>可行性评级（参考需求：130–170h）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>2027-02-28</strong><br><small>2月底周日</small></td>
+                <td>72 天<br><small>10.29 周</small></td>
+                <td>46 / 14 / 3 / 9</td>
+                <td>151.5h</td>
+                <td><strong>121.2h ~ 128.8h</strong></td>
+                <td><strong>127.5h ~ 133.5h</strong></td>
+                <td>🟡 <strong>中等可行（紧绷低容错）</strong><br>学时刚触底线，听力刚过磨合期；若中途加班略多极易卡 6.0，多花 1400 元 OSR 或 1990 元二战。</td>
+              </tr>
+              <tr>
+                <td><strong>2027-03-06</strong><br><small>3月初周六 · 提前解放备选</small></td>
+                <td>78 天<br><small>11.14 周</small></td>
+                <td>51 / 15 / 3 / 9</td>
+                <td>162.0h</td>
+                <td><strong>129.6h ~ 137.7h</strong></td>
+                <td><strong>135.9h ~ 142.4h</strong></td>
+                <td>🟢 <strong>中高可行（超预期抢跑窗口）</strong><br>若 2/20 模考直接飙到 6.5+，可立刻报此场提前 2–3 周上岸。</td>
+              </tr>
+              <tr>
+                <td><strong>2027-03-20</strong><br><small>3月下旬周六 · 主推窗口①</small></td>
+                <td>92 天<br><small>13.14 周</small></td>
+                <td>61 / 19 / 3 / 9</td>
+                <td>189.0h</td>
+                <td><strong>151.2h ~ 160.7h</strong></td>
+                <td><strong>157.5h ~ 165.4h</strong></td>
+                <td>🟢 <strong>高可行性（强烈主推①）</strong><br>有效净学时稳居 150–165h 甜点区，既有完整 4 周考前机考冲刺，又不过度拉长战线。</td>
+              </tr>
+              <tr>
+                <td><strong>2027-03-27</strong><br><small>3月下旬周六 · 主推窗口②</small></td>
+                <td>99 天<br><small>14.14 周</small></td>
+                <td>66 / 21 / 3 / 9</td>
+                <td>202.5h</td>
+                <td><strong>162.0h ~ 172.1h</strong></td>
+                <td><strong>168.3h ~ 176.8h</strong></td>
+                <td>🟢 <strong>高可行性 + 最稳容错（强烈主推②）</strong><br>即便 1–2 月工作忙断更稍多，仍有充足缓冲把听读双双砸稳到 7.0+。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout">
+          <strong>为什么你的所需学时下调到 130–170 小时？</strong><br>
+          依据 <a href="https://www.cambridgeenglish.org/exams-and-tests/cefr/" target="_blank" rel="noopener">Cambridge English CEFR 标准</a> 与 <a href="https://www.ielts.org/about-ielts/ielts-in-cefr-scale" target="_blank" rel="noopener">IELTS–CEFR 映射</a>，真实 4.0（B1 下限）自学者冲 6.5（B2 上限）通常需 <strong>200–350+ 小时</strong>。而你拥有考研二 69 分的隐性词汇与书面语法基础，叠加无小分限制，省去了 25–35 小时基础词法补漏及 40+ 小时口语/写作冲 6.0 苦功，<strong>只要扎扎实实攒够 150–172 有效净学时，3 月下旬一次直出 6.5 的胜率非常高</strong>。
+        </div>
+
+        <h3 id="sec-puzzles">3. 专属“无小分要求 + 考研二阅读优势” 6.5 分数拼图矩阵</h3>
+        <p>记住底线：<strong>四科相加 ≥ 25.0（均分 ≥ 6.25）即稳拿总分 6.5</strong>。以下是为你量身计算的 6 套实战达标拼图（含 1 套 25.5 安全冗余版）：</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>拼图方案</th>
+                <th>阅读(R)</th>
+                <th>听力(L)</th>
+                <th>写作(W)</th>
+                <th>口语(S)</th>
+                <th>总和 / 均分</th>
+                <th>总分</th>
+                <th>阅读需对(A类)</th>
+                <th>听力需对</th>
+                <th>适配场景与战略点评</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>主攻①（阅读拉满+口语极简）</strong></td>
+                <td><strong>7.5</strong></td><td><strong>7.0</strong></td><td><strong>5.5</strong></td><td><strong>5.0</strong></td>
+                <td>25.0 / 6.250</td><td><strong>6.5</strong></td><td><strong>33–34 题</strong></td><td><strong>30–31 题</strong></td>
+                <td><strong>最省钱省力！</strong>口语只求不卡死稳拿 5.0，彻底靠听读双王牌赢下考试。</td>
+              </tr>
+              <tr>
+                <td><strong>主攻②（阅读主扛+写口均衡）</strong></td>
+                <td><strong>7.5</strong></td><td><strong>6.5</strong></td><td><strong>5.5</strong></td><td><strong>5.5</strong></td>
+                <td>25.0 / 6.250</td><td><strong>6.5</strong></td><td><strong>33–34 题</strong></td><td><strong>26–29 题</strong></td>
+                <td><strong>听力容错最高！</strong>哪怕听力考场略有紧张只拿 6.5，阅读 7.5+写口双 5.5 照样过关。</td>
+              </tr>
+              <tr>
+                <td><strong>经典③（听读双7.0+写口双5.5）</strong></td>
+                <td><strong>7.0</strong></td><td><strong>7.0</strong></td><td><strong>5.5</strong></td><td><strong>5.5</strong></td>
+                <td>25.0 / 6.250</td><td><strong>6.5</strong></td><td><strong>30–32 题</strong></td><td><strong>30–31 题</strong></td>
+                <td><strong>最稳健的“标准答案”</strong>，四科都不需要超常发挥，按部就班即达标。</td>
+              </tr>
+              <tr>
+                <td><strong>图表发力④（借力考研写作冲6.0）</strong></td>
+                <td><strong>7.5</strong></td><td><strong>6.5</strong></td><td><strong>6.0</strong></td><td><strong>5.0</strong></td>
+                <td>25.0 / 6.250</td><td><strong>6.5</strong></td><td><strong>33–34 题</strong></td><td><strong>26–29 题</strong></td>
+                <td>若 Task 1 图表发挥出色且 Task 2 逻辑清晰拿下 6.0，听力和口语压力瞬间清零。</td>
+              </tr>
+              <tr>
+                <td><strong>阅读超神⑤（阅读冲8.0极速通关）</strong></td>
+                <td><strong>8.0</strong></td><td><strong>6.5</strong></td><td><strong>5.5</strong></td><td><strong>5.0</strong></td>
+                <td>25.0 / 6.250</td><td><strong>6.5</strong></td><td><strong>35–36 题</strong></td><td><strong>26–29 题</strong></td>
+                <td>考研阅读高分考生常有黑马潜力：阅读一旦摸到 8.0，其余三科全部保底线即上岸。</td>
+              </tr>
+              <tr>
+                <td><strong>安全冗余⑥（预留 0.5 分容错垫）</strong></td>
+                <td><strong>7.5</strong></td><td><strong>7.0</strong></td><td><strong>5.5</strong></td><td><strong>5.5</strong></td>
+                <td><strong>25.5</strong> / 6.375</td><td><strong>6.5</strong></td><td><strong>33–34 题</strong></td><td><strong>30–31 题</strong></td>
+                <td><strong>平时模考请按这套练！</strong>留出 0.5 分考场紧张容错垫，实考任何一科掉 0.5 分依然是 6.5。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>4. 2026–2027 考务红利与“零沉没成本”灵活报名决策线</h3>
+        <ul>
+          <li><strong>最新政策必知：</strong>自 <strong>2026年9月1日</strong> 起中国大陆常规雅思（A/G类）全面停考纸笔、<strong>100% 改为机考</strong>；普通雅思与 UKVI 报名费统一为 <strong>1990 元</strong>，转/退考费 <strong>380 元</strong>；考前 <strong>7 天</strong>截止报名，<strong>3–5 天</strong>出分，口语可安排在笔试当天或相邻 1 天；考后 <strong>60 天内</strong>支持花 <strong>1400 元</strong>申请 <a href="https://www.chinaielts.org/book-ielts/one-skill-retake" target="_blank" rel="noopener">单科重考（OSR）</a>（限 1 次、1 科，报名前请顺手核实目标用途是否认可 OSR）。</li>
+          <li><strong>报名铁律：2027年2月13日春节闭关结束前，绝不提前交 1990 元锁考位！</strong></li>
+          <li><strong>2027年2月20日（周六）– 2月21日（周日）全真模考定夺（用《剑20》Test 1 电脑端连考）：</strong>
+            <ol>
+              <li><strong>🚀 模考总分已达 ≥ 6.5（且听读之和 ≥ 14.0）：</strong>唤醒速度超预期！直接登录 <a href="https://ielts.neea.cn/" target="_blank" rel="noopener">NEEA 雅思报名官网</a> 卡考前 7 天线报 <strong>2月28日或 3月6日</strong> 周末机考，提前 3 周光速解放！</li>
+              <li><strong>🎯 模考总分 5.5–6.0（听读 ≥ 6.0，最典型正常进度）：</strong>立即锁定 <strong>3月20日或 3月27日</strong> 周末机考！提前 3–4 周报名的最大隐藏福利是：<strong>报名后马上免费解锁官方 <a href="https://www.chinaielts.org/prepare/ielts-ready-premium" target="_blank" rel="noopener">IELTS Ready: Premium</a>（40 套全真机考模考）</strong>，用来打最后 4 周冲刺！</li>
+              <li><strong>🛡️ 模考总分 ≤ 5.0：</strong>说明期间工作断更偏多，直接把考期顺延至 4 月下旬，一分转退考费（380 元）都不白花。</li>
+            </ol>
+          </li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- 第二章 -->
+    <details class="manual-sec" id="sec-2" open>
+      <summary>二、专属四科精准定位与精力配比（基于考研二 69 分背景）</summary>
+      <div class="manual-body">
+        <p>按 3 月 20 日（151.2–160.7 净学时）至 3 月 27 日（162.0–172.1 净学时）主方案，每一小时精确按以下权重投放：</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>科目</th><th>精力占比</th><th>专属有效净学时（3/20~3/27）</th><th>目标分数</th><th>核心战役定位（针对考研二 69 分背景）</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>听力 (L)</strong></td><td><strong>40%</strong></td><td><strong>60.5h ~ 68.9h</strong></td><td><strong>6.5 – 7.0</strong></td><td><strong>头号提分主战场</strong>——专治“考研二不考听力”导致的辨音盲区、连读吞音与盲打拼写硬伤。</td></tr>
+              <tr><td><strong>阅读 (R)</strong></td><td><strong>25%</strong></td><td><strong>37.8h ~ 43.0h</strong></td><td><strong>7.0 – 7.5</strong></td><td><strong>第一拉分核武器</strong>——唤醒长难句底子，戒掉考研“逐字慢精读”，切入雅思快定位流水线。</td></tr>
+              <tr><td><strong>写作 (W)</strong></td><td><strong>20%</strong></td><td><strong>30.2h ~ 34.4h</strong></td><td><strong>保 5.5 争 6.0</strong></td><td><strong>巧借考研二图表底子</strong>——无缝迁移 Task 1 图表描述能力，去除考研模板腔，AI 扫清语法错。</td></tr>
+              <tr><td><strong>口语 (S)</strong></td><td><strong>15%</strong></td><td><strong>22.7h ~ 25.8h</strong></td><td><strong>保 5.0 – 5.5</strong></td><td><strong>无小分红利区（低成本兜底）</strong>——1 月下旬用 8 个母题串完当季题库，绝不花冤枉钱。</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>1. 听力（40% 精力 · 头号主攻 · 目标 6.5–7.0 / 对 26–31 题）</h3>
+        <ul>
+          <li><strong>精准诊断：</strong>你的听力丢分不是“词不认识”，而是<strong>“眼熟耳生”</strong>（看原文全懂、听音频一掠而过没反应过来）+ 没练过机考边听边敲字。</li>
+          <li><strong>专属三步打法：</strong>
+            <ol>
+              <li><strong>前 4 周啃死 Part 1 + Part 2（目标对 17+/20）：</strong>直接用《每日英语听力》导入《剑16–18》音频，做完题后<strong>只针对做错和蒙对的答案句做“单句循环精听 + 电脑盲打听写”</strong>。重点攻克数字、日期、邮编、人名地名拼写、单复数 <code>-s</code> 和英澳口音吞音；配合 B 站看何琼/郭佳荣的“填空预判与地图题方位词”切片。</li>
+              <li><strong>第 5 周起专杀 Part 3 选择配对 + Part 4 学术填空（目标对 11–14/20）：</strong>Part 3 核心是抓<strong>“说话人态度转折与选项同义替换”</strong>（防干扰项）；Part 4 节奏极快但填空词多为常见词，关键是利用前面 30 秒空档用题干名词锚定路标词，跟丢立刻跳下一空绝不发呆。</li>
+              <li><strong>不碰整本《语料库》：</strong>上班族时间金贵，真题答案句精听的提分效率远高于干听单词列表。</li>
+            </ol>
+          </li>
+        </ul>
+
+        <h3>2. 阅读（25% 精力 · 第一王牌 · 目标 7.0–7.5 / 对 30–34 题）</h3>
+        <ul>
+          <li><strong>精准诊断：</strong>考研二 69 分已经证明你读得懂英文学术句！你现在的敌人只有一个——<strong>考研“从第一词精译到最后一词”的慢习惯</strong>，导致雅思 60 分钟做不完 3 篇。</li>
+          <li><strong>专属切换动作：</strong>
+            <ol>
+              <li><strong>第 1 周彻底洗脑：</strong>用 4–5 天翻完薄薄的刘洪波《雅思阅读真经总纲》，同时开背《538 考点词》（3 周刷完第 1 轮），建立“雅思阅读不是考精读，而是考<strong>题干词 ↔ 原文同义替换</strong>”的底层反射。</li>
+              <li><strong>强制执行“平行定位法”：</strong>在电脑左右分屏界面，<strong>严禁先通读全文！</strong>先读右侧题目、划定位词（人名/年代/大写专有名词/特殊名词），再去左侧扫读定位句，锁定答案后立刻右键 <code>Highlight</code> 标记。</li>
+              <li><strong>时间与题型拿分策略：</strong>
+                <ul>
+                  <li><strong>Passage 1 + Passage 2：</strong>控制在 <strong>36–38 分钟内</strong>完成，力争拿下 <strong>24–25 题</strong>（满分 26–27 题），重点吃透填空、<em>TRUE / FALSE / NOT GIVEN</em>（死记 <em>FALSE</em> 是原文直接矛盾，<em>NOT GIVEN</em> 是原文没提或无法推导）和常规单选。</li>
+                  <li><strong>Passage 3：</strong>留足 <strong>22–24 分钟</strong>，先做细节填空/判断，最后扫尾 <em>Matching</em> 匹配题，稳拿 <strong>7–9 题</strong> → 总对题数轻松突破 <strong>31–34 题（7.0–7.5）</strong>！</li>
+                </ul>
+              </li>
+              <li><strong>Anki 同义替换错题库：</strong>每做完一篇，把漏掉的“题干词 ↔ 原文替换词”录入 Anki，午休刷 15 分钟，3 周后定位速度肉眼可见地起飞。</li>
+            </ol>
+          </li>
+        </ul>
+
+        <h3>3. 写作（20% 精力 · 借力考研底子 · 目标保 5.5 争 6.0）</h3>
+        <ul>
+          <li><strong>考研二 69 分的隐藏大礼包（Task 1 图表无缝迁移）：</strong>考研英语（二）大作文常年考查柱状图、折线图、饼图、表格的趋势变化与数据对比——这与雅思 A 类 <strong>Task 1 小作文（动态图/静态图）高度同源</strong>！你原本积累的上升/下降/占比/对比表达几乎可以直接复用，只需用 2 天补齐雅思 Task 1 的两个硬规矩：① <strong>必写 Overview 总体趋势段</strong>（不带具体数字，只写最显著的宏观规律；漏写 Overview 最高只能拿 5.5）；② 熟悉少量流程图与地图题基本写法。</li>
+        </ul>
+        <div class="callout danger">
+          <strong>考研党必须立刻戒掉的 3 个雅思扣分暗坑：</strong>
+          <ol style="margin-bottom:0;">
+            <li>❌ <strong>戒掉考研陈旧套话开场：</strong>千万别写 <em>As is vividly depicted in the chart above...</em> 或 <em>With the rapid development of economy and society, ... has aroused widespread concern</em>——考官一眼识别模板直接压分！雅思只需用 <strong>1–2 句话客观改写题干</strong> 即可。</li>
+            <li>❌ <strong>戒掉机械堆砌中式衔接词：</strong>不要每句开头都硬塞 <em>Firstly, ... Secondly, ... Thirdly, ... In a word, ...</em>（考官视其为机械连接，CC 项卡死 5.5），改用自然主语推进和代词指代（如 <em>This trend</em>, <em>Such a shift</em>）。</li>
+            <li>❌ <strong>戒掉强写超长炫技从句：</strong>为了拿 5.5–6.0，<strong>语法准确率远比句式华丽重要！</strong>Task 2 采用 <strong>IELTS Liz / IELTS Advantage 极简四段式</strong>（引入+明确立场 → 主体段1[观点+解释+例子] → 主体段2 → 1句重申总结），每篇限时写完立刻丢进 AI 批改，当晚手动改完所有三单、时态、冠词、单复数错误。</li>
+          </ol>
+        </div>
+
+        <h3>4. 口语（15% 精力 · 无小分红利兜底 · 目标保 5.0–5.5）</h3>
+        <ul>
+          <li><strong>清晰认知：</strong>无小分限制下，口语拿到 <strong>5.0–5.5</strong> 只需要做到三件事：<strong>不长时间沉默冷场（停顿 &lt;3 秒）、不明显背诵机器模板、Part 2 能持续说满 1.5 分钟</strong>。绝不需要花几千块买口语班！</li>
+          <li><strong>极简两步走：</strong>
+            <ol>
+              <li><strong>12/25 – 01/19（换题期先练“张嘴顺滑”）：</strong>1 月上旬雅思口语正值换题，先不管新题，每天睡前 10 分钟跟读 <strong>杨帅《雅思口语 900 句》</strong> 并手机录音，把 3 年没开口的口腔肌肉先活动开。</li>
+              <li><strong>01/20 起（2027 年 1–4 月当季新题库稳定）：</strong>打开 <a href="https://www.ieltsbro.com/" target="_blank" rel="noopener">雅思哥</a> App，<strong>绝不逐题写 50 篇逐字稿！</strong>直接按“<strong>人物、地点、物品、事件/经历</strong>”四大类，用你自己的真实经历编写 <strong>8 个万能母题故事（每类 2 个）</strong>，例如一个“和好友周末爬山/做饭的经历”，可同时套用“尊敬/有趣的人、喜欢的户外活动、难忘的一天、学到的新技能、免费且开心的事”等 6–8 张题卡。全部只写<strong>关键词提纲</strong>对着录音练熟；<strong>Part 1</strong> 每天午休过 2 个高频题，练“直接结论 + 1 句原因/细节”（20–30 秒收尾）。</li>
+            </ol>
+          </li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- 第三章 -->
+    <details class="manual-sec" id="sec-3" open>
+      <summary>三、四阶段里程碑与平时工作日/周末贴墙模板</summary>
+      <div class="manual-body">
+        <div class="callout">
+          <strong>真题总量铁律：</strong>全程严控在 <strong>12–15 套精吃透</strong>（Phase 1–2 精刷 <strong>8–10 套《剑16–19》</strong>，Phase 3 电脑全真模考 <strong>4–5 套《剑20–21》+ 官方 IELTS Ready: Premium</strong>）。每一套必须执行 <strong>“限时电脑做题 + 1:2 深度复盘（错句精听 + 同义替换入 Anki）”</strong>，宁精勿滥。
+        </div>
+
+        <h3>1. 四阶段总览里程碑</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>阶段</th><th>精确日期与周次</th><th>阶段时长</th><th>核心战役目标</th><th>硬性验收指标</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Phase 0<br>极速唤醒与建营</strong></td>
+                <td>第 1 周<br><code>12/18(五)–12/24(四)</code></td>
+                <td>7 天<br><small>1.0 周</small></td>
+                <td>复盘剑18 T1 + 补测写口 + 一次配齐工具 + <strong>直接上《538考点词》与剑16 Part 1–2 精听</strong></td>
+                <td>写口基线摸清；《阅读真经总纲》读完；熟悉官方机考界面；启动 Anki。</td>
+              </tr>
+              <tr>
+                <td><strong>Phase 1<br>听力止血与阅读提速</strong></td>
+                <td>第 2–4 周<br><code>12/25(五)–01/14(四)</code></td>
+                <td>21 天<br><small>3.0 周，含元旦3天</small></td>
+                <td>攻克听力 Part 1–2 盲打精听 + 刷完《538考点词》第 1 轮 + 练熟阅读平行定位 + 口语 900 句跟读</td>
+                <td>听力 Part 1–2 稳定 <strong>≥ 16/20</strong>；阅读 P1+P2 能在 <strong>38 分钟内</strong>完成且正确率 ≥ 75%；口语敢连说 1 分钟。</td>
+              </tr>
+              <tr>
+                <td><strong>Phase 2<br>精刷实战、春节闭关与生死模考</strong></td>
+                <td>第 5–9.4 周<br><code>01/15(五)–02/21(日)</code></td>
+                <td>38 天<br><small>5.43 周，含调休与春节9天</small></td>
+                <td>电脑精刷 8–10 套《剑17–19》+ 1/20 启动当季 8 个口语母题 + 每周 2 篇写作 AI 纠错 + <strong>春节 9 天 31.5h 闭关</strong> + <strong><code>02/20–21</code> 生死模考</strong></td>
+                <td><strong>02/20–21《剑20》T1 全真模考总分 ≥ 5.5–6.0（听读均 ≥ 6.0）</strong>；立刻报名 3 月下旬机考并激活官方 Premium（若 ≥ 6.5 可抢跑 2/28 或 3/6！）。</td>
+              </tr>
+              <tr>
+                <td><strong>Phase 3<br>全真机考冲刺与精准补洞</strong></td>
+                <td><code>02/22(一)–03/19(五)</code><br><small>或延至 03/26(五)</small></td>
+                <td>26 天 / 33 天<br><small>3.71 / 4.71 周</small></td>
+                <td>每周六上午 09:00 全真连考 2.5h（共 4–5 套《剑20–21》+ Premium）+ <strong>2 篇写作人工精批</strong> + 专项错题清零 + 口语应急判定</td>
+                <td>模考阅读稳 <strong>7.0–7.5</strong>、听力稳 <strong>6.5–7.0</strong>、写作 <strong>5.5–6.0</strong>、口语 <strong>5.0–5.5</strong>；盲打 ≥ 25–30 词/分。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="no-print"><button type="button" class="btn btn-sm" onclick="switchTab('checklists')">✅ 前往 Tab 2 互动勾选【第 1 周逐日清单】与【春节 9 天闭关日课表】 →</button></p>
+
+        <h3>2. 常规周循环贴墙模板（贴合 40% 听 / 25% 读 / 20% 写 / 15% 口配比）</h3>
+        <h4>📌 工作日 🟢 标准日（1.5h = 90 分钟）</h4>
+        <ul>
+          <li><strong>早通勤（15–20m）：</strong>背词 App 雅思高频词（新词 25–30 个 + 复习旧词）。</li>
+          <li><strong>午休碎片（15m）：</strong>周一/三/五刷 Anki 同义替换卡；周二/四过 2 个雅思哥口语 Part 1 或看 1 篇 IELTS Liz 写作范文结构。</li>
+          <li><strong>晚间黄金 50–55m（单科深挖，减少大脑切换）：</strong>
+            <ul>
+              <li><strong>周一 / 周三 / 周五晚（听力 40% 主场）：</strong>电脑端听力限时半套/全套 + 答案句单句循环盲打精听。</li>
+              <li><strong>周二晚（阅读 25% 保持手感）：</strong>电脑限时做 2 篇阅读（38m）+ 错题替换入 Anki（17m）。</li>
+              <li><strong>周四晚（写作 20% 输出）：</strong>记事本限时写 1 篇小作文或大作文（20–40m）+ 立刻 AI 批改订正（15–20m）。</li>
+            </ul>
+          </li>
+          <li><strong>睡前（10m）：</strong>抽 1 个口语母题录音 1 遍，或盲听 1 段做过的剑雅旧音频磨耳朵。</li>
+        </ul>
+
+        <h4>📌 常规周末（每日 3.0h，周六日合计 6.0h）</h4>
+        <ul>
+          <li><strong>周六上午（09:00–11:00）：</strong>Phase 1–2 电脑连刷 1 套《剑17–19》听+读；<strong>Phase 3 改为 09:00–11:30 完整 2.5h 全真连考（听+读+写）</strong>。</li>
+          <li><strong>周六下午（1.0h）：</strong>精析周六套题听力错句与阅读替换。</li>
+          <li><strong>周日上午（2.0h）：</strong>写 1 篇大作文并 AI 纠错重写（75m）+ 口语 2–3 个母题串题录音（45m）。</li>
+          <li><strong>周日下午（1.0h）：</strong>清空本周 Anki 积压 + 复盘写作高频错清单 + 排好下周绿/黄日计划（<strong>周日 16:00 起强制彻底休息</strong>，防过劳弃考）。</li>
+        </ul>
+
+        <h3>3. 三档弹性日课 + 断更 3–7 天无痛重启 SOP</h3>
+        <p>上班族最怕加班 3 天没学就内疚弃坑。每天下班前 10 秒按体力自动切档，<strong>选任何一档都算今日合规</strong>：</p>
+        <ul>
+          <li>🟢 <strong>标准日（1.5h）：</strong>正常下班，按上方模板执行（每周保底 3–4 天）。</li>
+          <li>🟡 <strong>加班保底日（20 分钟）：</strong>加班到 21:00+ 时启用——<strong>背词 App 新词调为 0，只花 10 分钟复习旧词</strong> + 睡前洗漱 <strong>10 分钟听一段以前精听过的旧音频或口语跟读 1 个母题</strong>。只保语感不断链，零愧疚感。</li>
+          <li>🔴 <strong>完全停摆日（0 分钟）：</strong>连续出差/通宵/生病时彻底合上书，关掉 App 提醒安心休息（15%–20% 断更损耗已经算在学时账本里了）。</li>
+          <li>🔁 <strong>断更 3–7 天重启铁律：回来第一晚绝对不补欠账！</strong>
+            <ul>
+              <li><strong>第 1 晚（30m 降维热身）：</strong>若背词积压超 200 词，把复习上限临时调成 <strong>50–60 词、新词 0</strong> 分 3 天消化；拿出 1 篇<strong>以前做过的剑雅旧文章或旧听力</strong>重听/重读 15 分钟消除排斥感。</li>
+              <li><strong>第 2 晚（50m 轻切正轨）：</strong>在计划表上直接划掉断更日任务，只保留最高优先级的 <strong>听力精听 + 阅读定位</strong>，先做 1 篇 Passage 1 或 2 个 Part 听力重建掌控感。</li>
+              <li><strong>第 3 天起：</strong>丝滑切回 🟢 标准日即可。</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- 第四章 -->
+    <details class="manual-sec" id="sec-4" open>
+      <summary>四、2026.9 后大陆全机考必练肌肉记忆（直接多保 0.5 分！）</summary>
+      <div class="manual-body">
+        <div class="step-card">
+          <strong>1. 🎧 听力机考：没有 10 分钟誊写时间，只给 2 分钟检查！</strong>
+          <ul>
+            <li>从第一天起练<strong>“边听边直接在电脑框打字”</strong>，绝不在草稿纸抄完再往电脑搬（2 分钟绝对抄不完 40 题）。</li>
+            <li>填完一空直接按 <code>Tab</code> 键跳下一空，比鼠标点击快 3 倍。</li>
+            <li>最后 2 分钟按顺序速查：① <strong>字数限制</strong>（如 <em>ONE WORD AND/OR A NUMBER</em>）；② <strong>单复数 <code>-s/-es</code> 与拼写</strong>（实在拿不准大小写时，雅思听力<strong>全大写</strong>官方完全允许）。</li>
+          </ul>
+        </div>
+        <div class="step-card">
+          <strong>2. 📖 阅读机考：吃透左右分屏 + 高亮 + 复制粘贴红利</strong>
+          <ul>
+            <li>左侧文章、右侧题目无需来回翻页！扫读到定位句立刻右键 <code>Highlight</code> 标亮。</li>
+            <li>原文词填空题优先用 <code>Ctrl+C</code> / <code>Ctrl+V</code> 直接把左侧答案词粘贴进答题框（若个别模拟站禁粘贴则逐字母核对），零成本杜绝手敲拼写错误，粘贴后顺手确认没多带标点。</li>
+            <li>考前务必在 <a href="https://www.chinaielts.org/prepare/ielts-practice-tests" target="_blank" rel="noopener">官方在线模拟试题</a> 练熟 <em>Heading</em> 拖拽题操作。</li>
+          </ul>
+        </div>
+        <div class="step-card">
+          <strong>3. ✍️ 写作机考：关掉自动纠错 + 先搭四段骨架 + 紧盯实时字数</strong>
+          <ul>
+            <li>机考<strong>没有</strong>红色拼写波浪线，平时一律用<strong>纯记事本</strong>或机考软件练盲打，目标速度 <strong>25–30 词/分钟</strong>。</li>
+            <li>先用 3 分钟敲完 4 段首句和主题句（确保绝不跑题），再利用电脑任意插入修改的优势往中间填论据。</li>
+            <li>紧盯右下角 <code>Word Count</code>：小作文稳写 <strong>170–190 词</strong>，大作文稳写 <strong>270–300 词</strong>；最后 5 分钟专查 <strong>三单 <code>-s</code>、时态一致、逗号粘连（两个完整句不能只用逗号连）、可数名词冠词/复数</strong>。</li>
+          </ul>
+        </div>
+        <div class="step-card">
+          <strong>4. 🗣️ 口语视频通话：礼貌确认不扣分 + 4 词草稿法</strong>
+          <ul>
+            <li>隔音单间戴降噪耳机与真人考官视频连线：试音声音小<strong>立刻举手调大</strong>；听不清问题可用 <em>"Sorry, could you please say that again?"</em>（Part 1/3 礼貌确认不扣分）。</li>
+            <li>说话时自然看向屏幕考官眼睛，<strong>Part 2 桌面草稿纸只写 4 个关键词</strong>（Who/What + 3 个细节词），瞄一眼自然说满 1.5–2 分钟。</li>
+          </ul>
+        </div>
+        <div class="step-card">
+          <strong>5. ⚡ 考前 48 小时 &amp; 考后 3–5 天应急闭环</strong>
+          <ul>
+            <li><strong>考前 48h：</strong>核对准考证与身份证原件有效期；带一件易穿脱外套（机考考场空调往往极冷，防止冻僵手指掉打字速度）。</li>
+            <li><strong>考后 3–5 天出分：</strong>若总分 ≥ 6.5，直接欢呼上岸；若总分 6.0 且仅差 0.5 分（例如 <code>R7.0 + L6.5 + W5.5 + S5.5 = 24.5</code>，只差单科提 0.5 分即达 25.0 进位 6.5），确认目标方接受 <a href="https://www.chinaielts.org/book-ielts/one-skill-retake" target="_blank" rel="noopener">单科重考（OSR）</a> 后，<strong>60 天内花 1400 元单冲听力到 7.0 或阅读到 7.5</strong>，3 周即可精准补齐 6.5！</li>
+          </ul>
+        </div>
+
+        <div class="callout" style="margin-top:14px;">
+          <strong>写在最后：</strong>你有 2023 考研英语二 69 分的阅读与书面底子、没有卡死人的小分门槛，还有春节 9 天实打实的 31.5 小时闭关窗口——这一局的牌面比绝大多数在职考生好太多。<strong>只要按表守住听力 40% 精力、用好春节 9 天冲刺、加班日切 🟡 20 分钟不断链</strong>，2027 年 3 月下旬一次直出 6.5，完全在你的掌控之中！
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- ==================== TAB 4: 资源导航与采购清单 ==================== -->
+  <section id="tab-resources" class="tab-panel">
+    <!-- 319-450元黄金采购清单 -->
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">🛒 319–450 元黄金预算采购清单（可勾选记账）</h2>
+          <p class="card-sub">不含考试报名费 1990 元；每分钱都花在提分反馈上，零浪费！</p>
+        </div>
+        <span class="pill" id="buySummaryPill">核心已购 0/4 · 已花 ¥0</span>
+      </div>
+      <div id="purchaseListContainer"></div>
+
+      <div class="callout danger" style="margin-top:12px;margin-bottom:0;">
+        <strong>❌ 针对你的背景，这 5 类钱“一分都不用花”（时间与金钱黑洞）：</strong>
+        <ul style="margin:6px 0 0;padding-left:18px;">
+          <li><strong>《剑桥英语在用》等语法书不用买：</strong>考研二 69 分的书面语法足够支撑 6.5，偶尔忘掉的从句用法直接 B 站搜 10 分钟切片查漏即可。</li>
+          <li><strong>四级/六级/8000 词大部头词书（如红宝书）不用买：</strong>纯属重复建设，直接用免费背词 App 刷雅思高频词 +《538 考点词》。</li>
+          <li><strong>前期口语外教课不用买：</strong>没有口语 6.0 小分限制！先靠雅思哥题库 + 8 个万能母题稳住 5.0–5.5；仅在 2/20 模考口语 &lt; 5.0 时才考前加购 2–3 节应急模考。</li>
+          <li><strong>《剑4–14》与整本《雅思王语料库》不用碰：</strong>旧题参考价值低，上班族直接用《剑16–21》真题答案句精听效率更高。</li>
+          <li><strong>上百小时全科录播课、“不过包退”大班课、淘宝 15–30 元廉价助教改作文：</strong>直接拉黑，全都是时间或金钱黑洞。</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 33条实测有效直达链接 -->
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">🔗 全部 33 条实测有效直达链接导航</h2>
+          <p class="card-sub">点击直达新窗口打开；只保留高频实战工具，按场景分类速查</p>
+        </div>
+        <a class="btn btn-sm research-link no-print" href="./research.html" target="_blank" rel="noopener">📘 查看完整调研归档版（44条链接）↗</a>
+      </div>
+
+      <div class="chip-row no-print" id="resFilterRow">
+        <button type="button" class="chip active" data-cat="all" onclick="filterResources('all')">全部 (33)</button>
+        <button type="button" class="chip" data-cat="official" onclick="filterResources('official')">🏛️ 官方机考/报名 (8)</button>
+        <button type="button" class="chip" data-cat="bilibili" onclick="filterResources('bilibili')">📺 B站名师切片 (9)</button>
+        <button type="button" class="chip" data-cat="practice" onclick="filterResources('practice')">🎧 刷题/精听/背词 (10)</button>
+        <button type="button" class="chip" data-cat="writing" onclick="filterResources('writing')">✍️ 写作AI/范文/外教 (6)</button>
+      </div>
+
+      <div id="resourcesContainer"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 5: 手机电脑同步中心 ==================== -->
+  <section id="tab-sync" class="tab-panel">
+    <!-- 模块 1：AI 复盘诊断卡（专为 Gemini / Antigravity 打造） -->
+    <div class="card" style="background:linear-gradient(135deg,var(--primary-soft),var(--surface));border-color:var(--primary-border);">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">🤖 一键复制 AI 复盘诊断卡（发给 Gemini / Antigravity）</h2>
+          <p class="card-sub">实时汇总学时配速、最近 7 天打卡、四科偏科预警、清单进度与算分器拼图；自动剥离任何私密 Token</p>
+        </div>
+        <span class="pill">随时找 AI 教练复盘</span>
+      </div>
+      <div class="btn-row" style="margin-top:0;">
+        <button type="button" class="btn btn-primary" onclick="copyAiReport()">🤖 复制 AI 复盘诊断卡（发给 Gemini / Antigravity）</button>
+        <button type="button" class="btn" onclick="openAiReportModal()">👁️ 弹窗大图预览</button>
+      </div>
+      <details style="margin-top:11px;border:1px solid var(--border);border-radius:11px;padding:9px 12px;background:var(--surface);" ontoggle="if(this.open) refreshAiPreviewInline()">
+        <summary style="cursor:pointer;font-weight:700;font-size:13px;">📄 展开实时预览诊断卡内容（点击刷新）</summary>
+        <textarea id="tab5AiPreview" class="ai-preview-box" style="margin-top:9px;min-height:220px;" readonly></textarea>
+      </details>
+    </div>
+
+    <!-- 模块 2：GitHub 私有 Gist 极简全自动云同步（只填 1 个 Token，免抄 Gist ID） -->
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">☁️ 主力方案：GitHub 私有 Gist 全自动云同步（只需填 1 个 Token！）</h2>
+          <p class="card-sub">电脑 / iPhone 14 / 小米 13 粘贴同一个 Token，点一键绑定即可自动发现云端私密档案 <code>ielts65_tracker_sync_v1.json</code>，彻底免抄 Gist ID！</p>
+        </div>
+        <span class="pill yellow" id="gistStatusPill">未连云</span>
+      </div>
+
+      <div style="margin-bottom:12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+        <a class="token-link-btn" href="https://github.com/settings/tokens/new?scopes=gist&description=IELTS-65-Sync" target="_blank" rel="noopener">
+          🔑 第 1 步：点此直达生成最小权限 Token（已自动勾选 gist）↗
+        </a>
+        <span style="font-size:12px;color:var(--text-muted);">点开后把 Expiration 选 <code>No expiration</code> 或 1 年 → 滑到底部点绿色 Generate token → 复制 <code>ghp_...</code> 贴入下方</span>
+      </div>
+
+      <div style="display:grid;gap:10px;">
+        <div>
+          <label for="gistTokenInput" style="display:block;font-size:12.5px;font-weight:700;margin-bottom:4px;">
+            第 2 步：粘贴 GitHub Personal Access Token（仅存本机浏览器，导出数据与云端 JSON 绝不包含 Token）
+          </label>
+          <div style="display:flex;gap:6px;">
+            <input type="password" id="gistTokenInput" class="input-text" placeholder="粘贴 ghp_xxxxxxxxxxxxxxxxxxxx 后直接点下方蓝色主按钮">
+            <button type="button" class="btn" onclick="toggleTokenVis()" style="flex-shrink:0;" title="显示或隐藏 Token">👁️</button>
+          </div>
+        </div>
+        <label class="check-item" style="margin:0;">
+          <input type="checkbox" id="gistAutoSync" checked onchange="saveGistConfig(true)">
+          <span class="check-text"><strong>开启自动静默双向同步（默认开启）</strong>：每次打开网页自动从云端拉取合并；每次保存打卡、勾选清单、拖动算分器 <strong>2 秒后防抖静默上传</strong>，离线时自动暂存本机、联网即同步！</span>
+        </label>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" onclick="gistAutoBindAndSync(false)">🚀 一键自动绑定并同步</button>
+        <button type="button" class="btn" onclick="gistPush(false)">☁️ 立即上传</button>
+        <button type="button" class="btn" onclick="gistPull(false)">⬇️ 拉取合并</button>
+        <button type="button" class="btn btn-sm" onclick="clearGistConfig()">🧹 清除本机 Token</button>
+      </div>
+      <div id="gistLogBox" style="font-size:12.5px;color:var(--text-muted);margin-top:9px;line-height:1.55;"></div>
+
+      <details style="margin-top:12px;border:1px solid var(--border);border-radius:11px;padding:10px 12px;background:var(--surface-2);">
+        <summary style="cursor:pointer;font-weight:700;font-size:13px;">⚙️ 高级同步信息（全自动托管 · 平时无需手动填写）</summary>
+        <div style="margin-top:9px;font-size:12.5px;color:var(--text-2);line-height:1.6;">
+          <div><strong>统一云端私密文件名：</strong><code>ielts65_tracker_sync_v1.json</code>（<code>public: false</code> 仅自己可见，与工作区 Antigravity 本地脚本 <code>一键配置并查看云端进度.bat</code> 100% 互通）</div>
+          <div style="margin-top:6px;"><strong>当前自动绑定的私有 Gist ID：</strong><code id="gistIdDisplay">尚未绑定（点上方「一键自动绑定并同步」自动发现或新建）</code></div>
+          <div style="margin-top:8px;">
+            <label for="gistIdInput" style="display:block;font-size:12px;color:var(--text-muted);margin-bottom:4px;">手动指定/覆盖 Gist ID（正常情况请留空，由系统自动检索）：</label>
+            <input type="text" id="gistIdInput" class="input-text" style="min-height:38px;font-size:12.5px;" placeholder="留空即自动检索 ielts65_tracker_sync_v1.json">
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <!-- 模块 3：GitHub Pages 3 分钟零代码拖拽上线 + iPhone 14 / 小米 13 变身独立 App -->
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">🚀 GitHub Pages 3 分钟拖拽上线 + iPhone 14 / 小米 13 变身独立 App</h2>
+          <p class="card-sub">零编程、零命令行！直接拖拽 <code>ielts-github-pages</code> 文件夹内文件上线，永久免费 HTTPS</p>
+        </div>
+        <span class="pill">PWA 原生图标体验</span>
+      </div>
+
+      <div class="step-card">
+        <strong>Step 1 · 新建免费 GitHub 仓库（30 秒）</strong>
+        <ol style="font-size:13.5px;margin:4px 0 0;padding-left:20px;line-height:1.65;">
+          <li>电脑浏览器登录 GitHub，点右上角 <code>+</code> → <strong>New repository</strong>。</li>
+          <li>Repository name 填一个简短英文名（如 <code>ielts65</code>），选 <strong>Public</strong>（仅放纯静态空白壳页面，<strong>绝不含你的打卡数据和 Token</strong>！你的隐私打卡全存在私有 Gist 里），直接点绿色 <strong>Create repository</strong>。</li>
+        </ol>
+      </div>
+
+      <div class="step-card">
+        <strong>Step 2 · 零代码拖拽上传全部部署文件（1 分钟）</strong>
+        <ol style="font-size:13.5px;margin:4px 0 0;padding-left:20px;line-height:1.65;">
+          <li>在新建好的空仓库页面，点蓝色链接 <strong>uploading an existing file</strong>（或已有文件时点右上角 <strong>Add file → Upload files</strong>）。</li>
+          <li>打开电脑工作区里的 <code>ielts-github-pages</code> 文件夹，<strong>全选里面所有 8 个文件</strong>（<code>index.html</code>、<code>research.html</code>、<code>manifest.json</code>、<code>sw.js</code>、<code>icon.svg</code>、<code>icon-192.png</code>、<code>icon-512.png</code>、<code>.nojekyll</code>），一次性拖进网页虚线框！</li>
+          <li>等进度条走完，拉到最底部点绿色按钮 <strong>Commit changes</strong>。</li>
+        </ol>
+      </div>
+
+      <div class="step-card">
+        <strong>Step 3 · 开启 GitHub Pages 获取专属网址（30 秒）</strong>
+        <ol style="font-size:13.5px;margin:4px 0 0;padding-left:20px;line-height:1.65;">
+          <li>点仓库顶部菜单 <strong>Settings</strong> → 左侧选 <strong>Pages</strong>。</li>
+          <li>在 <strong>Build and deployment → Branch</strong> 下拉框选 <code>main</code>，旁边文件夹保持 <code>/ (root)</code>，点 <strong>Save</strong>。</li>
+          <li>等待约 1–2 分钟刷新本页，顶部就会出现你的专属 HTTPS 永久网址：<code>https://你的用户名.github.io/ielts65/</code>！</li>
+        </ol>
+      </div>
+
+      <div class="step-card" style="margin-bottom:0;">
+        <strong>Step 4 · iPhone 14 &amp; 小米 13 添加到主屏幕（告别浏览器地址栏！）</strong>
+        <ol style="font-size:13.5px;margin:4px 0 0;padding-left:20px;line-height:1.65;">
+          <li><strong>📱 iPhone 14（Safari）：</strong>用自带 Safari 打开上述网址 → 点底部正中央<strong>「分享按钮（方框+向上箭头）」</strong>→ 下滑点<strong>「添加到主屏幕」</strong>→ 点「添加」。桌面立刻出现深翡翠绿 <strong>6.5</strong> 圆角图标，全屏独立运行！</li>
+          <li><strong>📱 小米 13（Chrome / Edge / 小米浏览器）：</strong>打开同一网址 → 点右上角菜单 → 选<strong>「安装应用」</strong>或<strong>「添加到主屏幕」</strong>即可生成独立桌面图标。</li>
+          <li><strong>☁️ 三端秒连：</strong>在电脑、iPhone 14、小米 13 各自打开本页 → 进「同步中心」粘贴同一个 <code>ghp_...</code> Token → 点<strong>「🚀 一键自动绑定并同步」</strong>，从此任意设备打卡 2 秒自动云端互通！</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- 模块 4：离线兜底（微信口令 3 秒跨端同步 + JSON 本地备份） -->
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">💬 离线兜底：微信口令 3 秒同步 &amp; JSON 本地备份</h2>
+          <p class="card-sub">无网络/不想用云端时的离线双保险：生成压缩口令发微信「文件传输助手」，或导出 JSON 归档（同样 0 Token 泄露）</p>
+        </div>
+        <span class="pill">离线兜底 · 零泄露</span>
+      </div>
+
+      <div class="btn-row" style="margin-top:0;margin-bottom:10px;">
+        <button type="button" class="btn btn-primary" onclick="generateAndCopySyncCode()">📋 生成并复制同步口令</button>
+        <button type="button" class="btn" onclick="exportJsonFile()">⬇️ 导出 JSON 备份</button>
+        <button type="button" class="btn" onclick="document.getElementById('jsonImportInput').click()">⬆️ 导入 JSON 备份</button>
+        <input type="file" id="jsonImportInput" accept=".json,application/json" style="display:none;" onchange="importJsonFile(event)">
+      </div>
+
+      <label for="syncCodeBox" style="display:block;font-size:12.5px;font-weight:700;color:var(--text-muted);margin-bottom:5px;">
+        同步口令框（以 <code>IELTS65:</code> 开头；自动剥离任何云端 Token，发微信 100% 安全）：
+      </label>
+      <textarea id="syncCodeBox" class="textarea-box" placeholder="点上方「生成并复制同步口令」，或在此粘贴另一台设备发来的 IELTS65:... 口令"></textarea>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" onclick="importSyncCode('merge')">📥 智能合并口令进度（推荐）</button>
+        <button type="button" class="btn" onclick="importSyncCode('replace')">🔄 完全覆盖当前设备</button>
+        <button type="button" class="btn btn-danger" onclick="resetAllData()">⚠️ 清空本机数据</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Mobile Bottom Navigation -->
+<nav class="mobile-nav no-print" aria-label="底部导航">
+  <button type="button" class="nav-tab active" data-tab="dashboard" onclick="switchTab('dashboard')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+    <span>看板打卡</span>
+  </button>
+  <button type="button" class="nav-tab" data-tab="checklists" onclick="switchTab('checklists')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+    <span>清单算分</span>
+  </button>
+  <button type="button" class="nav-tab" data-tab="manual" onclick="switchTab('manual')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+    <span>作战手册</span>
+  </button>
+  <button type="button" class="nav-tab" data-tab="resources" onclick="switchTab('resources')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+    <span>资源采购</span>
+  </button>
+  <button type="button" class="nav-tab" data-tab="sync" onclick="switchTab('sync')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+    <span>同步中心</span>
+  </button>
+</nav>
+
+<!-- 断更 3-7 天无痛重启 SOP 弹窗 -->
+<div class="modal-backdrop no-print" id="restartModal" onclick="if(event.target===this)closeRestartModal()">
+  <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="restartTitle">
+    <div class="card-head">
+      <h2 class="card-title" id="restartTitle">🔁 断更 3–7 天一键无痛重启 SOP</h2>
+      <button type="button" class="btn btn-sm" onclick="closeRestartModal()">关闭 ✕</button>
+    </div>
+    <div class="callout warn" style="margin-top:0;">
+      <strong>铁律：回来第一晚绝对不补欠账！</strong><br>
+      你的学时账本里早就提前扣除了 <strong>15%–20% 上班族加班断更损耗</strong>，断更几天完全在作战预案之内，彻底抛弃内疚感！
+    </div>
+
+    <div class="step-card">
+      <strong>Step 1 · 第 1 晚（30 分钟降维热身 · 消除排斥感）</strong>
+      <ul style="margin:4px 0 0;padding-left:18px;font-size:13.5px;">
+        <li>若背词 App 积压超过 200 词：立刻把每日复习上限临时调成 <strong>50–60 词、新词调为 0</strong>，分 3 天慢慢消化。</li>
+        <li>拿出 1 篇<strong>以前做过的剑雅旧文章或旧听力</strong>，轻松重听/重读 15 分钟找回熟悉感，不碰任何新难题！</li>
+      </ul>
+    </div>
+
+    <div class="step-card">
+      <strong>Step 2 · 第 2 晚（50 分钟轻切正轨 · 重建掌控感）</strong>
+      <ul style="margin:4px 0 0;padding-left:18px;font-size:13.5px;">
+        <li>在计划表上直接大方划掉断更日的任务，绝不回头补。</li>
+        <li>只保留最高优先级的 <strong>听力精听 + 阅读定位</strong>：先做 1 篇简单的 Passage 1 或 2 个 Part 听力，把节奏拉顺。</li>
+      </ul>
+    </div>
+
+    <div class="step-card">
+      <strong>Step 3 · 第 3 天起（丝滑切回常规节奏）</strong>
+      <ul style="margin:4px 0 0;padding-left:18px;font-size:13.5px;">
+        <li>正常下班走 <strong>🟢 标准日（1.5h）</strong>；如又遇加班 21:00+，立刻切 <strong>🟡 保底日（20 分钟只复习旧词+听旧音频）</strong>，守住不断链就是胜利！</li>
+      </ul>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="btn btn-primary" style="flex:1;" onclick="quickRestartToday()">⚡ 今天就按 Step 1（0.5h 🟡重启）打卡！</button>
+      <button type="button" class="btn" onclick="closeRestartModal()">先看看</button>
+    </div>
+  </div>
+</div>
+
+<!-- AI 复盘诊断卡预览弹窗 -->
+<div class="modal-backdrop no-print" id="aiReportModal" onclick="if(event.target===this)closeAiReportModal()">
+  <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="aiReportTitle" style="max-width:640px;">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title" id="aiReportTitle">🤖 AI 复盘诊断卡（实时生成）</h2>
+        <p class="card-sub">一键复制后直接粘贴发给手机 Gemini App 或电脑 Antigravity，零 Token 泄露</p>
+      </div>
+      <button type="button" class="btn btn-sm" onclick="closeAiReportModal()">关闭 ✕</button>
+    </div>
+    <textarea id="aiReportText" class="ai-preview-box" readonly aria-label="AI 复盘诊断卡内容"></textarea>
+    <div class="btn-row">
+      <button type="button" class="btn btn-primary" style="flex:1;" onclick="copyAiReport()">📋 一键复制（发给 Gemini / Antigravity）</button>
+      <button type="button" class="btn" onclick="refreshAiReportModal()">🔄 刷新数据</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function() {
+  'use strict';
+
+  /* ================= 1. 安全本地存储封装（防 iOS 隐私模式/QuickLook 崩溃） ================= */
+  var memStore = {};
+  var storageAvailable = true;
+  var STORAGE_KEY = 'ielts65_sprint_state_v1';
+
+  var safeStorage = {
+    get: function(key) {
+      try {
+        return window.localStorage.getItem(key);
+      } catch (e) {
+        storageAvailable = false;
+        return Object.prototype.hasOwnProperty.call(memStore, key) ? memStore[key] : null;
+      }
+    },
+    set: function(key, val) {
+      try {
+        window.localStorage.setItem(key, val);
+        return true;
+      } catch (e) {
+        storageAvailable = false;
+        memStore[key] = val;
+        return false;
+      }
+    },
+    remove: function(key) {
+      try {
+        window.localStorage.removeItem(key);
+      } catch (e) {
+        storageAvailable = false;
+        delete memStore[key];
+      }
+    }
+  };
+
+  /* ================= 2. 静态工程数据（严格100%忠实于源作战手册） ================= */
+  var SPRINT_START = '2026-12-18';
+  var SPRINT_END = '2027-03-27';
+  var MOCK_DATE = '2027-02-20';
+
+  var EXAM_TARGETS = {
+    '2027-02-28': { label: '2027-02-28 (2月底紧绷)', targetH: 129, totalDays: 72 },
+    '2027-03-06': { label: '2027-03-06 (抢跑备选)', targetH: 138, totalDays: 78 },
+    '2027-03-20': { label: '2027-03-20 (主推窗口①)', targetH: 160, totalDays: 92 },
+    '2027-03-27': { label: '2027-03-27 (主推窗口②)', targetH: 172, totalDays: 99 }
+  };
+
+  var SPECIAL_DAYS = {
+    '2026-12-18': { tag: '起跑', cls: '' },
+    '2027-01-01': { tag: '元旦', cls: 'cny' },
+    '2027-01-02': { tag: '元旦', cls: 'cny' },
+    '2027-01-03': { tag: '元旦', cls: 'cny' },
+    '2027-01-31': { tag: '调休班', cls: 'work' },
+    '2027-02-05': { tag: '除夕', cls: 'cny', isCny: true, planH: 2.0 },
+    '2027-02-06': { tag: '初一', cls: 'cny', isCny: true, planH: 2.0 },
+    '2027-02-07': { tag: '初二', cls: 'cny', isCny: true, planH: 4.0 },
+    '2027-02-08': { tag: '初三', cls: 'cny', isCny: true, planH: 4.0 },
+    '2027-02-09': { tag: '初四', cls: 'cny', isCny: true, planH: 4.0 },
+    '2027-02-10': { tag: '初五', cls: 'cny', isCny: true, planH: 4.0 },
+    '2027-02-11': { tag: '初六', cls: 'cny', isCny: true, planH: 4.0 },
+    '2027-02-12': { tag: '初七', cls: 'cny', isCny: true, planH: 4.0 },
+    '2027-02-13': { tag: '初八', cls: 'cny', isCny: true, planH: 3.5 },
+    '2027-02-14': { tag: '调休班', cls: 'work' },
+    '2027-02-20': { tag: '生死模考', cls: 'mock', isMock: true },
+    '2027-02-21': { tag: '模考复盘', cls: 'mock', isMock: true },
+    '2027-02-28': { tag: '备选考', cls: '' },
+    '2027-03-06': { tag: '抢跑考', cls: '' },
+    '2027-03-20': { tag: '主推考①', cls: '' },
+    '2027-03-27': { tag: '主推考②', cls: '' }
+  };
+
+  var SUBJECTS = [
+    { key: 'L', name: '🎧 听力', targetPct: 40, color: '#2563EB' },
+    { key: 'R', name: '📖 阅读', targetPct: 25, color: '#15803D' },
+    { key: 'W', name: '✍️ 写作', targetPct: 20, color: '#D97706' },
+    { key: 'S', name: '🗣️ 口语', targetPct: 15, color: '#9333EA' }
+  ];
+
+  // 第 1 周逐日启动清单（12/18 - 12/24，22个具体可勾选子项）
+  var WEEK1_DAYS = [
+    {
+      date: '12/18', dow: '周五晚', est: '60m',
+      items: [
+        { id: 'w1-1218-1', html: '复盘已做完的《剑18》Test 1 听/读错题：逐题标出是“规则/漏拼”“没听出连读/替换”还是“超时蒙题”，确认短板分布。' },
+        { id: 'w1-1218-2', html: '下单精简纸质书（见「资源与采购清单」Tab，次日达）。' }
+      ]
+    },
+    {
+      date: '12/19', dow: '周六', est: '2.5h',
+      items: [
+        { id: 'w1-1219-1', html: '<strong>上午（75m）补测写作：</strong>打开电脑纯记事本（<strong>关闭自动拼写检查</strong>），限时 20m 写《剑18》T1 小作文 + 40m 写大作文；立刻丢进 <a href="https://newbeewriting.com" target="_blank" rel="noopener">NewBeeWriting</a> 或 <a href="https://www.essay.art/" target="_blank" rel="noopener">Essay.Art</a> 获取 AI 四项估分与语法错题数。' },
+        { id: 'w1-1219-2', html: '<strong>下午（45m）补测口语：</strong>打开 <a href="https://www.ieltsbro.com/" target="_blank" rel="noopener">雅思哥</a> App 随机抽 3 道 Part 1 + 1 张 Part 2，不查词典手机录音自测，听回放确认自己卡顿点。' },
+        { id: 'w1-1219-3', html: '<strong>晚间（30m）：</strong>在手机装好 <strong>1 个</strong>背词 App（墨墨/不背单词二选一，直接选“雅思核心高频词”词库）+《每日英语听力》。' }
+      ]
+    },
+    {
+      date: '12/20', dow: '周日', est: '3.0h',
+      items: [
+        { id: 'w1-1220-1', html: '<strong>上午（45m）熟悉全机考环境：</strong>电脑打开 <a href="https://www.chinaielts.org/about-ielts/computer" target="_blank" rel="noopener">官方机考指南</a> 与 <a href="https://www.chinaielts.org/prepare/ielts-practice-tests" target="_blank" rel="noopener">官方在线模拟试题</a>，完整试用听力打字切框、阅读右键高亮、写作字数统计；收藏 <a href="https://ielts.koolearn.com" target="_blank" rel="noopener">新东方雅思Pro</a>，安装 <a href="https://www.ieltsbro.com/" target="_blank" rel="noopener">雅思哥 PC 机考软件</a> 与 <a href="https://apps.ankiweb.net/" target="_blank" rel="noopener">Anki</a>。' },
+        { id: 'w1-1220-2', html: '<strong>上午（75m）阅读思维切换：</strong>B 站 1.5x 倍速看 <a href="https://space.bilibili.com/490933610" target="_blank" rel="noopener">刘洪波 B 站主页</a> 阅读真经核心切片，建立“平行定位+同义替换”认知。' },
+        { id: 'w1-1220-3', html: '<strong>下午（60m）听力首战精听：</strong>用《每日英语听力》做《剑16》Test 1 <strong>Part 1</strong>，把做错和没听清的句子单句循环听写 3 遍并在电脑敲出拼写。' }
+      ]
+    },
+    {
+      date: '12/21', dow: '周一', est: '1.5h',
+      items: [
+        { id: 'w1-1221-1', html: '早通勤（20m）：背词 App 雅思高频词 30 新词。' },
+        { id: 'w1-1221-2', html: '午休（15m）：背《538 考点词》第 1 组（30 词）。' },
+        { id: 'w1-1221-3', html: '晚间（55m）：<strong>主攻听力</strong>——做《剑16》Test 1 <strong>Part 2</strong> + 错句单句循环盲打精听（重点抓地图/单选干扰项）。' }
+      ]
+    },
+    {
+      date: '12/22', dow: '周二', est: '1.5h',
+      items: [
+        { id: 'w1-1222-1', html: '早通勤（20m）：背词 App 30 新词 + 复习旧词。' },
+        { id: 'w1-1222-2', html: '午休（15m）：《538 考点词》第 2 组（30 词）。' },
+        { id: 'w1-1222-3', html: '晚间（55m）：<strong>主攻阅读</strong>——读《阅读真经总纲》前半本 + 限时 38 分钟在电脑端做《剑16》Test 1 <strong>Passage 1–2</strong>，把同义替换录入 Anki。' }
+      ]
+    },
+    {
+      date: '12/23', dow: '周三', est: '1.5h',
+      items: [
+        { id: 'w1-1223-1', html: '早通勤（20m）：背词 App 30 新词 + 复习。' },
+        { id: 'w1-1223-2', html: '午休（15m）：《538 考点词》第 3 组（30 词）+ Anki 刷卡。' },
+        { id: 'w1-1223-3', html: '晚间（55m）：<strong>主攻听力</strong>——B 站看 15 分钟 <a href="https://search.bilibili.com/all?keyword=%E4%BD%95%E7%90%BC+%E9%9B%85%E6%80%9D%E5%90%AC%E5%8A%9B" target="_blank" rel="noopener">何琼听力切片</a>“填空预判”，立刻做《剑16》Test 2 <strong>Part 1–2</strong> 并盲打精听错句。' }
+      ]
+    },
+    {
+      date: '12/24', dow: '周四', est: '1.5h',
+      items: [
+        { id: 'w1-1224-1', html: '早通勤（20m）：背词 App 30 新词 + 复习。' },
+        { id: 'w1-1224-2', html: '午休（15m）：浏览 <a href="https://ieltsliz.com/" target="_blank" rel="noopener">IELTS Liz</a> 1 篇 Task 1 动态图范文，对照体会与考研二图表作文的异同。' },
+        { id: 'w1-1224-3', html: '晚间（55m）：<strong>主攻阅读</strong>——读完《阅读真经总纲》后半本 + 做《剑16》Test 2 <strong>Passage 1–2</strong> + 复盘并录入 Anki。' },
+        { id: 'w1-1224-4', html: '睡前（10m）：跟读 <a href="https://search.bilibili.com/all?keyword=%E6%9D%A8%E5%B8%85+%E9%9B%85%E6%80%9D%E5%8F%A3%E8%AF%AD900%E5%8F%A5" target="_blank" rel="noopener">杨帅 900 句</a> 10 句热身。' }
+      ]
+    }
+  ];
+
+  // 春节 9 天闭关日课表（精确总计 31.5h）
+  var CNY_DAYS = [
+    {
+      date: '02/05', lunar: '除夕（周五）', totalH: 2.0, output: '不断链 + 听力 1 套入袋',
+      blocks: [
+        { id: 'cny-0205-am', label: '早间黄金块 07:30–09:30', hours: 2.0, text: '电脑限时做《剑18》Test 2 听力全套（35m）+ 错句精听（45m）+ Anki 刷词与 3 个 Part 1 口语题（40m）。' }
+      ],
+      restNote: '午后/晚间：彻底休息！安心陪家人贴春联、吃年夜饭、看春晚。'
+    },
+    {
+      date: '02/06', lunar: '初一（周六）', totalH: 2.0, output: '完成《剑18》T2 听读闭环',
+      blocks: [
+        { id: 'cny-0206-am', label: '早间黄金块 08:00–10:00', hours: 2.0, text: '电脑限时做《剑18》Test 2 阅读全套 60m + 错题同义替换复盘入 Anki（45m）+ 背词复习（15m）。' }
+      ],
+      restNote: '午后/晚间：彻底休息！走亲访友、拜年放松。'
+    },
+    {
+      date: '02/07', lunar: '初二（周日）', totalH: 4.0, output: '写作 2 篇闭环 + 4 个口语母题',
+      blocks: [
+        { id: 'cny-0207-am', label: '早间黄金块 07:30–09:30', hours: 2.0, text: '写作闭关①——记事本限时写 1 篇 Task 1 动态图 + 1 篇 Task 2 大作文（60m）+ AI 批改并手动订正全部语法硬伤、重写 1 遍弱段（60m）。' },
+        { id: 'cny-0207-pm', label: '午后/晚间攻坚块', hours: 2.0, text: '口语母题搭建①——对照雅思哥 1–4 月新题库，写出人物类 2 个 + 地点类 2 个万能母题关键词提纲，逐一录音说满 2 分钟并回听纠卡顿。' }
+      ]
+    },
+    {
+      date: '02/08', lunar: '初三（周一）', totalH: 4.0, output: '完整吃透《剑18》T3',
+      blocks: [
+        { id: 'cny-0208-am', label: '早间黄金块 07:30–09:30', hours: 2.0, text: '电脑连考《剑18》Test 3 听力 + 阅读（100m）+ 算分标错题（20m）。' },
+        { id: 'cny-0208-pm', label: '午后/晚间攻坚块', hours: 2.0, text: '深度复盘《剑18》T3——精听 Part 3–4 错句（60m）+ 阅读错题同义替换入 Anki（45m）+ 背词（15m）。' }
+      ]
+    },
+    {
+      date: '02/09', lunar: '初四（周二）', totalH: 4.0, output: '8 个口语母题全定稿！+ 听力破局',
+      blocks: [
+        { id: 'cny-0209-am', label: '早间黄金块 07:30–09:30', hours: 2.0, text: '口语母题搭建②——完成物品类 2 个 + 事件类 2 个万能母题关键词提纲并录音（80m）；拿 10 道当季 Part 2 题卡做“30 秒快速套母题”演练（40m）。' },
+        { id: 'cny-0209-pm', label: '午后/晚间攻坚块', hours: 2.0, text: '听力专项攻坚——针对前 3 套错得最多的题型（通常是 Part 3 多选/配对或地图题），集中刷 15–20 题专项 + 复盘干扰项规律（90m）+ 复习 Anki（30m）。' }
+      ]
+    },
+    {
+      date: '02/10', lunar: '初五（周三）', totalH: 4.0, output: '写作再添 2 篇 + 完成《剑19》T1',
+      blocks: [
+        { id: 'cny-0210-am', label: '早间黄金块 07:30–09:30', hours: 2.0, text: '写作闭关②——记事本限时写 1 篇 Task 1 静态表/饼图 + 1 篇 Task 2（60m）+ AI 批改纠错重写（60m）。' },
+        { id: 'cny-0210-pm', label: '午后/晚间攻坚块', hours: 2.0, text: '电脑连考《剑19》Test 1 听力 + 阅读（100m）+ 算分标错（20m）。' }
+      ]
+    },
+    {
+      date: '02/11', lunar: '初六（周四）', totalH: 4.0, output: '吃透《剑19》T1 + Part 1/3 成型',
+      blocks: [
+        { id: 'cny-0211-am', label: '早间黄金块 07:30–09:30', hours: 2.0, text: '深度复盘《剑19》T1——听力 Part 3–4 精听盲打（65m）+ 阅读 Passage 2–3 错题精析入 Anki（55m）。' },
+        { id: 'cny-0211-pm', label: '午后/晚间攻坚块', hours: 2.0, text: '口语 Part 1 + Part 3 串刷——用雅思哥过完 15 个高频 Part 1 话题（每题 25 秒答法录音），再练 3 组 Part 3 观点延伸话术（90m）+ 词库复习（30m）。' }
+      ]
+    },
+    {
+      date: '02/12', lunar: '初七（周五）', totalH: 4.0, output: '6 篇闭关写作收官 + 《剑19》T2',
+      blocks: [
+        { id: 'cny-0212-am', label: '早间黄金块 07:30–09:30', hours: 2.0, text: '写作闭关③——限时写 1 篇 Task 1 流程图/地图 + 1 篇 Task 2（60m）+ AI 批改并整理自己的“高频语法错 TOP 5 清单”（60m）。' },
+        { id: 'cny-0212-pm', label: '午后/晚间攻坚块', hours: 2.0, text: '电脑连考《剑19》Test 2 听力 + 阅读（100m）+ 算分对答案（20m）。' }
+      ]
+    },
+    {
+      date: '02/13', lunar: '初八（周六）', totalH: 3.5, output: '闭关收官，锁定 2/20 模考冲刺势能',
+      blocks: [
+        { id: 'cny-0213-am', label: '早间黄金块 08:00–10:30', hours: 2.5, text: '深度复盘《剑19》T2 听读全部错题入 Anki（90m）；把 8 个口语母题从头到尾脱稿计时连过 1 遍（60m）。' },
+        { id: 'cny-0213-pm', label: '午后收尾块', hours: 1.0, text: '整理春节 9 天听读分数曲线与错题清单，打包收尾，晚间早睡备战 02/14（周日）调休复工！' }
+      ]
+    }
+  ];
+
+  // 采购清单（4项核心 + 1项应急选配）
+  var PURCHASE_ITEMS = [
+    {
+      id: 'buy-1', core: true, defaultCost: 85, budget: '55 – 110 元',
+      name: '《剑桥雅思官方真题集》选买 1–2 本',
+      sub: '认准群言出版社正版；最新已出至剑21（2026年7月发布）；若已有剑18只需补买剑19，或买剑17+19两本。',
+      roi: '纸质书仅用于机考做完后离线精读、划同义替换（下班护眼）；《剑16/20/21》直接用新东方雅思Pro 或雅思哥免费机考完成。'
+    },
+    {
+      id: 'buy-2', core: true, defaultCost: 55, budget: '35 – 75 元',
+      name: '刘洪波《雅思阅读真经总纲》+《538 考点词》',
+      sub: '单买总纲配免费电子词表约 35 元；纸质套装约 75 元。',
+      roi: '考研党阅读思维切换最快抓手：1 周读完总纲，3 周刷完《538 考点词》，直接推向阅读 7.0–7.5。'
+    },
+    {
+      id: 'buy-3', core: true, defaultCost: 40, budget: '29 – 55 元',
+      name: 'AI 写作批改月卡（1–2 个月）',
+      sub: 'NewBeeWriting / Essay.Art 二选一。',
+      roi: '从 1 月中旬到 3 月考前，每写完 1 篇作文 20 秒扫光拼写、三单、冠词、单复数和时态硬伤。'
+    },
+    {
+      id: 'buy-4', core: true, defaultCost: 200, budget: '200 – 210 元',
+      name: '考前 2 篇资深老师/前考官人工写作精批',
+      sub: '约 100–105 元/篇（Phase 3 考前 3 周 & 考前 10 天各 1 篇）。',
+      roi: '专查 AI 看不出的“考研模板腔”“Overview 漏写”“Task 2 偏题/逻辑跳跃”，稳稳锁住 5.5 冲 6.0。'
+    },
+    {
+      id: 'buy-opt', core: false, defaultCost: 200, budget: '约 150–300 元（选配应急）',
+      name: '口语外教全真模考 2–3 节（仅 2/20 模考口语 <5.0 时触发）',
+      sub: 'Preply（15–30 美元/50m）、Cambly（9–18.75 美元/30m）或靠谱菲教（25–80 元/25m）。',
+      roi: '仅用于克服考前开口紧张与卡壳救场，平时不花这笔钱。'
+    }
+  ];
+
+  // 全部 33 条实测有效直达链接（100% 源自作战手册，零新增编造）
+  var RESOURCES = [
+    // 官方全机考/报名/政策 (8)
+    { cat: 'official', name: '官方机考指南', fee: '免费', desc: '第 1 周必进！了解 2026.9 后大陆全机考界面规则与操作细节。', url: 'https://www.chinaielts.org/about-ielts/computer' },
+    { cat: 'official', name: '官方在线模拟试题', fee: '免费', desc: '亲测左右分屏高亮、听力填词切框、Heading 拖拽与倒计时。', url: 'https://www.chinaielts.org/prepare/ielts-practice-tests' },
+    { cat: 'official', name: 'NEEA 雅思报名官网', fee: '报名 1990 元', desc: '2/20 模考达标后锁定 3 月下旬（或抢跑 2/28、3/6）周末机考。', url: 'https://ielts.neea.cn/' },
+    { cat: 'official', name: 'IELTS Ready: Premium 专页', fee: '报名后免费激活', desc: '报名机考后立即白嫖解锁 40 套官方全真机考模考打最后 4 周冲刺。', url: 'https://www.chinaielts.org/prepare/ielts-ready-premium' },
+    { cat: 'official', name: '官方评分标准解读', fee: '免费', desc: '核查总分 .25 进 .5 规则，以及写作/口语 5.5 评分界限。', url: 'https://www.chinaielts.org/prepare/understand-ielts-score' },
+    { cat: 'official', name: '单科重考（OSR）专页', fee: 'OSR 1400 元', desc: '了解考后 60 天内单科补考（限 1 次 1 科）兜底规则与认可范围。', url: 'https://www.chinaielts.org/book-ielts/one-skill-retake' },
+    { cat: 'official', name: 'Cambridge English CEFR 标准', fee: '免费', desc: '官方 CEFR 等级标准与各级别所需指导学时权威依据。', url: 'https://www.cambridgeenglish.org/exams-and-tests/cefr/' },
+    { cat: 'official', name: 'IELTS–CEFR 映射', fee: '免费', desc: '官方雅思分数与 CEFR 欧标能力等级（4.0 B1 → 6.5 B2 上限）对照。', url: 'https://www.ielts.org/about-ielts/ielts-in-cefr-scale' },
+
+    // B站名师切片 (9)
+    { cat: 'bilibili', name: '刘洪波 B 站主页', fee: '免费', desc: '1.5x 倍速看阅读真经核心切片，建立“平行定位+同义替换”认知。', url: 'https://space.bilibili.com/490933610' },
+    { cat: 'bilibili', name: '刘洪波 538 考点词', fee: '免费', desc: '直切雅思阅读高频同义替换考点词，3 周刷完第 1 轮。', url: 'https://search.bilibili.com/all?keyword=%E5%88%98%E6%B4%AA%E6%B3%A2+538%E8%80%83%E7%82%B9%E8%AF%8D' },
+    { cat: 'bilibili', name: '何琼雅思听力切片', fee: '免费', desc: '只看痛点切片：填空预判、地图题方位词与审题定位技巧。', url: 'https://search.bilibili.com/all?keyword=%E4%BD%95%E7%90%BC+%E9%9B%85%E6%80%9D%E5%90%AC%E5%8A%9B' },
+    { cat: 'bilibili', name: '郭佳荣雅思听力切片', fee: '免费', desc: '专攻听力选择/配对干扰项拆解与地图题方位词训练。', url: 'https://search.bilibili.com/all?keyword=%E9%83%AD%E4%BD%B3%E8%8D%A3+%E9%9B%85%E6%80%9D%E5%90%AC%E5%8A%9B' },
+    { cat: 'bilibili', name: '雅思哥 B 站主页', fee: '免费', desc: '考情速报、当季口语换题动态与机考操作讲解切片。', url: 'https://space.bilibili.com/351670004' },
+    { cat: 'bilibili', name: '杨帅雅思口语 900 句', fee: '免费', desc: '12/25–1/19 换题期每晚睡前 10 分钟跟读录音，把口腔肌肉活动开。', url: 'https://search.bilibili.com/all?keyword=%E6%9D%A8%E5%B8%85+%E9%9B%85%E6%80%9D%E5%8F%A3%E8%AF%AD900%E5%8F%A5' },
+    { cat: 'bilibili', name: '顾家北 B 站主页', fee: '免费', desc: '写作逻辑展开与常见语法硬伤纠错痛点切片（绝不追长课）。', url: 'https://space.bilibili.com/521525432' },
+    { cat: 'bilibili', name: '杜仕明 B 站主页', fee: '免费', desc: '写作思路破题与避免中式模板腔的干货短视频切片。', url: 'https://space.bilibili.com/1656775038' },
+    { cat: 'bilibili', name: '雅思长难句与基础语法速查', fee: '免费', desc: '无需买语法书！偶有遗忘的从句知识点花 10 分钟现搜现补。', url: 'https://search.bilibili.com/all?keyword=%E9%9B%85%E6%80%9D%E9%95%BF%E9%9A%BE%E5%8F%A5+%E5%9F%BA%E7%A1%80%E8%AF%AD%E6%B3%95' },
+
+    // 刷题/精听/背词工具 (10)
+    { cat: 'practice', name: '新东方雅思Pro', fee: '核心免费', desc: '电脑端主力刷正版《剑16–21》全真分屏机考，免费好用。', url: 'https://ielts.koolearn.com' },
+    { cat: 'practice', name: '雅思哥官网（App + PC）', fee: '核心免费', desc: '电脑端机考模拟 + 手机端刷 2027 年 1–4 月当季口语题库。', url: 'https://www.ieltsbro.com/' },
+    { cat: 'practice', name: '每日英语听力（客户端下载）', fee: '基础免费', desc: '听力冲 7.0 主力：剑雅真题单句循环精听、AB 复读、通勤听 6 Minute English。', url: 'https://www.eudic.net/v4/en/app/ting' },
+    { cat: 'practice', name: '每日英语听力（网页版精听大厅）', fee: '基础免费', desc: '电脑端网页直接精听真题音频，配合盲打听写效率极高。', url: 'https://ting.eudic.net/' },
+    { cat: 'practice', name: '考满分官网', fee: '基础免费', desc: '新东方雅思Pro 偶发卡顿时无缝顶上的免费分屏刷题备选。', url: 'https://www.kmf.com/' },
+    { cat: 'practice', name: '小站雅思官网', fee: '基础免费', desc: '另一款免费机考刷题与听读练习备用平台。', url: 'https://www.zhan.com/' },
+    { cat: 'practice', name: '墨墨背单词', fee: '免费/扩容费', desc: '背词 App 二选一，早通勤 15–20 分钟刷雅思核心高频词。', url: 'https://www.maimemo.com/' },
+    { cat: 'practice', name: '不背单词', fee: '免费/扩容费', desc: '背词 App 二选一，带真实语境例句，适合通勤复习旧词。', url: 'https://bbdc.cn/' },
+    { cat: 'practice', name: 'Anki 桌面端', fee: 'Win/Android 免费', desc: '专门录入听读漏掉的“题干词 ↔ 原文同义替换”错题卡片。', url: 'https://apps.ankiweb.net/' },
+    { cat: 'practice', name: 'AnkiWeb 网页同步', fee: '免费', desc: '手机浏览器午休直接刷电脑录入的同义替换卡，免费跨端。', url: 'https://ankiweb.net/' },
+
+    // 写作AI与范文/外教 (6)
+    { cat: 'writing', name: 'NewBeeWriting', fee: '免费额度/月卡', desc: '写完立刻丢进去获取四项估分，20 秒扫光拼写/三单/冠词/时态硬伤。', url: 'https://newbeewriting.com' },
+    { cat: 'writing', name: 'Essay.Art', fee: '免费额度/月卡', desc: 'AI 雅思作文批改二选一，适合 1 月中旬到考前高频纠错。', url: 'https://www.essay.art/' },
+    { cat: 'writing', name: 'IELTS Liz', fee: '文章免费', desc: '午休必看 Task 1/2 极简四段式范文，快速去掉考研模板腔。', url: 'https://ieltsliz.com/' },
+    { cat: 'writing', name: 'IELTS Advantage', fee: '文章免费', desc: '极简高分结构与自然逻辑衔接范例，专治机械连接词。', url: 'https://www.ieltsadvantage.com/' },
+    { cat: 'writing', name: 'Preply 外教平台', fee: '15–30美元/50m', desc: '应急选配（仅 2/20 模考口语 <5.0 启用，支持支付宝；偶有波动建议连稳 Wi-Fi）。', url: 'https://preply.com' },
+    { cat: 'writing', name: 'Cambly 外教平台', fee: '9–18.75美元/30m', desc: '应急选配（仅 2/20 模考口语 <5.0 启用，考前约 2–3 次全真模考治紧张）。', url: 'https://www.cambly.com' }
+  ];
+
+  /* ================= 3. 状态初始化与持久化 ================= */
+  var GIST_FILENAME = 'ielts65_tracker_sync_v1.json';
+  var LEGACY_GIST_FILENAME = 'ielts65_progress.json';
+
+  function defaultState() {
+    return {
+      v: 2,
+      updatedAt: new Date().toISOString(),
+      theme: 'light',
+      targetExam: '2027-03-27',
+      logs: {},
+      week1Checks: {},
+      cnyChecks: {},
+      purchaseChecks: {},
+      purchaseCosts: {},
+      calc: { mode: 'band', L: 7.0, R: 7.5, W: 5.5, S: 5.0, L_raw: 30, R_raw: 33 },
+      gist: { token: '', gistId: '', autoSync: true, lastSync: '', lastSyncTime: '' }
+    };
+  }
+
+  function loadState() {
+    var base = defaultState();
+    var raw = safeStorage.get(STORAGE_KEY);
+    if (!raw) return base;
+    try {
+      var parsed = JSON.parse(raw);
+      var parsedGist = parsed.gist && typeof parsed.gist === 'object' ? parsed.gist : {};
+      var mergedGist = Object.assign({}, base.gist, parsedGist);
+      if (parsedGist.autoSync === undefined) mergedGist.autoSync = true;
+      return {
+        v: 2,
+        updatedAt: parsed.updatedAt || base.updatedAt,
+        theme: parsed.theme === 'dark' ? 'dark' : 'light',
+        targetExam: EXAM_TARGETS[parsed.targetExam] ? parsed.targetExam : base.targetExam,
+        logs: parsed.logs && typeof parsed.logs === 'object' ? parsed.logs : {},
+        week1Checks: parsed.week1Checks && typeof parsed.week1Checks === 'object' ? parsed.week1Checks : {},
+        cnyChecks: parsed.cnyChecks && typeof parsed.cnyChecks === 'object' ? parsed.cnyChecks : {},
+        purchaseChecks: parsed.purchaseChecks && typeof parsed.purchaseChecks === 'object' ? parsed.purchaseChecks : {},
+        purchaseCosts: parsed.purchaseCosts && typeof parsed.purchaseCosts === 'object' ? parsed.purchaseCosts : {},
+        calc: Object.assign({}, base.calc, parsed.calc || {}),
+        gist: mergedGist
+      };
+    } catch (e) {
+      return base;
+    }
+  }
+
+  var state = loadState();
+  var autoSyncTimer = null;
+  var isSyncing = false;
+  var hasPendingUpload = false;
+  var syncUiStatus = (state.gist && state.gist.token)
+    ? (state.gist.lastSyncTime ? 'synced' : 'bound')
+    : 'unconfigured';
+
+  function persistState(skipAutoSync) {
+    state.updatedAt = new Date().toISOString();
+    safeStorage.set(STORAGE_KEY, JSON.stringify(state));
+    if (!skipAutoSync && state.gist && state.gist.autoSync && state.gist.token) {
+      hasPendingUpload = true;
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        syncUiStatus = 'offline';
+        updateHeaderSyncCapsule();
+      } else {
+        clearTimeout(autoSyncTimer);
+        autoSyncTimer = setTimeout(function() { window.gistPush(true); }, 2000);
+      }
+    }
+    var inlinePreview = document.getElementById('tab5AiPreview');
+    if (inlinePreview && inlinePreview.offsetParent !== null) {
+      inlinePreview.value = buildAiDiagnosticReport();
+    }
+  }
+
+  /* ================= 4. 日期工具 ================= */
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+  function formatYMD(d) {
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function parseYMD(str) {
+    var p = str.split('-');
+    return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  }
+  function diffDays(fromStr, toStr) {
+    var a = parseYMD(fromStr);
+    var b = parseYMD(toStr);
+    return Math.round((b.getTime() - a.getTime()) / 86400000);
+  }
+  function getTodayYMD() {
+    return formatYMD(new Date());
+  }
+  function getDefaultToday() {
+    var t = getTodayYMD();
+    if (t < SPRINT_START) return SPRINT_START;
+    if (t > SPRINT_END) return SPRINT_END;
+    return t;
+  }
+
+  /* ================= 5. Toast 与主题 ================= */
+  var toastTimer = null;
+  function showToast(msg) {
+    var el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function() { el.classList.remove('show'); }, 2500);
+  }
+
+  function applyTheme(t) {
+    state.theme = t;
+    document.documentElement.setAttribute('data-theme', t);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', t === 'dark' ? '#101513' : '#1B5E4B');
+    document.getElementById('themeIcon').textContent = t === 'dark' ? '☀️' : '🌙';
+    document.getElementById('themeLabel').textContent = t === 'dark' ? '浅色纸张' : '护眼暗色';
+  }
+  window.toggleTheme = function() {
+    applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+    persistState(true);
+  };
+
+  /* ================= 6. Tab 切换与手册折叠 ================= */
+  window.switchTab = function(tabName) {
+    var panels = document.querySelectorAll('.tab-panel');
+    for (var i = 0; i < panels.length; i++) {
+      panels[i].classList.toggle('active', panels[i].id === 'tab-' + tabName);
+    }
+    var tabs = document.querySelectorAll('.nav-tab');
+    for (var j = 0; j < tabs.length; j++) {
+      tabs[j].classList.toggle('active', tabs[j].getAttribute('data-tab') === tabName);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  window.toggleAllManual = function(open) {
+    var secs = document.querySelectorAll('details.manual-sec');
+    for (var i = 0; i < secs.length; i++) secs[i].open = open;
+  };
+  window.openSection = function(id) {
+    var el = document.getElementById(id);
+    if (el && el.tagName === 'DETAILS') el.open = true;
+  };
+
+  /* ================= 7. Tab 1 看板、打卡与 99 天热力图 ================= */
+  var selectedDate = getDefaultToday();
+  var formTier = 'green';
+  var formSubjects = ['L'];
+
+  function getPhaseLabel(dateStr) {
+    if (dateStr <= '2026-12-24') return 'Phase 0 · 极速唤醒';
+    if (dateStr <= '2027-01-14') return 'Phase 1 · 听力止血';
+    if (dateStr <= '2027-02-21') return 'Phase 2 · 闭关模考';
+    return 'Phase 3 · 全真冲刺';
+  }
+
+  function calcStats() {
+    var totalHours = 0;
+    var subjHours = { L: 0, R: 0, W: 0, S: 0 };
+    var counts = { green: 0, yellow: 0, red: 0 };
+    var dates = Object.keys(state.logs).sort();
+
+    for (var i = 0; i < dates.length; i++) {
+      var log = state.logs[dates[i]];
+      if (!log) continue;
+      var h = Number(log.hours) || 0;
+      totalHours += h;
+      if (counts[log.status] !== undefined) counts[log.status]++;
+      var subjs = Array.isArray(log.subjects) && log.subjects.length ? log.subjects : [];
+      if (h > 0 && subjs.length > 0) {
+        var share = h / subjs.length;
+        for (var s = 0; s < subjs.length; s++) {
+          if (subjHours[subjs[s]] !== undefined) subjHours[subjs[s]] += share;
+        }
+      }
+    }
+
+    // 计算当前连胜（🟢 和 🟡 都算不断链）与最长连胜
+    var activeDates = dates.filter(function(d) {
+      var st = state.logs[d].status;
+      return st === 'green' || st === 'yellow';
+    });
+    var bestStreak = 0;
+    var curRun = 0;
+    var prev = null;
+    for (var k = 0; k < activeDates.length; k++) {
+      var cur = activeDates[k];
+      if (prev && diffDays(prev, cur) === 1) {
+        curRun++;
+      } else {
+        curRun = 1;
+      }
+      if (curRun > bestStreak) bestStreak = curRun;
+      prev = cur;
+    }
+
+    var currentStreak = 0;
+    if (activeDates.length > 0) {
+      var anchor = activeDates[activeDates.length - 1];
+      var today = getTodayYMD();
+      // 如果最近一次打卡就在今天/昨天，或者当前日期处于冲刺区间内则直接以最近有效记录往前算
+      if (diffDays(anchor, today) <= 1 || today < SPRINT_START || today > SPRINT_END) {
+        currentStreak = 1;
+        for (var m = activeDates.length - 2; m >= 0; m--) {
+          if (diffDays(activeDates[m], activeDates[m + 1]) === 1) {
+            currentStreak++;
+          } else {
+            break;
+          }
+        }
+      }
+    }
+
+    return {
+      totalHours: Math.round(totalHours * 100) / 100,
+      subjHours: subjHours,
+      counts: counts,
+      currentStreak: currentStreak,
+      bestStreak: bestStreak
+    };
+  }
+
+  function renderDashboard() {
+    var stats = calcStats();
+    var target = EXAM_TARGETS[state.targetExam] || EXAM_TARGETS['2027-03-27'];
+    var today = getTodayYMD();
+    var refDate = today < SPRINT_START ? SPRINT_START : today;
+
+    document.getElementById('examTargetSelect').value = state.targetExam;
+    var remain = diffDays(refDate, state.targetExam);
+    document.getElementById('kpiCountdown').innerHTML = (remain >= 0 ? remain : 0) + '<small>天</small>';
+    document.getElementById('kpiPhaseBadge').textContent = getPhaseLabel(refDate);
+
+    var mockRemain = diffDays(refDate, MOCK_DATE);
+    document.getElementById('kpiMockMeta').textContent = mockRemain > 0
+      ? '距 2/20 生死模考：' + mockRemain + ' 天'
+      : (mockRemain === 0 ? '⚡ 今日就是 2/20 生死模考日！' : '2/20 模考节点已过，全力机考冲刺！');
+
+    var pct = Math.min(100, Math.round((stats.totalHours / target.targetH) * 100));
+    document.getElementById('kpiTotalHours').innerHTML = stats.totalHours.toFixed(1) + '<small>/ ' + target.targetH + 'h</small>';
+    document.getElementById('kpiPctText').textContent = pct + '%';
+    document.getElementById('kpiHoursBar').style.width = pct + '%';
+    document.getElementById('kpiHoursMeta').textContent = stats.totalHours >= 130
+      ? '🎉 已跨过 130h 唤醒底线，稳步锁定 6.5！'
+      : '距 130h 唤醒底线还差 ' + Math.max(0, 130 - stats.totalHours).toFixed(1) + 'h';
+
+    document.getElementById('kpiStreak').innerHTML = stats.currentStreak + '<small>天</small>';
+    document.getElementById('kpiTierCounts').textContent = '🟢 ' + stats.counts.green + '天 · 🟡 ' + stats.counts.yellow + '天 · 🔴 ' + stats.counts.red + '天';
+    document.getElementById('kpiBestStreak').textContent = '历史最长连胜：' + stats.bestStreak + ' 天';
+
+    // 同步第1周和春节进度到顶部第4张卡
+    var w1Total = 0, w1Done = 0;
+    for (var i = 0; i < WEEK1_DAYS.length; i++) {
+      for (var j = 0; j < WEEK1_DAYS[i].items.length; j++) {
+        w1Total++;
+        if (state.week1Checks[WEEK1_DAYS[i].items[j].id]) w1Done++;
+      }
+    }
+    var w1Pct = w1Total ? Math.round((w1Done / w1Total) * 100) : 0;
+    document.getElementById('kpiW1Pct').innerHTML = w1Pct + '%<small>第1周</small>';
+
+    var cnyEarned = 0;
+    for (var c = 0; c < CNY_DAYS.length; c++) {
+      for (var b = 0; b < CNY_DAYS[c].blocks.length; b++) {
+        if (state.cnyChecks[CNY_DAYS[c].blocks[b].id]) cnyEarned += CNY_DAYS[c].blocks[b].hours;
+      }
+    }
+    document.getElementById('kpiCnyPill').textContent = '春节 ' + cnyEarned.toFixed(1) + '/31.5h';
+
+    // 渲染四科占比条
+    var sumSubj = stats.subjHours.L + stats.subjHours.R + stats.subjHours.W + stats.subjHours.S;
+    var barsHtml = '';
+    for (var s = 0; s < SUBJECTS.length; s++) {
+      var sb = SUBJECTS[s];
+      var h = stats.subjHours[sb.key];
+      var actualPct = sumSubj > 0 ? Math.round((h / sumSubj) * 100) : 0;
+      barsHtml += '<div class="subj-row">' +
+        '<div class="subj-name">' + sb.name + '</div>' +
+        '<div class="subj-track" title="当前 ' + actualPct + '% / 目标 ' + sb.targetPct + '%">' +
+          '<div class="subj-fill" style="width:' + Math.min(100, actualPct) + '%;background:' + sb.color + '"></div>' +
+          '<div class="subj-target-mark" style="left:' + sb.targetPct + '%"></div>' +
+        '</div>' +
+        '<div class="subj-stat"><strong>' + actualPct + '%</strong> (' + h.toFixed(1) + 'h)</div>' +
+      '</div>';
+    }
+    document.getElementById('subjBars').innerHTML = barsHtml;
+
+    // 动态策略提示
+    var tip = '把 40% 火力压在听力短板，唤醒考研阅读核武器冲 7.0–7.5，加班日切 🟡 20 分钟只求不断链！';
+    if (sumSubj >= 3) {
+      var lPct = (stats.subjHours.L / sumSubj) * 100;
+      if (lPct < 30) {
+        tip = '⚠️ 听力占比目前仅 ' + Math.round(lPct) + '%（目标 40%），今晚优先安排 1 组剑雅真题单句循环盲打精听！';
+      } else if (stats.counts.green + stats.counts.yellow >= 7) {
+        tip = '👏 已累计坚持 ' + (stats.counts.green + stats.counts.yellow) + ' 个有效学习日！记得周末保留周日 16:00 后彻底休息防过劳。';
+      }
+    }
+    document.getElementById('dailyStrategyTip').textContent = tip;
+
+    renderHeatmap();
+  }
+
+  window.onExamTargetChange = function(val) {
+    if (!EXAM_TARGETS[val]) return;
+    state.targetExam = val;
+    persistState();
+    renderDashboard();
+    showToast('已切换目标考期为 ' + val);
+  };
+
+  /* 打卡表单交互 */
+  function loadDateToForm(dateStr) {
+    selectedDate = dateStr;
+    var sp = SPECIAL_DAYS[dateStr];
+    var dObj = parseYMD(dateStr);
+    var dows = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+    var dowText = dows[dObj.getDay()];
+    var todayStr = getDefaultToday();
+    var badge = dateStr + ' ' + dowText + (sp ? ' · ' + sp.tag : '');
+    if (dateStr === todayStr) badge = '今日 ' + badge;
+    document.getElementById('editDateBadge').textContent = badge;
+
+    var existing = state.logs[dateStr];
+    if (existing) {
+      formTier = existing.status || 'green';
+      document.getElementById('checkinHours').value = existing.hours;
+      formSubjects = Array.isArray(existing.subjects) ? existing.subjects.slice() : [];
+      document.getElementById('checkinNote').value = existing.note || '';
+      document.getElementById('editDateSub').textContent = '已读取该日打卡记录，修改后点保存即可更新。';
+    } else {
+      formTier = 'green';
+      var defH = 1.5;
+      if (sp && sp.planH) defH = sp.planH;
+      else if ((dObj.getDay() === 0 || dObj.getDay() === 6) && dateStr !== '2027-01-31' && dateStr !== '2027-02-14') defH = 3.0;
+      else if (dateStr >= '2027-01-01' && dateStr <= '2027-01-03') defH = 3.0;
+      document.getElementById('checkinHours').value = defH;
+      // 按常规周模板预选主攻科目
+      var dayIdx = dObj.getDay();
+      if (dayIdx === 1 || dayIdx === 3 || dayIdx === 5) formSubjects = ['L'];
+      else if (dayIdx === 2) formSubjects = ['R'];
+      else if (dayIdx === 4) formSubjects = ['W'];
+      else formSubjects = ['L', 'R'];
+      document.getElementById('checkinNote').value = '';
+      document.getElementById('editDateSub').textContent = '下班前 10 秒按体力切档，选任意一档均算今日合规！';
+    }
+    syncFormUI();
+    renderHeatmap();
+  }
+
+  function syncFormUI() {
+    document.getElementById('tierGreen').className = 'tier-btn' + (formTier === 'green' ? ' selected-green' : '');
+    document.getElementById('tierYellow').className = 'tier-btn' + (formTier === 'yellow' ? ' selected-yellow' : '');
+    document.getElementById('tierRed').className = 'tier-btn' + (formTier === 'red' ? ' selected-red' : '');
+
+    var chips = document.querySelectorAll('#subjChips .subj-chip');
+    for (var i = 0; i < chips.length; i++) {
+      var k = chips[i].getAttribute('data-subj');
+      chips[i].classList.toggle('active', formSubjects.indexOf(k) !== -1);
+    }
+  }
+
+  window.selectDate = function(dateStr) {
+    loadDateToForm(dateStr);
+    var card = document.getElementById('checkinCard');
+    if (card && window.innerWidth < 860) {
+      card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  window.pickTier = function(tier) {
+    formTier = tier;
+    var hInput = document.getElementById('checkinHours');
+    if (tier === 'green') {
+      var sp = SPECIAL_DAYS[selectedDate];
+      hInput.value = (sp && sp.planH) ? sp.planH : 1.5;
+    } else if (tier === 'yellow') {
+      hInput.value = 0.35;
+    } else {
+      hInput.value = 0;
+      formSubjects = [];
+    }
+    syncFormUI();
+  };
+
+  window.stepHours = function(delta) {
+    var el = document.getElementById('checkinHours');
+    var v = Math.max(0, Math.min(14, Math.round(((parseFloat(el.value) || 0) + delta) * 100) / 100));
+    el.value = v;
+    if (v === 0) formTier = 'red';
+    else if (v <= 0.5 && formTier === 'red') formTier = 'yellow';
+    else if (v > 0.5 && formTier === 'red') formTier = 'green';
+    syncFormUI();
+  };
+
+  window.setQuickHours = function(h, tier) {
+    document.getElementById('checkinHours').value = h;
+    formTier = tier;
+    syncFormUI();
+  };
+
+  window.toggleSubject = function(code) {
+    var idx = formSubjects.indexOf(code);
+    if (idx === -1) formSubjects.push(code);
+    else formSubjects.splice(idx, 1);
+    syncFormUI();
+  };
+
+  window.saveCheckin = function() {
+    var h = Math.max(0, Math.min(14, parseFloat(document.getElementById('checkinHours').value) || 0));
+    if (formTier === 'red') h = 0;
+    var note = document.getElementById('checkinNote').value.trim();
+    state.logs[selectedDate] = {
+      status: formTier,
+      mode: formTier,
+      hours: Math.round(h * 100) / 100,
+      subjects: formTier === 'red' ? [] : formSubjects.slice(),
+      note: note,
+      updatedAt: new Date().toISOString()
+    };
+    persistState();
+    renderDashboard();
+    var labelMap = { green: '🟢 标准日', yellow: '🟡 加班保底日', red: '🔴 停摆日' };
+    showToast('已保存 ' + selectedDate + ' · ' + labelMap[formTier] + ' (' + h + 'h)');
+  };
+
+  window.clearSelectedDate = function() {
+    if (!state.logs[selectedDate]) {
+      showToast('当天暂无打卡记录');
+      return;
+    }
+    delete state.logs[selectedDate];
+    persistState();
+    loadDateToForm(selectedDate);
+    renderDashboard();
+    showToast('已清除 ' + selectedDate + ' 的记录');
+  };
+
+  /* 99天热力图渲染（2026年12月 ~ 2027年3月） */
+  function renderHeatmap() {
+    var months = [
+      { y: 2026, m: 12, title: '2026 年 12 月', sub: '极速唤醒 · 听力止血' },
+      { y: 2027, m: 1,  title: '2027 年 1 月',  sub: '元旦冲刺 · 1/20母题 · 1/31调休' },
+      { y: 2027, m: 2,  title: '2027 年 2 月',  sub: '春节9天31.5h · 2/20生死模考' },
+      { y: 2027, m: 3,  title: '2027 年 3 月',  sub: '全真机考冲刺 · 一次直出6.5' }
+    ];
+    var html = '';
+    for (var mi = 0; mi < months.length; mi++) {
+      var mo = months[mi];
+      var firstDay = new Date(mo.y, mo.m - 1, 1);
+      var daysInMonth = new Date(mo.y, mo.m, 0).getDate();
+      // 周一为第一列：Mon=0 ... Sun=6
+      var startCol = (firstDay.getDay() + 6) % 7;
+
+      html += '<div class="month-box">' +
+        '<div class="month-title">' + mo.title + '<span>' + mo.sub + '</span></div>' +
+        '<div class="cal-weekdays"><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div><div>日</div></div>' +
+        '<div class="cal-days">';
+
+      for (var pad = 0; pad < startCol; pad++) {
+        html += '<div class="cal-cell empty"></div>';
+      }
+
+      for (var d = 1; d <= daysInMonth; d++) {
+        var ymd = mo.y + '-' + pad2(mo.m) + '-' + pad2(d);
+        var inRange = (ymd >= SPRINT_START && ymd <= SPRINT_END);
+        var sp = SPECIAL_DAYS[ymd];
+        var log = state.logs[ymd];
+        var cls = 'cal-cell';
+        if (!inRange) cls += ' out-range';
+        if (log) cls += ' st-' + log.status;
+        if (sp && sp.isCny) cls += ' is-cny';
+        if (sp && sp.isMock) cls += ' is-mock';
+        if (ymd === state.targetExam) cls += ' is-exam';
+        if (ymd === selectedDate) cls += ' is-selected';
+
+        var tagHtml = '';
+        if (ymd === state.targetExam) {
+          tagHtml = '<span class="cal-tag" style="color:var(--primary)">🎯考期</span>';
+        } else if (sp && sp.tag) {
+          tagHtml = '<span class="cal-tag ' + (sp.cls || '') + '">' + sp.tag + '</span>';
+        }
+
+        var hrsHtml = log ? '<span class="cal-hrs">' + (log.status === 'red' ? '休' : log.hours + 'h') + '</span>' : '<span class="cal-hrs"></span>';
+        var titleAttr = ymd + (sp ? ' ' + sp.tag : '') + (log ? ' | 已打卡 ' + log.hours + 'h' + (log.note ? ' - ' + log.note : '') : ' | 点击打卡');
+
+        if (inRange) {
+          html += '<button type="button" class="' + cls + '" onclick="selectDate(\'' + ymd + '\')" title="' + escapeAttr(titleAttr) + '">' +
+            '<span class="cal-num">' + d + '</span>' + tagHtml + hrsHtml +
+          '</button>';
+        } else {
+          html += '<div class="' + cls + '"><span class="cal-num">' + d + '</span></div>';
+        }
+      }
+      html += '</div></div>';
+    }
+    document.getElementById('heatmapGrid').innerHTML = html;
+  }
+
+  function escapeAttr(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  /* 断更重启弹窗 */
+  window.openRestartModal = function() {
+    document.getElementById('restartModal').classList.add('open');
+  };
+  window.closeRestartModal = function() {
+    document.getElementById('restartModal').classList.remove('open');
+  };
+  window.quickRestartToday = function() {
+    var t = getDefaultToday();
+    state.logs[t] = {
+      status: 'yellow',
+      mode: 'yellow',
+      hours: 0.5,
+      subjects: ['L'],
+      note: '断更重启 Step 1：30分钟降维热身（旧音频+复习50词）',
+      updatedAt: new Date().toISOString()
+    };
+    persistState();
+    closeRestartModal();
+    switchTab('dashboard');
+    loadDateToForm(t);
+    renderDashboard();
+    showToast('⚡ 已完成今日 0.5h 无痛重启打卡，欢迎回到正轨！');
+  };
+
+  /* ================= 8. Tab 2 清单与雅思 6.5 算分器 ================= */
+  // 严格对照 A类阅读 & 听力主流官方 40 题换算标准
+  function rawReadingAToBand(n) {
+    n = Number(n) || 0;
+    if (n >= 39) return 9.0;
+    if (n >= 37) return 8.5;
+    if (n >= 35) return 8.0;
+    if (n >= 33) return 7.5;
+    if (n >= 30) return 7.0;
+    if (n >= 27) return 6.5;
+    if (n >= 23) return 6.0;
+    if (n >= 19) return 5.5;
+    if (n >= 15) return 5.0;
+    if (n >= 13) return 4.5;
+    return 4.0;
+  }
+  function rawListeningToBand(n) {
+    n = Number(n) || 0;
+    if (n >= 39) return 9.0;
+    if (n >= 37) return 8.5;
+    if (n >= 35) return 8.0;
+    if (n >= 32) return 7.5;
+    if (n >= 30) return 7.0;
+    if (n >= 26) return 6.5;
+    if (n >= 23) return 6.0;
+    if (n >= 18) return 5.5;
+    if (n >= 16) return 5.0;
+    if (n >= 13) return 4.5;
+    return 4.0;
+  }
+
+  // 官方雅思总分进位规则（.25 进 .5 / .75 进 1，使用整数倍防止浮点误差）
+  function calcOfficialOverall(L, R, W, S) {
+    var sum2 = Math.round((L + R + W + S) * 2); // 0.5 分为 1 个单位
+    // avg = sum2 / 8; 小数部分按 1/8 步进：
+    // 0/8 -> +0, 1/8 (0.125) -> +0, 2/8 (0.25) -> +0.5, 3/8 (0.375) -> +0.5
+    // 4/8 (0.5) -> +0.5, 5/8 (0.625) -> +0.5, 6/8 (0.75) -> +1.0, 7/8 (0.875) -> +1.0
+    var base = Math.floor(sum2 / 8);
+    var rem = sum2 % 8;
+    if (rem >= 6) return base + 1.0;
+    if (rem >= 2) return base + 0.5;
+    return base;
+  }
+
+  function applyCalcModeUI(mode) {
+    document.getElementById('calcModeBand').classList.toggle('active', mode === 'band');
+    document.getElementById('calcModeRaw').classList.toggle('active', mode === 'raw');
+    document.getElementById('ctrlLBand').style.display = mode === 'band' ? 'block' : 'none';
+    document.getElementById('ctrlRBand').style.display = mode === 'band' ? 'block' : 'none';
+    document.getElementById('ctrlLRaw').style.display = mode === 'raw' ? 'block' : 'none';
+    document.getElementById('ctrlRRaw').style.display = mode === 'raw' ? 'block' : 'none';
+    renderCalculator();
+  }
+
+  window.setCalcMode = function(mode) {
+    state.calc.mode = mode;
+    if (mode === 'raw') {
+      state.calc.L = rawListeningToBand(state.calc.L_raw);
+      state.calc.R = rawReadingAToBand(state.calc.R_raw);
+    }
+    persistState(false);
+    applyCalcModeUI(mode);
+  };
+
+  window.onCalcSlider = function(subj, val) {
+    state.calc[subj] = parseFloat(val);
+    persistState(false);
+    renderCalculator();
+  };
+
+  window.onCalcRaw = function(subj, val) {
+    var n = parseInt(val, 10);
+    if (subj === 'L') {
+      state.calc.L_raw = n;
+      state.calc.L = rawListeningToBand(n);
+    } else {
+      state.calc.R_raw = n;
+      state.calc.R = rawReadingAToBand(n);
+    }
+    persistState(false);
+    renderCalculator();
+  };
+
+  window.applyPuzzle = function(L, R, W, S) {
+    state.calc.L = L; state.calc.R = R; state.calc.W = W; state.calc.S = S;
+    state.calc.L_raw = L >= 7.0 ? 30 : 27;
+    state.calc.R_raw = R >= 8.0 ? 35 : (R >= 7.5 ? 33 : 31);
+    persistState(false);
+    renderCalculator();
+    showToast('已套用拼图：R' + R + ' L' + L + ' W' + W + ' S' + S);
+  };
+
+  function renderCalculator() {
+    var c = state.calc;
+    document.getElementById('sliderL').value = c.L;
+    document.getElementById('sliderR').value = c.R;
+    document.getElementById('sliderW').value = c.W;
+    document.getElementById('sliderS').value = c.S;
+    document.getElementById('rawL').value = c.L_raw;
+    document.getElementById('rawR').value = c.R_raw;
+    document.getElementById('rawLText').textContent = '对 ' + c.L_raw + ' / 40';
+    document.getElementById('rawRText').textContent = '对 ' + c.R_raw + ' / 40';
+
+    document.getElementById('dispL').textContent = c.L.toFixed(1);
+    document.getElementById('dispR').textContent = c.R.toFixed(1);
+    document.getElementById('dispW').textContent = c.W.toFixed(1);
+    document.getElementById('dispS').textContent = c.S.toFixed(1);
+
+    var sum = Math.round((c.L + c.R + c.W + c.S) * 10) / 10;
+    var avg = sum / 4;
+    var overall = calcOfficialOverall(c.L, c.R, c.W, c.S);
+    var gap = Math.round((25.0 - sum) * 10) / 10;
+
+    document.getElementById('calcOverall').textContent = overall.toFixed(1);
+    document.getElementById('calcSumText').textContent = '四科总和：' + sum.toFixed(1) + ' / 25.0';
+    document.getElementById('calcAvgText').textContent = '均分 ' + avg.toFixed(3) + '（' + (gap <= 0 ? '已超出 6.5 线 ' + Math.abs(gap).toFixed(1) + ' 分' : '距 25.0 还差 ' + gap.toFixed(1) + ' 分') + '）';
+
+    var pill = document.getElementById('calcStatusPill');
+    if (overall >= 6.5) {
+      pill.textContent = gap <= -0.5 ? '🛡️ 6.5+ 含安全冗余垫' : '✅ 已达 6.5 直出线';
+      pill.className = 'pill';
+    } else {
+      pill.textContent = '⏳ 距 6.5 还差 ' + gap.toFixed(1) + ' 分';
+      pill.className = 'pill yellow';
+    }
+
+    // 2/20 生死模考报名决策自动匹配
+    var decisionEl = document.getElementById('calcMockDecision');
+    var lrSum = c.L + c.R;
+    var speakingWarn = c.S < 5.0 ? '<br>⚠️ <strong>口语应急触发：</strong>当前口语 &lt; 5.0，建议考前 3 周加购 2–3 节外教全真模考（Preply/Cambly/菲教）治紧张卡壳！' : '';
+
+    if (overall >= 6.5 && lrSum >= 14.0) {
+      decisionEl.className = 'verdict-box go-fast';
+      decisionEl.innerHTML = '<strong>🚀 2/20 生死模考判定：超预期抢跑窗口！</strong><br>总分已达 <strong>' + overall.toFixed(1) + '</strong> 且听读之和 <strong>' + lrSum.toFixed(1) + ' ≥ 14.0</strong>！可立即登录 NEEA 官网卡考前 7 天线报 <strong>2月28日或 3月6日</strong> 周末机考，提前 3 周光速解放！' + speakingWarn;
+    } else if ((overall >= 5.5 && c.L >= 6.0 && c.R >= 6.0) || overall >= 6.5) {
+      decisionEl.className = 'verdict-box go-main';
+      decisionEl.innerHTML = '<strong>🎯 2/20 生死模考判定：典型正常进度，锁定 3 月下旬！</strong><br>立即报名 <strong>3月20日或 3月27日</strong> 周末机考！马上免费解锁官方 <strong>IELTS Ready: Premium（40 套全真机考模考）</strong>，用最后 4 周把听读拉稳到 7.0+。' + speakingWarn;
+    } else {
+      decisionEl.className = 'verdict-box go-hold';
+      decisionEl.innerHTML = '<strong>🛡️ 2/20 生死模考判定：暂不交 1990 元，延考零损止损！</strong><br>当前总分 <strong>' + overall.toFixed(1) + '</strong>（或听读未均达 6.0），建议直接顺延至 4 月下旬，一分 380 元转退考费都不白花，先把听力 Part 1–2 和阅读定位再砸实 3 周！' + speakingWarn;
+    }
+
+    // OSR 1400元单科重考测算
+    var osrEl = document.getElementById('calcOsrAdvice');
+    if (overall >= 6.5) {
+      osrEl.innerHTML = '<strong>🏆 OSR 单科重考评估：无需重考！</strong><br>当前组合已直接达成总分 <strong>' + overall.toFixed(1) + '</strong>（无小分限制直接上岸）。' + (sum === 25.0 ? '提示：实考建议平时按 <strong>25.5 安全冗余⑥</strong> 练，留出 0.5 分考场紧张垫。' : '');
+    } else if (gap <= 1.0) {
+      var targetL = Math.min(9.0, c.L + gap);
+      var targetR = Math.min(9.0, c.R + gap);
+      osrEl.innerHTML = '<strong>🛟 OSR 单科重考（1400 元）极高性价比补齐区！</strong><br>若实考出此分（仅差 <strong>' + gap.toFixed(1) + ' 分</strong> 进位 6.5），确认目标方认可 OSR 后，考后 60 天内只需花 1400 元单科重考——把<strong>听力提到 ' + targetL.toFixed(1) + '</strong> 或把<strong>阅读提到 ' + targetR.toFixed(1) + '</strong>，3 周即可精准补齐 6.5！';
+    } else {
+      osrEl.innerHTML = '<strong>📌 OSR 单科重考评估：</strong>当前距 25.0 差 <strong>' + gap.toFixed(1) + ' 分</strong>，靠单科一次提 ' + gap.toFixed(1) + ' 分压力较大，优先在考前把<strong>听力（40%）与阅读（25%）</strong>同步往上推，比考后补考更省钱稳妥。';
+    }
+  }
+
+  /* 渲染第 1 周清单 */
+  function renderWeek1() {
+    var total = 0, done = 0;
+    var html = '';
+    for (var i = 0; i < WEEK1_DAYS.length; i++) {
+      var day = WEEK1_DAYS[i];
+      var dayDone = 0;
+      for (var j = 0; j < day.items.length; j++) {
+        total++;
+        if (state.week1Checks[day.items[j].id]) { done++; dayDone++; }
+      }
+      html += '<div class="check-day-card">' +
+        '<div class="check-day-head">' +
+          '<div class="day-badge"><span>📅 ' + day.date + ' ' + day.dow + '</span><span class="pill">预计 ' + day.est + '</span></div>' +
+          '<span style="font-size:12px;color:var(--text-muted);font-weight:700;">' + dayDone + '/' + day.items.length + '</span>' +
+        '</div>';
+      for (var k = 0; k < day.items.length; k++) {
+        var it = day.items[k];
+        var checked = !!state.week1Checks[it.id];
+        html += '<label class="check-item' + (checked ? ' done' : '') + '">' +
+          '<input type="checkbox" ' + (checked ? 'checked' : '') + ' onchange="toggleWeek1(\'' + it.id + '\', this.checked)">' +
+          '<span class="check-text">' + it.html + '</span>' +
+        '</label>';
+      }
+      html += '</div>';
+    }
+    document.getElementById('week1ListContainer').innerHTML = html;
+    var pct = total ? Math.round((done / total) * 100) : 0;
+    document.getElementById('w1ProgressBadge').textContent = done + ' / ' + total + ' 项 (' + pct + '%)';
+    document.getElementById('w1ProgressBar').style.width = pct + '%';
+  }
+
+  window.toggleWeek1 = function(id, checked) {
+    state.week1Checks[id] = !!checked;
+    persistState();
+    renderWeek1();
+    renderDashboard();
+  };
+
+  /* 渲染春节 9 天闭关日课表 */
+  function renderCny() {
+    var earned = 0;
+    var html = '';
+    for (var i = 0; i < CNY_DAYS.length; i++) {
+      var day = CNY_DAYS[i];
+      var dayEarned = 0;
+      for (var j = 0; j < day.blocks.length; j++) {
+        if (state.cnyChecks[day.blocks[j].id]) {
+          earned += day.blocks[j].hours;
+          dayEarned += day.blocks[j].hours;
+        }
+      }
+      html += '<div class="check-day-card" style="border-color:var(--cny-border);">' +
+        '<div class="check-day-head">' +
+          '<div class="day-badge"><span>🏮 ' + day.date + ' ' + day.lunar + '</span><span class="pill cny">' + dayEarned.toFixed(1) + ' / ' + day.totalH.toFixed(1) + 'h</span></div>' +
+          '<span style="font-size:12px;color:var(--primary);font-weight:700;">产出：' + day.output + '</span>' +
+        '</div>';
+      for (var k = 0; k < day.blocks.length; k++) {
+        var blk = day.blocks[k];
+        var checked = !!state.cnyChecks[blk.id];
+        html += '<label class="check-item' + (checked ? ' done' : '') + '">' +
+          '<input type="checkbox" ' + (checked ? 'checked' : '') + ' onchange="toggleCny(\'' + blk.id + '\', this.checked)">' +
+          '<span class="check-text"><strong>' + blk.label + '（' + blk.hours.toFixed(1) + 'h）：</strong>' + blk.text + '</span>' +
+        '</label>';
+      }
+      if (day.restNote) {
+        html += '<div style="font-size:12.5px;color:var(--text-muted);padding:4px 8px 0;">✨ ' + day.restNote + '</div>';
+      }
+      html += '</div>';
+    }
+    document.getElementById('cnyListContainer').innerHTML = html;
+    var pct = Math.min(100, Math.round((earned / 31.5) * 100));
+    document.getElementById('cnyHoursBadge').textContent = '已赚 ' + earned.toFixed(1) + ' / 31.5 h (' + pct + '%)';
+    document.getElementById('cnyProgressBar').style.width = pct + '%';
+  }
+
+  window.toggleCny = function(id, checked) {
+    state.cnyChecks[id] = !!checked;
+    persistState();
+    renderCny();
+    renderDashboard();
+  };
+
+  /* ================= 9. Tab 4 采购清单与 33 条资源导航 ================= */
+  function renderPurchases() {
+    var coreBought = 0;
+    var coreSpent = 0;
+    var optSpent = 0;
+    var html = '';
+
+    for (var i = 0; i < PURCHASE_ITEMS.length; i++) {
+      var it = PURCHASE_ITEMS[i];
+      var checked = !!state.purchaseChecks[it.id];
+      var cost = state.purchaseCosts[it.id] !== undefined ? Number(state.purchaseCosts[it.id]) : it.defaultCost;
+      if (checked) {
+        if (it.core) { coreBought++; coreSpent += cost; }
+        else { optSpent += cost; }
+      }
+      html += '<div class="buy-row' + (checked ? ' bought' : '') + '">' +
+        '<input type="checkbox" style="width:22px;height:22px;margin-top:2px;accent-color:var(--primary);cursor:pointer;flex-shrink:0;" ' +
+          (checked ? 'checked' : '') + ' onchange="togglePurchase(\'' + it.id + '\', this.checked)" aria-label="标记已购">' +
+        '<div style="flex:1;min-width:0;">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">' +
+            '<strong style="font-size:14.5px;">' + it.name + (it.core ? '' : ' <span class="pill yellow">选配应急</span>') + '</strong>' +
+            '<span class="pill">' + it.budget + '</span>' +
+          '</div>' +
+          '<p style="margin:4px 0;font-size:12.5px;color:var(--text-muted);">' + it.sub + '</p>' +
+          '<p style="margin:4px 0 8px;font-size:13px;"><strong>最高 ROI 用法：</strong>' + it.roi + '</p>' +
+          '<div style="display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--text-muted);">' +
+            '<span>实际花费（元）：</span>' +
+            '<input type="number" class="buy-cost-input" min="0" max="9999" value="' + cost + '" onchange="updatePurchaseCost(\'' + it.id + '\', this.value)">' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }
+    document.getElementById('purchaseListContainer').innerHTML = html;
+    var summary = '核心已购 ' + coreBought + '/4 · 已花 ¥' + coreSpent + (optSpent > 0 ? ' (+应急¥' + optSpent + ')' : '');
+    document.getElementById('buySummaryPill').textContent = summary;
+  }
+
+  window.togglePurchase = function(id, checked) {
+    state.purchaseChecks[id] = !!checked;
+    persistState();
+    renderPurchases();
+  };
+  window.updatePurchaseCost = function(id, val) {
+    state.purchaseCosts[id] = Math.max(0, Number(val) || 0);
+    persistState();
+    renderPurchases();
+  };
+
+  var currentResCat = 'all';
+  window.filterResources = function(cat) {
+    currentResCat = cat;
+    var btns = document.querySelectorAll('#resFilterRow .chip');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.toggle('active', btns[i].getAttribute('data-cat') === cat);
+    }
+    renderResources();
+  };
+
+  function renderResources() {
+    var groups = [
+      { key: 'official', title: '🏛️ 官方全机考 / 报名 / 评分政策（8 条）' },
+      { key: 'bilibili', title: '📺 B 站名师痛点切片（9 条 · 1.5x 倍速只看痛点）' },
+      { key: 'practice', title: '🎧 刷题 / 精听 / 背词与错题工具（10 条）' },
+      { key: 'writing',  title: '✍️ 写作 AI 批改 / 英文范文 / 应急外教（6 条）' }
+    ];
+    var html = '';
+    for (var g = 0; g < groups.length; g++) {
+      var grp = groups[g];
+      if (currentResCat !== 'all' && currentResCat !== grp.key) continue;
+      var items = RESOURCES.filter(function(r) { return r.cat === grp.key; });
+      html += '<h3 style="font-size:14.5px;margin:14px 0 9px;color:var(--primary);">' + grp.title + '</h3>' +
+        '<div class="res-grid">';
+      for (var i = 0; i < items.length; i++) {
+        var r = items[i];
+        html += '<div class="res-card">' +
+          '<div>' +
+            '<div class="res-top"><h4 class="res-name">' + r.name + '</h4><span class="pill" style="flex-shrink:0;">' + r.fee + '</span></div>' +
+            '<p class="res-desc" style="margin-top:6px;">' + r.desc + '</p>' +
+          '</div>' +
+          '<a class="res-link-btn" href="' + r.url + '" target="_blank" rel="noopener">直达打开 ↗</a>' +
+        '</div>';
+      }
+      html += '</div>';
+    }
+    document.getElementById('resourcesContainer').innerHTML = html;
+  }
+
+  /* ================= 10. AI 复盘诊断卡（专为 Gemini / Antigravity 打造） ================= */
+  function formatHHMM(d) {
+    return pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+
+  function addDaysYMD(ymd, deltaDays) {
+    var d = parseYMD(ymd);
+    d.setDate(d.getDate() + deltaDays);
+    return formatYMD(d);
+  }
+
+  function buildAiDiagnosticReport() {
+    var stats = calcStats();
+    var target = EXAM_TARGETS[state.targetExam] || EXAM_TARGETS['2027-03-27'];
+    var today = getTodayYMD();
+    var refDate = today < SPRINT_START ? SPRINT_START : today;
+    var remainDays = Math.max(0, diffDays(refDate, state.targetExam));
+    var mockRemain = diffDays(refDate, MOCK_DATE);
+
+    // 按已过天数折算参考配速（以冲刺起跑日 SPRINT_START 起算）
+    var elapsedDays = 0;
+    if (today >= SPRINT_START) {
+      elapsedDays = Math.min(target.totalDays, diffDays(SPRINT_START, today) + 1);
+    }
+    var expectedH = target.totalDays > 0 ? Math.round((target.targetH * elapsedDays / target.totalDays) * 10) / 10 : 0;
+    var paceDiff = Math.round((stats.totalHours - expectedH) * 10) / 10;
+    var pctHours = target.targetH > 0 ? ((stats.totalHours / target.targetH) * 100).toFixed(1) : '0.0';
+    var paceLabel = elapsedDays === 0
+      ? '尚未进入正式起跑日（2026-12-18 开跑）'
+      : (paceDiff > 0.2 ? '超前参考配速 +' + paceDiff.toFixed(1) + 'h'
+        : (paceDiff < -0.2 ? '落后参考配速 ' + paceDiff.toFixed(1) + 'h' : '与参考配速基本持平'));
+
+    // 最近 7 天逐日打卡明细
+    var loggedDates = Object.keys(state.logs || {}).sort();
+    var windowEnd = (today >= SPRINT_START && today <= SPRINT_END)
+      ? today
+      : (loggedDates.length ? loggedDates[loggedDates.length - 1] : SPRINT_START);
+    if (loggedDates.length && loggedDates[loggedDates.length - 1] > windowEnd) {
+      windowEnd = loggedDates[loggedDates.length - 1];
+    }
+    var tierMap = { green: '🟢标准日', yellow: '🟡加班保底', red: '🔴停摆日' };
+    var subjNameMap = { L: '听', R: '读', W: '写', S: '口' };
+    var recentLines = [];
+    for (var i = 6; i >= 0; i--) {
+      var dStr = addDaysYMD(windowEnd, -i);
+      var log = state.logs[dStr];
+      if (log) {
+        var st = log.status || log.mode || 'green';
+        var stText = tierMap[st] || st;
+        var hText = (Number(log.hours) || 0).toFixed(2).replace(/\.00$/, '').replace(/(\.\d)0$/, '$1') + 'h';
+        var subjText = (Array.isArray(log.subjects) && log.subjects.length)
+          ? log.subjects.map(function(k) { return subjNameMap[k] || k; }).join('+')
+          : (st === 'red' ? '休息' : '未选科');
+        var noteText = log.note ? (' | 备注：' + log.note) : '';
+        recentLines.push('  - ' + dStr + ' | ' + stText + ' ' + hText + ' | 主攻：' + subjText + noteText);
+      } else if (dStr < SPRINT_START) {
+        recentLines.push('  - ' + dStr + ' | · 冲刺起跑前');
+      } else {
+        recentLines.push('  - ' + dStr + ' | ⚪未打卡');
+      }
+    }
+
+    // 四科累计时长与目标配比偏差
+    var sumSubj = stats.subjHours.L + stats.subjHours.R + stats.subjHours.W + stats.subjHours.S;
+    var subjLines = [];
+    var worstUnder = null;
+    var worstOver = null;
+    for (var s = 0; s < SUBJECTS.length; s++) {
+      var sb = SUBJECTS[s];
+      var sh = Math.round(stats.subjHours[sb.key] * 10) / 10;
+      var actualPct = sumSubj > 0 ? Math.round((stats.subjHours[sb.key] / sumSubj) * 1000) / 10 : 0;
+      var dev = Math.round((actualPct - sb.targetPct) * 10) / 10;
+      var devStr = sumSubj > 0 ? ((dev >= 0 ? '+' : '') + dev.toFixed(1) + '%') : '待积累';
+      subjLines.push('  - ' + sb.name + '：' + sh.toFixed(1) + 'h（实际 ' + actualPct.toFixed(1) + '% vs 目标 ' + sb.targetPct + '%，偏差 ' + devStr + '）');
+      if (sumSubj > 0) {
+        if (!worstUnder || dev < worstUnder.dev) worstUnder = { name: sb.name, dev: dev, actual: actualPct, target: sb.targetPct };
+        if (!worstOver || dev > worstOver.dev) worstOver = { name: sb.name, dev: dev, actual: actualPct, target: sb.targetPct };
+      }
+    }
+    var biasWarn = sumSubj <= 0
+      ? '尚未录入有效分科打卡时长，建议从听力（目标 40%）和阅读（目标 25%）率先起跑。'
+      : (worstUnder && worstUnder.dev <= -5
+        ? '⚠️ 最大偏科预警：' + worstUnder.name + ' 占比偏低（实际 ' + worstUnder.actual.toFixed(1) + '% vs 目标 ' + worstUnder.target + '%，偏差 ' + worstUnder.dev.toFixed(1) + '%）' +
+          (worstOver && worstOver.dev >= 5 ? '；同时 ' + worstOver.name + ' 偏高 ' + worstOver.dev.toFixed(1) + '%，下周需向短板回拨精力。' : '，下周需重点补齐！')
+        : '✅ 当前四科精力配比与目标（听40/读25/写20/口15）偏差均在 ±5% 内，节奏健康！');
+
+    // 第 1 周启动清单 & 春节 9 天闭关进度
+    var w1Total = 0, w1Done = 0;
+    for (var wi = 0; wi < WEEK1_DAYS.length; wi++) {
+      for (var wj = 0; wj < WEEK1_DAYS[wi].items.length; wj++) {
+        w1Total++;
+        if (state.week1Checks[WEEK1_DAYS[wi].items[wj].id]) w1Done++;
+      }
+    }
+    var w1Pct = w1Total ? Math.round((w1Done / w1Total) * 100) : 0;
+
+    var cnyEarned = 0;
+    for (var ci = 0; ci < CNY_DAYS.length; ci++) {
+      for (var cb = 0; cb < CNY_DAYS[ci].blocks.length; cb++) {
+        if (state.cnyChecks[CNY_DAYS[ci].blocks[cb].id]) cnyEarned += CNY_DAYS[ci].blocks[cb].hours;
+      }
+    }
+    var cnyPct = Math.min(100, Math.round((cnyEarned / 31.5) * 100));
+
+    // 算分器实时数据
+    var c = state.calc;
+    var scoreSum = Math.round((c.L + c.R + c.W + c.S) * 10) / 10;
+    var overall = calcOfficialOverall(c.L, c.R, c.W, c.S);
+    var gap25 = Math.round((25.0 - scoreSum) * 10) / 10;
+    var gapText = gap25 <= 0
+      ? '已达 6.5 线（超出 25.0 共 +' + Math.abs(gap25).toFixed(1) + ' 分）'
+      : '距 25.0（直出 6.5）还差 ' + gap25.toFixed(1) + ' 分';
+
+    var lines = [
+      '【雅思 6.5 专属冲刺 · AI 复盘诊断卡】',
+      '■ 考生画像与硬约束：四级 457 分 + 2023 考研英语(二) 69 分 + 全职上班族 + 无单科小分要求 + 总分目标 6.5（四科总和≥25.0，.25进.5）+ 2027春节9天闭关计划（2/5除夕–2/13初八，31.5h）',
+      '',
+      '■ 1. 考期与学时配速',
+      '  - 当前日期：' + today + '（所处阶段：' + getPhaseLabel(refDate) + '）',
+      '  - 选定目标考期：' + target.label + '（剩余 ' + remainDays + ' 天；距 2/20 生死模考：' + (mockRemain > 0 ? mockRemain + ' 天' : (mockRemain === 0 ? '就是今天！' : '已过 ' + Math.abs(mockRemain) + ' 天')) + '）',
+      '  - 累计有效净学时：' + stats.totalHours.toFixed(1) + 'h / ' + target.targetH + 'h（总进度 ' + pctHours + '%，距 130h 唤醒底线：' + (stats.totalHours >= 130 ? '已跨过！' : '还差 ' + (130 - stats.totalHours).toFixed(1) + 'h') + '）',
+      '  - 配速对比：已过冲刺第 ' + elapsedDays + '/' + target.totalDays + ' 天，按日均参考应完成 ' + expectedH.toFixed(1) + 'h → ' + paceLabel,
+      '',
+      '■ 2. 连续性与最近 7 天逐日打卡',
+      '  - 当前连续不断链：' + stats.currentStreak + ' 天（历史最长 ' + stats.bestStreak + ' 天；累计 🟢标准 ' + stats.counts.green + '天 / 🟡加班保底 ' + stats.counts.yellow + '天 / 🔴停摆 ' + stats.counts.red + '天）',
+      '  - 最近 7 天明细（截至 ' + windowEnd + '）：'
+    ];
+    lines = lines.concat(recentLines);
+    lines.push('');
+    lines.push('■ 3. 四科累计学时占比 vs 目标配比（听40% / 读25% / 写20% / 口15%）');
+    lines = lines.concat(subjLines);
+    lines.push('  - 偏科诊断：' + biasWarn);
+    lines.push('');
+    lines.push('■ 4. 关键节点清单进度');
+    lines.push('  - 第 1 周启动清单：' + w1Done + ' / ' + w1Total + ' 项（' + w1Pct + '%）');
+    lines.push('  - 春节 9 天闭关日课表：已赚 ' + cnyEarned.toFixed(1) + ' / 31.5h（' + cnyPct + '%）');
+    lines.push('');
+    lines.push('■ 5. 算分器当前拼图与目标差距');
+    lines.push('  - 四科分数：听力 L ' + c.L.toFixed(1) + ' / 阅读 R ' + c.R.toFixed(1) + ' / 写作 W ' + c.W.toFixed(1) + ' / 口语 S ' + c.S.toFixed(1));
+    lines.push('  - 四科总和：' + scoreSum.toFixed(1) + '（官方进位总分 ' + overall.toFixed(1) + '）→ ' + gapText);
+    lines.push('');
+    lines.push('【请 Gemini / Antigravity 作为我的雅思 6.5 冲刺主教练，严格基于以上真实数据给我反馈】');
+    lines.push('1. 一句话诊断我当前的学时配速与连续性风险，判断目前选定的考期是否合理、是否需要微调；');
+    lines.push('2. 针对我当前最大的偏科短板和最近 7 天备注，给出下周 7 天具体可执行纠偏方案（区分 🟢1.5h标准日 与 🟡20分钟加班保底日）；');
+    lines.push('3. 结合我“考研二69分阅读优势 + 无小分要求”的拼图，指出下一个性价比最高的 +0.5 分突破口；');
+    lines.push('4. 给我 1 句务实、反内耗的教练打气提醒。');
+
+    return lines.join('\n');
+  }
+
+  window.refreshAiPreviewInline = function() {
+    var box = document.getElementById('tab5AiPreview');
+    if (box) box.value = buildAiDiagnosticReport();
+  };
+
+  window.refreshAiReportModal = function() {
+    var box = document.getElementById('aiReportText');
+    if (box) box.value = buildAiDiagnosticReport();
+  };
+
+  window.openAiReportModal = function() {
+    window.refreshAiReportModal();
+    document.getElementById('aiReportModal').classList.add('open');
+  };
+
+  window.closeAiReportModal = function() {
+    document.getElementById('aiReportModal').classList.remove('open');
+  };
+
+  window.copyAiReport = function() {
+    var text = buildAiDiagnosticReport();
+    var modalBox = document.getElementById('aiReportText');
+    if (modalBox) modalBox.value = text;
+    var inlineBox = document.getElementById('tab5AiPreview');
+    if (inlineBox) inlineBox.value = text;
+    copyTextRobust(text).then(function(ok) {
+      if (ok) {
+        showToast('🤖 已复制 AI 复盘诊断卡！直接粘贴发给 Gemini / Antigravity 即可');
+      } else {
+        window.openAiReportModal();
+        showToast('已生成诊断卡，请在弹窗中长按全选复制');
+      }
+    });
+  };
+
+  /* ================= 11. 跨端同步中心（统一 Gist 协议 v2 + 微信口令 + JSON） ================= */
+  // 构建统一云端协议 JSON（schemaVersion: 2，固定文件名 ielts65_tracker_sync_v1.json，严禁包含任何 Token！）
+  function buildCloudPayload() {
+    var checkins = {};
+    var dates = Object.keys(state.logs || {}).sort();
+    for (var i = 0; i < dates.length; i++) {
+      var d = dates[i];
+      var item = state.logs[d];
+      if (!item) continue;
+      var st = item.status || item.mode || 'green';
+      checkins[d] = {
+        status: st,
+        mode: st,
+        hours: Math.round((Number(item.hours) || 0) * 100) / 100,
+        subjects: Array.isArray(item.subjects) ? item.subjects.slice() : [],
+        note: item.note || '',
+        updatedAt: item.updatedAt || state.updatedAt || new Date().toISOString()
+      };
+    }
+    return {
+      schemaVersion: 2,
+      app: 'ielts65-sprint-tracker',
+      updatedAt: state.updatedAt || new Date().toISOString(),
+      settings: {
+        targetExam: state.targetExam,
+        targetDate: state.targetExam,
+        theme: state.theme
+      },
+      checkins: checkins,
+      week1: Object.assign({}, state.week1Checks || {}),
+      cny: Object.assign({}, state.cnyChecks || {}),
+      purchases: {
+        checks: Object.assign({}, state.purchaseChecks || {}),
+        costs: Object.assign({}, state.purchaseCosts || {})
+      },
+      calc: Object.assign({}, state.calc)
+    };
+  }
+
+  // 构建微信口令专用紧凑导出数据（同样严禁包含 GitHub Token！）
+  function buildPortablePayload() {
+    return {
+      v: 2,
+      ts: state.updatedAt,
+      te: state.targetExam,
+      lg: state.logs,
+      w1: state.week1Checks,
+      cn: state.cnyChecks,
+      pc: state.purchaseChecks,
+      pk: state.purchaseCosts,
+      ca: state.calc
+    };
+  }
+
+  function normalizeCheckinEntry(entry, fallbackTs) {
+    if (!entry || typeof entry !== 'object') return null;
+    var st = entry.status || entry.mode || 'green';
+    if (st !== 'green' && st !== 'yellow' && st !== 'red') st = 'green';
+    var h = Math.max(0, Math.min(14, Number(entry.hours) || 0));
+    if (st === 'red') h = 0;
+    return {
+      status: st,
+      mode: st,
+      hours: Math.round(h * 100) / 100,
+      subjects: Array.isArray(entry.subjects) ? entry.subjects.slice() : [],
+      note: typeof entry.note === 'string' ? entry.note : '',
+      updatedAt: entry.updatedAt || fallbackTs || new Date().toISOString()
+    };
+  }
+
+  function expandPortablePayload(p) {
+    var fallbackTs = (p && (p.updatedAt || p.ts)) || new Date().toISOString();
+    var rawLogs = {};
+    var targetExamCandidate = state.targetExam;
+    var week1Obj = {};
+    var cnyObj = {};
+    var buyChecksObj = {};
+    var buyCostsObj = {};
+    var calcObj = state.calc;
+
+    if (p && p.lg !== undefined) {
+      // 紧凑微信口令格式
+      targetExamCandidate = p.te;
+      rawLogs = p.lg || {};
+      week1Obj = p.w1 || {};
+      cnyObj = p.cn || {};
+      buyChecksObj = p.pc || {};
+      buyCostsObj = p.pk || {};
+      calcObj = p.ca || state.calc;
+    } else if (p && (p.schemaVersion >= 2 || p.checkins !== undefined || p.settings !== undefined)) {
+      // 统一云端协议 v2 格式
+      var settings = p.settings || {};
+      targetExamCandidate = settings.targetExam || settings.targetDate || p.targetExam || p.targetDate;
+      if (Array.isArray(p.checkins)) {
+        for (var a = 0; a < p.checkins.length; a++) {
+          var row = p.checkins[a];
+          if (row && row.date) rawLogs[row.date] = row;
+        }
+      } else {
+        rawLogs = p.checkins || p.logs || {};
+      }
+      week1Obj = p.week1 || p.week1Checks || {};
+      cnyObj = p.cny || p.cnyChecks || {};
+      var pur = p.purchases || {};
+      buyChecksObj = pur.checks || p.purchaseChecks || {};
+      buyCostsObj = pur.costs || p.purchaseCosts || {};
+      calcObj = p.calc || p.scoreCalc || state.calc;
+    } else if (p && typeof p === 'object') {
+      // 旧版 v1 完整 JSON 格式
+      targetExamCandidate = p.targetExam || p.targetDate;
+      rawLogs = p.logs || {};
+      week1Obj = p.week1Checks || {};
+      cnyObj = p.cnyChecks || {};
+      buyChecksObj = p.purchaseChecks || {};
+      buyCostsObj = p.purchaseCosts || {};
+      calcObj = p.calc || state.calc;
+    }
+
+    var normLogs = {};
+    var dKeys = Object.keys(rawLogs || {});
+    for (var i = 0; i < dKeys.length; i++) {
+      var dk = dKeys[i];
+      var norm = normalizeCheckinEntry(rawLogs[dk], fallbackTs);
+      if (norm) normLogs[dk] = norm;
+    }
+
+    return {
+      updatedAt: fallbackTs,
+      targetExam: EXAM_TARGETS[targetExamCandidate] ? targetExamCandidate : state.targetExam,
+      logs: normLogs,
+      week1Checks: week1Obj,
+      cnyChecks: cnyObj,
+      purchaseChecks: buyChecksObj,
+      purchaseCosts: buyCostsObj,
+      calc: calcObj
+    };
+  }
+
+  function bytesToBase64(bytes) {
+    var bin = '';
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+  function base64ToBytes(b64) {
+    var bin = atob(b64);
+    var out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  function encodeSyncCodeAsync(payloadObj) {
+    var jsonStr = JSON.stringify(payloadObj);
+    var utf8Bytes = new TextEncoder().encode(jsonStr);
+    if (typeof CompressionStream === 'function') {
+      try {
+        var cs = new CompressionStream('deflate-raw');
+        var writer = cs.writable.getWriter();
+        writer.write(utf8Bytes);
+        writer.close();
+        return new Response(cs.readable).arrayBuffer().then(function(buf) {
+          return 'IELTS65:z1:' + bytesToBase64(new Uint8Array(buf));
+        }).catch(function() {
+          return 'IELTS65:v1:' + bytesToBase64(utf8Bytes);
+        });
+      } catch (e) {
+        return Promise.resolve('IELTS65:v1:' + bytesToBase64(utf8Bytes));
+      }
+    }
+    return Promise.resolve('IELTS65:v1:' + bytesToBase64(utf8Bytes));
+  }
+
+  function decodeSyncCodeAsync(rawCode) {
+    var trimmed = (rawCode || '').trim();
+    if (!trimmed.startsWith('IELTS65:')) {
+      return Promise.reject(new Error('口令必须以 IELTS65: 开头，请检查是否复制完整'));
+    }
+    var rest = trimmed.slice('IELTS65:'.length);
+    if (rest.startsWith('z1:')) {
+      if (typeof DecompressionStream !== 'function') {
+        return Promise.reject(new Error('当前旧版浏览器不支持压缩口令解压，请改用 JSON 文件导入'));
+      }
+      var bytes = base64ToBytes(rest.slice(3).replace(/\s+/g, ''));
+      var ds = new DecompressionStream('deflate-raw');
+      var writer = ds.writable.getWriter();
+      writer.write(bytes);
+      writer.close();
+      return new Response(ds.readable).text().then(function(txt) {
+        return JSON.parse(txt);
+      });
+    } else if (rest.startsWith('v1:')) {
+      var u8 = base64ToBytes(rest.slice(3).replace(/\s+/g, ''));
+      var text = new TextDecoder().decode(u8);
+      return Promise.resolve(JSON.parse(text));
+    } else {
+      var u8b = base64ToBytes(rest.replace(/\s+/g, ''));
+      var textb = new TextDecoder().decode(u8b);
+      return Promise.resolve(JSON.parse(textb));
+    }
+  }
+
+  function toEpochMs(isoStr) {
+    var t = Date.parse(isoStr || '');
+    return isNaN(t) ? 0 : t;
+  }
+
+  function applyImportedData(incoming, mode) {
+    var data = expandPortablePayload(incoming);
+    var localTs = toEpochMs(state.updatedAt);
+    var incomingTs = toEpochMs(data.updatedAt);
+    var localHasData = Object.keys(state.logs || {}).length > 0 ||
+      Object.keys(state.week1Checks || {}).length > 0 ||
+      Object.keys(state.cnyChecks || {}).length > 0;
+    var incomingIsNewer = !localHasData || incomingTs >= localTs;
+
+    if (mode === 'replace') {
+      state.targetExam = data.targetExam;
+      state.logs = data.logs;
+      state.week1Checks = data.week1Checks;
+      state.cnyChecks = data.cnyChecks;
+      state.purchaseChecks = data.purchaseChecks;
+      state.purchaseCosts = data.purchaseCosts;
+      state.calc = Object.assign({}, state.calc, data.calc);
+    } else {
+      // 智能时间戳 + 并集合并（绝不弄丢任何一端已打的卡或已勾的项）
+      if (incomingIsNewer && data.targetExam) {
+        state.targetExam = data.targetExam;
+      }
+      var logKeys = Object.keys(data.logs || {});
+      for (var i = 0; i < logKeys.length; i++) {
+        var d = logKeys[i];
+        var remoteEntry = data.logs[d];
+        var localEntry = state.logs[d];
+        if (!localEntry) {
+          state.logs[d] = remoteEntry;
+        } else {
+          var rMs = toEpochMs(remoteEntry.updatedAt) || incomingTs;
+          var lMs = toEpochMs(localEntry.updatedAt) || localTs;
+          if (rMs >= lMs) {
+            state.logs[d] = remoteEntry;
+          }
+        }
+      }
+      var k1 = Object.keys(data.week1Checks || {});
+      for (var a = 0; a < k1.length; a++) {
+        if (data.week1Checks[k1[a]]) state.week1Checks[k1[a]] = true;
+      }
+      var k2 = Object.keys(data.cnyChecks || {});
+      for (var b = 0; b < k2.length; b++) {
+        if (data.cnyChecks[k2[b]]) state.cnyChecks[k2[b]] = true;
+      }
+      var k3 = Object.keys(data.purchaseChecks || {});
+      for (var c = 0; c < k3.length; c++) {
+        if (data.purchaseChecks[k3[c]]) state.purchaseChecks[k3[c]] = true;
+      }
+      if (incomingIsNewer) {
+        Object.assign(state.purchaseCosts, data.purchaseCosts || {});
+        state.calc = Object.assign({}, state.calc, data.calc || {});
+      } else {
+        var costKeys = Object.keys(data.purchaseCosts || {});
+        for (var ck = 0; ck < costKeys.length; ck++) {
+          if (state.purchaseCosts[costKeys[ck]] === undefined) {
+            state.purchaseCosts[costKeys[ck]] = data.purchaseCosts[costKeys[ck]];
+          }
+        }
+      }
+    }
+    persistState(true);
+    refreshAllUI();
+  }
+
+  function copyTextRobust(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function() { return true; }).catch(function() {
+        return fallbackCopy(text);
+      });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      ta.style.left = '-9999px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  window.generateAndCopySyncCode = function() {
+    encodeSyncCodeAsync(buildPortablePayload()).then(function(code) {
+      document.getElementById('syncCodeBox').value = code;
+      copyTextRobust(code).then(function(ok) {
+        showToast(ok ? '📋 已复制同步口令！去微信「文件传输助手」粘贴发送即可' : '已生成口令到下方文本框，请长按全选复制');
+      });
+    });
+  };
+
+  window.importSyncCode = function(mode) {
+    var raw = document.getElementById('syncCodeBox').value;
+    if (!raw.trim()) {
+      showToast('请先在文本框中粘贴以 IELTS65: 开头的同步口令');
+      return;
+    }
+    if (mode === 'replace' && !window.confirm('确定要用此口令完全覆盖当前设备上的全部进度吗？')) return;
+    decodeSyncCodeAsync(raw).then(function(obj) {
+      applyImportedData(obj, mode);
+      showToast(mode === 'merge' ? '✅ 同步成功！已智能合并所有打卡与清单进度' : '✅ 已用口令完整恢复进度');
+    }).catch(function(err) {
+      showToast('❌ 口令解析失败：' + (err && err.message ? err.message : '格式不正确'));
+    });
+  };
+
+  window.exportJsonFile = function() {
+    var data = buildCloudPayload();
+    var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'ielts65-backup-' + getTodayYMD() + '.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+    showToast('⬇️ 已导出标准 JSON 备份文件（不含任何 Token）');
+  };
+
+  window.importJsonFile = function(event) {
+    var file = event.target.files && event.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function(e) {
+      try {
+        var obj = JSON.parse(e.target.result);
+        applyImportedData(obj, 'merge');
+        showToast('✅ 已从 JSON 文件合并全部进度！');
+      } catch (err) {
+        showToast('❌ JSON 文件格式有误，无法导入');
+      }
+      event.target.value = '';
+    };
+    reader.readAsText(file, 'UTF-8');
+  };
+
+  window.resetAllData = function() {
+    if (!window.confirm('⚠️ 警告：这将清空本机所有打卡记录、勾选进度与采购记录！建议先点“导出 JSON 备份”。确定清空吗？')) return;
+    var savedGist = state.gist;
+    var savedTheme = state.theme;
+    state = defaultState();
+    state.gist = savedGist;
+    state.theme = savedTheme;
+    persistState(true);
+    refreshAllUI();
+    showToast('已清空本机学习数据');
+  };
+
+  /* ================= 12. GitHub 私有 Gist 自动发现与全自动云同步 ================= */
+  function updateHeaderSyncCapsule() {
+    var el = document.getElementById('headerSyncCapsule');
+    if (!el) return;
+    var g = state.gist || {};
+    el.className = 'sync-capsule';
+    if (syncUiStatus === 'syncing') {
+      el.classList.add('syncing');
+      el.textContent = '🔄 同步中...';
+    } else if (syncUiStatus === 'offline') {
+      el.classList.add('offline');
+      el.textContent = '⚠️ 离线暂存';
+    } else if (!g.token) {
+      el.textContent = '☁️ 未连云';
+    } else if (syncUiStatus === 'error') {
+      el.classList.add('error');
+      el.textContent = '⚠️ 离线暂存';
+    } else if (g.lastSyncTime) {
+      el.classList.add('synced');
+      el.textContent = '☁️ 云端已同步 ' + g.lastSyncTime;
+    } else if (g.gistId) {
+      el.classList.add('synced');
+      el.textContent = '☁️ 已连云端';
+    } else {
+      el.textContent = '☁️ 待绑定云端';
+    }
+  }
+
+  function renderGistUI() {
+    var g = state.gist || {};
+    var tokenEl = document.getElementById('gistTokenInput');
+    var idEl = document.getElementById('gistIdInput');
+    var autoEl = document.getElementById('gistAutoSync');
+    var idDisp = document.getElementById('gistIdDisplay');
+    if (tokenEl) tokenEl.value = g.token || '';
+    if (idEl) idEl.value = g.gistId || '';
+    if (autoEl) autoEl.checked = g.autoSync !== false;
+    if (idDisp) {
+      idDisp.textContent = g.gistId
+        ? g.gistId + '（已自动绑定私有档案）'
+        : '尚未绑定（点上方「🚀 一键自动绑定并同步」自动发现或新建）';
+    }
+    var pill = document.getElementById('gistStatusPill');
+    if (pill) {
+      if (syncUiStatus === 'offline') {
+        pill.textContent = '⚠️ 离线暂存';
+        pill.className = 'pill yellow';
+      } else if (g.token && g.gistId) {
+        pill.textContent = g.lastSyncTime ? ('☁️ 已同步 ' + g.lastSyncTime) : '☁️ 已绑定私有云';
+        pill.className = 'pill';
+      } else if (g.token) {
+        pill.textContent = '待一键自动绑定';
+        pill.className = 'pill blue';
+      } else {
+        pill.textContent = '未连云';
+        pill.className = 'pill yellow';
+      }
+    }
+    var logBox = document.getElementById('gistLogBox');
+    if (logBox && g.lastSync && !logBox.textContent) {
+      logBox.textContent = '✅ 上次云端同步时间：' + g.lastSync;
+    }
+    updateHeaderSyncCapsule();
+  }
+
+  window.toggleTokenVis = function() {
+    var inp = document.getElementById('gistTokenInput');
+    inp.type = inp.type === 'password' ? 'text' : 'password';
+  };
+
+  window.saveGistConfig = function(notify) {
+    var tokenVal = document.getElementById('gistTokenInput').value.trim();
+    var idVal = document.getElementById('gistIdInput').value.trim();
+    var autoVal = document.getElementById('gistAutoSync').checked;
+    state.gist.token = tokenVal;
+    state.gist.gistId = idVal;
+    state.gist.autoSync = autoVal;
+    if (!tokenVal) {
+      syncUiStatus = 'unconfigured';
+    } else if (syncUiStatus === 'unconfigured') {
+      syncUiStatus = 'bound';
+    }
+    persistState(true);
+    renderGistUI();
+    if (notify) showToast('💾 已保存云同步设置到本机浏览器');
+  };
+
+  window.clearGistConfig = function() {
+    if (!window.confirm('确定清除本机保存的 GitHub Token 和云端绑定吗？（不会删除你本机的打卡记录和云端已存文件）')) return;
+    state.gist = { token: '', gistId: '', autoSync: true, lastSync: '', lastSyncTime: '' };
+    syncUiStatus = 'unconfigured';
+    hasPendingUpload = false;
+    persistState(true);
+    var logBox = document.getElementById('gistLogBox');
+    if (logBox) logBox.textContent = '已清除本机云同步配置。';
+    renderGistUI();
+    showToast('🧹 已清除本机 Token 配置');
+  };
+
+  function githubApiRequest(path, method, token, bodyObj) {
+    var headers = {
+      'Authorization': 'Bearer ' + token,
+      'Accept': 'application/vnd.github+json'
+    };
+    var opts = {
+      method: method || 'GET',
+      headers: headers,
+      cache: 'no-store'
+    };
+    if (bodyObj !== undefined) {
+      headers['Content-Type'] = 'application/json';
+      opts.body = JSON.stringify(bodyObj);
+    }
+    return fetch('https://api.github.com' + path, opts).then(function(res) {
+      if (!res.ok) {
+        var err = new Error('HTTP ' + res.status + (res.status === 401 ? '（Token 无效或已过期，请检查权限是否勾选 gist）' : '（请检查网络或 Token 权限）'));
+        err.status = res.status;
+        throw err;
+      }
+      return res.json();
+    });
+  }
+
+  function findSyncGistInList(token) {
+    return githubApiRequest('/gists?per_page=100', 'GET', token).then(function(list) {
+      if (!Array.isArray(list)) return null;
+      var legacyCandidate = null;
+      for (var i = 0; i < list.length; i++) {
+        var item = list[i];
+        var files = item && item.files;
+        if (!files) continue;
+        if (files[GIST_FILENAME]) {
+          return { id: item.id, filename: GIST_FILENAME };
+        }
+        if (!legacyCandidate && files[LEGACY_GIST_FILENAME]) {
+          legacyCandidate = { id: item.id, filename: LEGACY_GIST_FILENAME };
+        }
+      }
+      return legacyCandidate;
+    });
+  }
+
+  function fetchGistPayloadById(gistId, token) {
+    return githubApiRequest('/gists/' + encodeURIComponent(gistId), 'GET', token).then(function(json) {
+      var files = (json && json.files) || {};
+      var fileObj = files[GIST_FILENAME] || files[LEGACY_GIST_FILENAME];
+      if (!fileObj) throw new Error('云端 Gist 中未找到 ' + GIST_FILENAME);
+      if (fileObj.truncated && fileObj.raw_url) {
+        return fetch(fileObj.raw_url, { cache: 'no-store' }).then(function(r) {
+          if (!r.ok) throw new Error('读取远端完整内容失败 HTTP ' + r.status);
+          return r.text();
+        }).then(function(txt) {
+          return { rawText: txt, data: JSON.parse(txt), usedLegacy: !files[GIST_FILENAME] };
+        });
+      }
+      if (!fileObj.content) throw new Error('云端档案内容为空');
+      return { rawText: fileObj.content, data: JSON.parse(fileObj.content), usedLegacy: !files[GIST_FILENAME] };
+    });
+  }
+
+  function writeCloudGist(gistId, token, payloadObj) {
+    var contentStr = JSON.stringify(payloadObj, null, 2);
+    var filesObj = {};
+    filesObj[GIST_FILENAME] = { content: contentStr };
+    var bodyObj = {
+      description: 'IELTS 6.5 Sprint Tracker Private Cloud Sync (2026.12-2027.03)',
+      files: filesObj
+    };
+    if (gistId) {
+      return githubApiRequest('/gists/' + encodeURIComponent(gistId), 'PATCH', token, bodyObj);
+    }
+    bodyObj.public = false;
+    return githubApiRequest('/gists', 'POST', token, bodyObj);
+  }
+
+  function markSyncSuccess(gistId, msg, silent, toastMsg) {
+    var now = new Date();
+    state.gist.gistId = gistId;
+    state.gist.lastSync = now.toLocaleString();
+    state.gist.lastSyncTime = formatHHMM(now);
+    syncUiStatus = 'synced';
+    hasPendingUpload = false;
+    persistState(true);
+    renderGistUI();
+    var logBox = document.getElementById('gistLogBox');
+    if (logBox) logBox.textContent = msg + '（' + state.gist.lastSync + '）';
+    if (!silent && toastMsg) showToast(toastMsg);
+  }
+
+  function markSyncFailure(err, silent) {
+    var isOff = typeof navigator !== 'undefined' && navigator.onLine === false;
+    syncUiStatus = isOff ? 'offline' : 'error';
+    renderGistUI();
+    var logBox = document.getElementById('gistLogBox');
+    var detail = err && err.message ? err.message : '网络异常';
+    if (logBox) {
+      logBox.textContent = isOff
+        ? '⚠️ 当前处于离线状态，打卡已安全暂存本机，恢复联网后将自动同步。'
+        : ('⚠️ 云同步暂未成功（数据已安全保存在本机）：' + detail);
+    }
+    if (!silent) {
+      showToast(isOff ? '⚠️ 当前离线，已暂存本机' : ('⚠️ 云同步失败：' + detail));
+    }
+  }
+
+  // 一键自动发现/创建私有 Gist + 智能合并 + 写回云端（彻底免抄 Gist ID！）
+  window.gistAutoBindAndSync = function(silent) {
+    if (!silent) window.saveGistConfig(false);
+    var token = state.gist.token;
+    if (!token) {
+      if (!silent) showToast('请先粘贴 GitHub Personal Access Token（仅需勾选 gist 权限）');
+      return Promise.resolve();
+    }
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      markSyncFailure(new Error('网络未连接'), silent);
+      return Promise.resolve();
+    }
+    if (isSyncing) return Promise.resolve();
+    isSyncing = true;
+    syncUiStatus = 'syncing';
+    updateHeaderSyncCapsule();
+
+    var logBox = document.getElementById('gistLogBox');
+    if (!silent && logBox) logBox.textContent = '⏳ 正在自动检索你的私有云端档案 ' + GIST_FILENAME + '...';
+
+    return findSyncGistInList(token).then(function(found) {
+      if (found && found.id) {
+        if (!silent && logBox) logBox.textContent = '⏳ 已找到私有档案，正在拉取并智能合并...';
+        return fetchGistPayloadById(found.id, token).then(function(remote) {
+          var beforePayloadStr = JSON.stringify(buildCloudPayload());
+          applyImportedData(remote.data, 'merge');
+          var mergedPayload = buildCloudPayload();
+          var mergedStr = JSON.stringify(mergedPayload, null, 2);
+          // 若手动触发、或本地有新变化、或需要从旧文件名迁移到标准名，则写回云端
+          var remoteComparable = JSON.stringify(remote.data);
+          var mergedComparable = JSON.stringify(mergedPayload);
+          var needPushBack = !silent || remote.usedLegacy || hasPendingUpload || (beforePayloadStr !== remoteComparable && mergedComparable !== remoteComparable);
+          if (!needPushBack) {
+            markSyncSuccess(found.id, '✅ 已自动同步最新云端私有档案（无冲突）', silent, '☁️ 云端同步完成！');
+            return;
+          }
+          return writeCloudGist(found.id, token, mergedPayload).then(function(updated) {
+            var gid = (updated && updated.id) || found.id;
+            markSyncSuccess(gid, '✅ 已自动绑定私有档案并完成双向合并同步！', silent, '🚀 自动绑定并双向同步成功！');
+          });
+        });
+      }
+      // 未找到任何已有档案 -> 自动创建一个绝对私密（public: false）的新 Gist
+      if (!silent && logBox) logBox.textContent = '⏳ 未发现已有档案，正在为你自动创建私密云端档案...';
+      var initialPayload = buildCloudPayload();
+      return writeCloudGist('', token, initialPayload).then(function(created) {
+        if (!created || !created.id) throw new Error('创建私有 Gist 未返回 ID');
+        markSyncSuccess(created.id, '✅ 已自动新建私密云端档案（public: false · ' + GIST_FILENAME + '）！其他设备只需填同一个 Token 即可自动发现', silent, '🎉 已新建私密云端档案并同步！');
+      });
+    }).catch(function(err) {
+      markSyncFailure(err, silent);
+    }).then(function() {
+      isSyncing = false;
+    });
+  };
+
+  window.gistPush = function(silent) {
+    if (!silent) window.saveGistConfig(false);
+    var token = state.gist.token;
+    if (!token) {
+      if (!silent) showToast('请先粘贴 GitHub Personal Access Token');
+      return Promise.resolve();
+    }
+    if (!state.gist.gistId) {
+      return window.gistAutoBindAndSync(silent);
+    }
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      markSyncFailure(new Error('网络未连接'), silent);
+      return Promise.resolve();
+    }
+    if (isSyncing) return Promise.resolve();
+    isSyncing = true;
+    syncUiStatus = 'syncing';
+    updateHeaderSyncCapsule();
+
+    var logBox = document.getElementById('gistLogBox');
+    if (!silent && logBox) logBox.textContent = '⏳ 正在上传最新进度到私有云端...';
+
+    return writeCloudGist(state.gist.gistId, token, buildCloudPayload()).then(function(json) {
+      var gid = (json && json.id) || state.gist.gistId;
+      markSyncSuccess(gid, '✅ 已上传最新进度至私有 Gist（' + GIST_FILENAME + '）', silent, '☁️ 已同步到 GitHub 私有云端！');
+    }).catch(function(err) {
+      if (err && err.status === 404) {
+        // 原 Gist 被手动删除时自动重新检索/重建
+        isSyncing = false;
+        state.gist.gistId = '';
+        return window.gistAutoBindAndSync(silent);
+      }
+      markSyncFailure(err, silent);
+    }).then(function() {
+      isSyncing = false;
+    });
+  };
+
+  window.gistPull = function(silent) {
+    if (!silent) window.saveGistConfig(false);
+    var token = state.gist.token;
+    if (!token) {
+      if (!silent) showToast('请先粘贴 GitHub Personal Access Token');
+      return Promise.resolve();
+    }
+    if (!state.gist.gistId) {
+      return window.gistAutoBindAndSync(silent);
+    }
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      markSyncFailure(new Error('网络未连接'), silent);
+      return Promise.resolve();
+    }
+    if (isSyncing) return Promise.resolve();
+    isSyncing = true;
+    syncUiStatus = 'syncing';
+    updateHeaderSyncCapsule();
+
+    var logBox = document.getElementById('gistLogBox');
+    if (!silent && logBox) logBox.textContent = '⏳ 正在从私有云端拉取进度...';
+
+    return fetchGistPayloadById(state.gist.gistId, token).then(function(remote) {
+      applyImportedData(remote.data, 'merge');
+      markSyncSuccess(state.gist.gistId, '✅ 已从云端拉取并智能合并最新进度', silent, '⬇️ 已从云端同步最新打卡与清单！');
+    }).catch(function(err) {
+      if (err && err.status === 404) {
+        isSyncing = false;
+        state.gist.gistId = '';
+        return window.gistAutoBindAndSync(silent);
+      }
+      markSyncFailure(err, silent);
+    }).then(function() {
+      isSyncing = false;
+    });
+  };
+
+  /* ================= 13. 双页互通、PWA Service Worker 与全局初始化 ================= */
+  window.dismissIosBanner = function() {
+    document.getElementById('iosBanner').classList.remove('show');
+  };
+
+  function checkIosFileHint() {
+    var ua = navigator.userAgent || '';
+    var isIos = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var isFileProto = window.location.protocol === 'file:';
+    if ((isIos && isFileProto) || !storageAvailable) {
+      document.getElementById('iosBanner').classList.add('show');
+    }
+  }
+
+  function adaptResearchLinks() {
+    try {
+      var isLocalChineseFile = window.location.protocol === 'file:' &&
+        decodeURIComponent(window.location.pathname || '').indexOf('雅思6.5专属冲刺作战手册与互动打卡') !== -1;
+      if (isLocalChineseFile) {
+        var links = document.querySelectorAll('.research-link');
+        for (var i = 0; i < links.length; i++) {
+          links[i].setAttribute('href', './雅思4.0冲刺6.5通用完整调研与资源方案.html');
+        }
+      }
+    } catch (e) {}
+  }
+
+  function registerPwaServiceWorker() {
+    var proto = window.location.protocol;
+    var host = window.location.hostname;
+    var isAllowedOrigin = proto === 'https:' || host === 'localhost' || host === '127.0.0.1';
+    if (isAllowedOrigin && 'serviceWorker' in navigator) {
+      window.addEventListener('load', function() {
+        navigator.serviceWorker.register('./sw.js').catch(function() {});
+      });
+    }
+  }
+
+  window.addEventListener('offline', function() {
+    if (state.gist && state.gist.token) {
+      syncUiStatus = 'offline';
+      renderGistUI();
+    }
+  });
+  window.addEventListener('online', function() {
+    if (state.gist && state.gist.autoSync && state.gist.token) {
+      window.gistAutoBindAndSync(true);
+    }
+  });
+
+  function refreshAllUI() {
+    applyTheme(state.theme);
+    loadDateToForm(selectedDate);
+    renderDashboard();
+    applyCalcModeUI(state.calc.mode || 'band');
+    renderWeek1();
+    renderCny();
+    renderPurchases();
+    renderResources();
+    renderGistUI();
+  }
+
+  refreshAllUI();
+  adaptResearchLinks();
+  checkIosFileHint();
+  registerPwaServiceWorker();
+
+  // 打开网页时若已配置 Token 且开启自动同步，自动静默拉取合并云端最新进度
+  if (state.gist && state.gist.autoSync && state.gist.token) {
+    setTimeout(function() {
+      if (typeof navigator === 'undefined' || navigator.onLine !== false) {
+        window.gistAutoBindAndSync(true);
+      } else {
+        syncUiStatus = 'offline';
+        renderGistUI();
+      }
+    }, 350);
+  }
+})();
+</script>
+</body>
+</html>
